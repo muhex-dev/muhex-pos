@@ -1,6 +1,6 @@
 /* Muhex POS service worker.
    Bump VERSION whenever you ship a new index.html / assets. */
-const VERSION = "v1";
+const VERSION = "v3";
 const CACHE = "muhex-pos-" + VERSION;
 const PRECACHE = [
   "./",
