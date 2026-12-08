@@ -1,64 +1,49 @@
-/* Muhex POS service worker.
-   Bump VERSION whenever you ship a new index.html / assets. */
-const VERSION = "v3";
-const CACHE = "muhex-pos-" + VERSION;
-const PRECACHE = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./icon-180.png",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png"
+const CACHE_NAME = 'muhex-pos-v3';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './icon-monochrome-512.png'
 ];
 
-self.addEventListener("install", (event) => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k.startsWith("muhex-pos-") && k !== CACHE).map((k) => caches.delete(k))
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Page loads: serve the cached app instantly (works offline), refresh cache in background.
-  // The new version is picked up on the next launch, never mid-sale.
-  if (req.mode === "navigate") {
-    event.respondWith(
-      caches.open(CACHE).then(async (cache) => {
-        const cached = (await cache.match("./index.html")) || (await cache.match("./"));
-        const network = fetch(req).then((res) => {
-          if (res && res.ok) cache.put("./index.html", res.clone());
-          return res;
-        }).catch(() => null);
-        if (cached) { event.waitUntil(network); return cached; }
-        return (await network) || new Response("Offline and not yet cached.", { status: 503 });
-      })
-    );
-    return;
-  }
-
-  // Everything else: cache first, fall back to network and store.
+  // Network-first with cache fallback so updates apply immediately when online
+  // and the app still launches 100% offline in the field.
   event.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
-      }
-      return res;
-    }))
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
   );
 });
