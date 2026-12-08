@@ -4472,11 +4472,17 @@ body.dark-mode[data-accent="slate"] {
 
 
 
+
 /* ==========================================================================
-   UNIVERSAL BUILT-IN APP NUMPAD (Stock, POS, Dash, Catalog & Settings)
+   UNIVERSAL BUILT-IN APP NUMPAD (Zero System IME Popup, Never Covers Input, Android Back Safe)
    ========================================================================== */
 .view.keypad-open {
-  padding-bottom: 300px !important;
+  padding-bottom: calc(var(--skp-h, 272px) + 96px) !important;
+}
+body.skp-pay-lift .pos-pay-zone.expanded {
+  bottom: var(--skp-h, 272px) !important;
+  max-height: calc(100vh - var(--skp-h, 272px) - 56px) !important;
+  overflow-y: auto;
 }
 .skp-active-inp {
   border-color: var(--primary) !important;
@@ -4487,7 +4493,7 @@ body.dark-mode[data-accent="slate"] {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 95;
+  z-index: 120;
   display: none;
   background: var(--card-bg);
   border-top: 1px solid var(--border-subtle);
@@ -4590,7 +4596,7 @@ body.dark-mode #stockKeypadSheet {
   gap: 6px;
 }
 .skp-key {
-  height: 46px;
+  height: 45px;
   border-radius: 11px;
   border: 1px solid var(--border-subtle);
   background: var(--bg);
@@ -11155,8 +11161,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   var activeInp = null;
   var activeView = null;
   var replaceFirst = true;
-  var useSystemKb = false;
+  var systemKbTarget = null;
   var buf = '';
+  var pushedHistory = false;
+  var ignoringPop = false;
 
   var FIELD_META = {
     yRet: { label: 'Y. Return', cls: '' },
@@ -11176,7 +11184,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   function isNumericTarget(el) {
     if (!el || el.tagName !== 'INPUT') return false;
-    if (el.disabled || el.readOnly) return false;
+    if (el.disabled) return false;
     if (el.classList.contains('st-inp-box')) return true;
     if (el.id && FIELD_META[el.id]) return true;
     var tp = (el.type || '').toLowerCase();
@@ -11200,9 +11208,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         stockField: fk
       };
     }
-    if (inp.id && FIELD_META[inp.id]) {
-      return FIELD_META[inp.id];
-    }
+    if (inp.id && FIELD_META[inp.id]) return FIELD_META[inp.id];
     return { label: 'Value', cls: '', title: inp.placeholder || 'Enter number' };
   }
 
@@ -11210,7 +11216,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (!activeInp || !skuLbl) return;
     var meta = getMeta(activeInp);
     if (meta.isStock) {
-      skuLbl.textContent = meta.title;
+      skuLbl.textContent = meta.title + (buf !== '' ? (' • ' + buf) : '');
     } else if (meta.isPin) {
       skuLbl.textContent = meta.title + (buf ? (' • ' + '•'.repeat(buf.length)) : '');
     } else {
@@ -11218,12 +11224,55 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
   }
 
+  function ensureInputVisibleAboveKeypad(inp) {
+    if (!inp) return;
+    var sheetH = sheet.offsetHeight || 272;
+    document.documentElement.style.setProperty('--skp-h', sheetH + 'px');
+
+    // If input is inside the fixed POS pay drawer, lift the drawer cleanly above the keypad
+    var inPay = !!inp.closest('#paySection');
+    document.body.classList.toggle('skp-pay-lift', inPay);
+    if (inPay) return;
+
+    // Otherwise scroll the active view so the target card/input sits comfortably above the keypad
+    var targetEl = inp.closest('.stock-sku-card, .exp-drawer-box, .setting-row, .box') || inp;
+    var scroller = inp.closest('.view') || document.scrollingElement || document.documentElement;
+    setTimeout(function() {
+      if (!targetEl || !document.body.contains(targetEl)) return;
+      var rect = targetEl.getBoundingClientRect();
+      var safeTop = 68;
+      var safeBottom = window.innerHeight - (sheet.offsetHeight || 272) - 18;
+      if (rect.bottom > safeBottom) {
+        var deltaDown = rect.bottom - safeBottom;
+        if (scroller && scroller.scrollBy) {
+          scroller.scrollBy({ top: deltaDown, behavior: 'smooth' });
+        } else {
+          window.scrollBy({ top: deltaDown, behavior: 'smooth' });
+        }
+      } else if (rect.top < safeTop) {
+        var deltaUp = rect.top - safeTop;
+        if (scroller && scroller.scrollBy) {
+          scroller.scrollBy({ top: deltaUp, behavior: 'smooth' });
+        } else {
+          window.scrollBy({ top: deltaUp, behavior: 'smooth' });
+        }
+      }
+    }, 35);
+  }
+
   function bindInput(inp) {
     if (activeInp && activeInp !== inp) {
       activeInp.classList.remove('skp-active-inp');
+      try { activeInp.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
     }
     if (activeView) activeView.classList.remove('keypad-open');
 
+    // Dismiss any previously focused system keyboard cleanly
+    if (document.activeElement && document.activeElement !== document.body && document.activeElement !== inp) {
+      try { document.activeElement.blur(); } catch (e) {}
+    }
+
+    var wasClosed = !sheet.classList.contains('open');
     activeInp = inp;
     replaceFirst = true;
     buf = String(inp.value || '');
@@ -11247,22 +11296,24 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (activeView) activeView.classList.add('keypad-open');
     sheet.classList.add('open');
 
-    var scrollHost = inp.closest('.stock-sku-card, .exp-drawer-box, .pos-pay-zone, .setting-row, .box') || inp;
-    if (scrollHost && scrollHost.scrollIntoView) {
-      setTimeout(function() {
-        try { scrollHost.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
-      }, 30);
+    // Push a history entry when opening so Android Back closes the keypad instead of exiting the PWA!
+    if (wasClosed && !pushedHistory && window.history && history.pushState) {
+      try {
+        history.pushState({ muhexKeypad: true }, '');
+        pushedHistory = true;
+      } catch (e) {}
     }
+
+    ensureInputVisibleAboveKeypad(inp);
   }
 
-  function closeKeypad(commitBlur) {
+  function closeKeypad(commitChange, fromPopState) {
+    if (!sheet.classList.contains('open') && !activeInp) return;
+
     if (activeInp) {
       activeInp.classList.remove('skp-active-inp');
-      if (commitBlur) {
-        try {
-          activeInp.dispatchEvent(new Event('change', { bubbles: true }));
-          activeInp.blur();
-        } catch (e) {}
+      if (commitChange) {
+        try { activeInp.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
       }
       activeInp = null;
     }
@@ -11270,16 +11321,35 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       activeView.classList.remove('keypad-open');
       activeView = null;
     }
+    document.body.classList.remove('skp-pay-lift');
     sheet.classList.remove('open');
+
+    if (pushedHistory) {
+      pushedHistory = false;
+      if (!fromPopState && window.history && history.back) {
+        ignoringPop = true;
+        try { history.back(); } catch (e) {}
+        setTimeout(function() { ignoringPop = false; }, 120);
+      }
+    }
   }
+
+  // Android Back button handler: closes built-in keypad instead of closing the app!
+  window.addEventListener('popstate', function() {
+    if (ignoringPop) {
+      ignoringPop = false;
+      return;
+    }
+    if (sheet.classList.contains('open')) {
+      closeKeypad(true, true);
+    }
+  });
 
   function applyBuffer(inp, newBuf) {
     buf = newBuf;
     var isNumType = (inp.type || '').toLowerCase() === 'number';
     if (isNumType && newBuf.endsWith('.')) {
-      // HTML5 number inputs reject trailing dots; keep visual preview in keypad header
-      var baseNum = newBuf.slice(0, -1);
-      inp.value = baseNum;
+      inp.value = newBuf.slice(0, -1);
     } else {
       inp.value = newBuf;
     }
@@ -11287,29 +11357,41 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     updateHeaderDisplay();
   }
 
+  function jumpStockColumn(dir) {
+    if (!activeInp) return;
+    var fieldKey = activeInp.getAttribute('data-stock-field');
+    var stockList = document.getElementById('view-stock');
+    if (!fieldKey || !stockList) {
+      closeKeypad(true, false);
+      return;
+    }
+    // Commit current input cleanly first
+    try { activeInp.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+
+    var colInputs = Array.prototype.slice.call(stockList.querySelectorAll('input.st-inp-box[data-stock-field="' + fieldKey + '"]'));
+    var idx = colInputs.indexOf(activeInp);
+    var nextInp = (idx >= 0) ? colInputs[idx + dir] : null;
+    if (nextInp) {
+      bindInput(nextInp);
+    } else {
+      closeKeypad(false, false);
+    }
+  }
+
   function handleKey(code) {
     if (!activeInp || !document.body.contains(activeInp)) {
-      closeKeypad(false);
+      closeKeypad(false, false);
       return;
     }
     var meta = getMeta(activeInp);
 
-    if (code === 'NEXT' || code === 'PREV') {
-      if (!meta.isStock) {
-        closeKeypad(true);
-        return;
-      }
-      var prevRef = activeInp;
-      var evKey = (code === 'PREV') ? 'ArrowUp' : 'Enter';
-      prevRef.dispatchEvent(new KeyboardEvent('keydown', { key: evKey, keyCode: (code === 'PREV' ? 38 : 13), bubbles: true, cancelable: true }));
-      setTimeout(function() {
-        var focused = document.activeElement;
-        if (focused && isNumericTarget(focused) && focused !== prevRef) {
-          bindInput(focused);
-        } else if (!focused || !isNumericTarget(focused)) {
-          closeKeypad(false);
-        }
-      }, 15);
+    if (code === 'NEXT') {
+      if (meta.isStock) jumpStockColumn(1);
+      else closeKeypad(true, false);
+      return;
+    }
+    if (code === 'PREV') {
+      if (meta.isStock) jumpStockColumn(-1);
       return;
     }
 
@@ -11348,7 +11430,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       return;
     }
 
-    // Digit 0-9
     var maxLen = meta.maxLen || 11;
     if (replaceFirst || (buf === '0' && !meta.isPin)) {
       replaceFirst = false;
@@ -11358,36 +11439,33 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
   }
 
-  // Intercept numeric inputs before native mobile keyboard pops up
+  // BLOCK native Android/iOS system keyboard on tap by preventing default focus on numeric inputs!
   document.addEventListener('pointerdown', function(e) {
     var inp = e.target && e.target.closest ? e.target.closest('input') : null;
     if (!inp) return;
-    if (isNumericTarget(inp) && !useSystemKb) {
-      if (!inp.hasAttribute('data-orig-im')) {
-        inp.setAttribute('data-orig-im', inp.getAttribute('inputmode') || 'decimal');
-      }
-      inp.setAttribute('inputmode', 'none');
+    if (inp === systemKbTarget) return; // User explicitly requested system keyboard for this field
+    if (isNumericTarget(inp)) {
+      e.preventDefault(); // Stops Android/iOS from ever opening the system keyboard!
+      bindInput(inp);
+    } else if (sheet.classList.contains('open')) {
+      // User tapped a normal text input (Shop, Search, Note) — close built-in numpad
+      closeKeypad(true, false);
     }
   }, true);
 
+  // Fallback for keyboard Tab / programmatic focus
   document.addEventListener('focusin', function(e) {
     var inp = e.target && e.target.closest ? e.target.closest('input, textarea') : null;
-    if (!inp) return;
+    if (!inp || inp === systemKbTarget) return;
     if (isNumericTarget(inp)) {
-      if (!useSystemKb) {
-        if (!inp.hasAttribute('data-orig-im')) {
-          inp.setAttribute('data-orig-im', inp.getAttribute('inputmode') || 'decimal');
-        }
-        inp.setAttribute('inputmode', 'none');
-        bindInput(inp);
-      }
+      try { inp.blur(); } catch (err) {}
+      bindInput(inp);
     } else if (sheet.classList.contains('open')) {
-      // User tapped a text input (Shop Name, Search, Note, etc.) — close numpad cleanly
-      closeKeypad(false);
+      closeKeypad(true, false);
     }
   });
 
-  // Prevent keypad taps from blurring the active input
+  // Prevent keypad buttons from stealing focus or bubbling
   sheet.addEventListener('pointerdown', function(e) {
     if (e.target && e.target.closest('button')) {
       e.preventDefault();
@@ -11401,30 +11479,29 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 
   if (btnPrev) btnPrev.addEventListener('click', function() { handleKey('PREV'); });
-  document.getElementById('skpBtnDone').addEventListener('click', function() { closeKeypad(true); });
+  document.getElementById('skpBtnDone').addEventListener('click', function() { closeKeypad(true, false); });
 
+  // One-tap switch to native phone keyboard if ever needed
   document.getElementById('skpBtnSysKb').addEventListener('click', function() {
     var target = activeInp;
-    useSystemKb = true;
-    closeKeypad(false);
-    if (target) {
-      target.setAttribute('inputmode', target.getAttribute('data-orig-im') || 'decimal');
-      target.focus();
-      try { target.select(); } catch (e) {}
-      setTimeout(function() {
-        var onBlur = function() {
-          useSystemKb = false;
-          target.removeEventListener('blur', onBlur);
-        };
-        target.addEventListener('blur', onBlur);
-      }, 80);
-    }
+    if (!target) return;
+    systemKbTarget = target;
+    closeKeypad(false, false);
+    target.removeAttribute('readonly');
+    target.setAttribute('inputmode', target.getAttribute('data-orig-im') || 'decimal');
+    target.focus();
+    try { target.select(); } catch (e) {}
+    var onBlur = function() {
+      if (systemKbTarget === target) systemKbTarget = null;
+      target.removeEventListener('blur', onBlur);
+    };
+    target.addEventListener('blur', onBlur);
   });
 
-  // Auto-close keypad on bottom tab switches
+  // Auto-close keypad on bottom nav tab switches
   document.addEventListener('click', function(e) {
     var navBtn = e.target && e.target.closest ? e.target.closest('#bottomNav .nav-btn, #btnCenterAction') : null;
-    if (navBtn) closeKeypad(true);
+    if (navBtn && sheet.classList.contains('open')) closeKeypad(true, false);
   });
 })();
 </script>
