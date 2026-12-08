@@ -7,11 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Muhex POS">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f6f3ee">
 <title>Muhex POS</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%2764%27%20y2%3D%2764%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23faf8f5%27%2F%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23f1ece6%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23e4ddd4%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27gd%27%20x1%3D%2714%27%20y1%3D%2712%27%20x2%3D%2752%27%20y2%3D%2752%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f5d061%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23d49b27%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%239a6510%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Crect%20x%3D%271.4%27%20y%3D%271.4%27%20width%3D%2761.2%27%20height%3D%2761.2%27%20rx%3D%2713.6%27%20fill%3D%27none%27%20stroke%3D%27url%28%23gd%29%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M15%2021H23V49.5H15Z%27%20fill%3D%27url%28%23gd%29%27%20fill-opacity%3D%27.88%27%2F%3E%3Cpath%20d%3D%27M41%2028L49%2020V49.5H41Z%27%20fill%3D%27url%28%23gd%29%27%20fill-opacity%3D%27.85%27%2F%3E%3Cpath%20d%3D%27M15%2021H23.5L33%2036.5L28.5%2041.5Z%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3Cpath%20d%3D%27M28.5%2041.5L43.5%2019.5L39%2017L51%2012.5L51.5%2025L47%2022.2L35.5%2041.5Z%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2747.8%27%20r%3D%273.6%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <style>
 :root {
   --primary: #0066ff;
@@ -187,12 +188,50 @@ body.dark-mode.on-calc-tab header {
   letter-spacing: -0.3px;
 }
 
-.brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+.brand-logo-mark {
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fbf9f6 0%, #f0ebe3 58%, #e4dcd0 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 7px rgba(154, 101, 16, 0.18), inset 0 0 0 1.3px rgba(212, 155, 39, 0.82);
+}
+
+body.dark-mode .brand-logo-mark {
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #060a12 100%);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.42), inset 0 0 0 1.2px rgba(234, 179, 8, 0.72);
+}
+
+.brand-logo-mark svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.pin-brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fbf9f6 0%, #f0ebe3 58%, #e4dcd0 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  box-shadow: 0 8px 18px rgba(154, 101, 16, 0.2), inset 0 0 0 1.6px rgba(212, 155, 39, 0.85);
+}
+
+body.dark-mode .pin-brand-mark {
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #060a12 100%);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1.5px rgba(234, 179, 8, 0.78);
+}
+
+.pin-brand-mark svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .header-ctx-pill {
@@ -4418,13 +4457,287 @@ body.dark-mode[data-accent="slate"] {
   100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -24px)) scale(0.2); }
 }
 
+
+/* ==========================================================================
+   DRAMATIC FLAGSHIP MOTION SYSTEM (60fps GPU-Accelerated, Reduce-Motion Safe)
+   ========================================================================== */
+:root {
+  --spring-snappy: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --spring-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 1. Cinematic Launch Splash Curtain */
+#muhexLaunchSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 42%, #faf8f4 0%, #ede7dd 58%, #dfd6c8 100%);
+  transition: opacity 0.45s var(--spring-cinematic), transform 0.52s var(--spring-cinematic), visibility 0.52s;
+  pointer-events: none;
+}
+body.dark-mode #muhexLaunchSplash {
+  background: radial-gradient(circle at 50% 42%, #1a2438 0%, #0b1120 62%, #04070d 100%);
+}
+#muhexLaunchSplash.splash-hide {
+  opacity: 0;
+  transform: scale(1.07);
+  visibility: hidden;
+}
+.splash-emblem {
+  width: 78px;
+  height: 78px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fbf9f6 0%, #f0ebe3 58%, #e4dcd0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(154, 101, 16, 0.28), 0 0 0 2px rgba(212, 155, 39, 0.85);
+  animation: splashEmblemPop 0.58s var(--spring-bounce) both;
+}
+body.dark-mode .splash-emblem {
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #060a12 100%);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(234, 179, 8, 0.82);
+}
+.splash-emblem::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 245, 200, 0.72) 50%, transparent 64%);
+  transform: translateX(-120%);
+  animation: goldGlintSweep 0.85s 0.12s var(--spring-cinematic) forwards;
+}
+.splash-emblem svg { width: 50px; height: 50px; position: relative; z-index: 1; }
+.splash-wordmark {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: #1e293b;
+  animation: splashTextRise 0.5s 0.12s var(--spring-cinematic) both;
+}
+body.dark-mode .splash-wordmark { color: #f8fafc; }
+
+@keyframes splashEmblemPop {
+  0% { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+  70% { opacity: 1; transform: scale(1.06) rotate(1.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes splashTextRise {
+  0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes goldGlintSweep {
+  0% { transform: translateX(-130%) rotate(12deg); }
+  100% { transform: translateX(130%) rotate(12deg); }
+}
+
+/* 2. Metallic Gold Glint on Header Brand Badge */
+.brand-logo-mark {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--spring-bounce), box-shadow 0.3s ease;
+}
+.brand-logo-mark::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 246, 204, 0.65) 50%, transparent 64%);
+  transform: translateX(-140%);
+  animation: headerLogoGlint 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.brand-logo-mark:active {
+  transform: scale(0.86) rotate(-6deg);
+}
+@keyframes headerLogoGlint {
+  0%, 76% { transform: translateX(-140%); }
+  92%, 100% { transform: translateX(140%); }
+}
+
+/* 3. Dramatic 3D-Depth View Transitions */
+@keyframes dramaViewNext {
+  0% { opacity: 0; transform: translate3d(44px, 6px, 0) scale(0.968); filter: blur(3px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+@keyframes dramaViewPrev {
+  0% { opacity: 0; transform: translate3d(-44px, 6px, 0) scale(0.968); filter: blur(3px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+@keyframes dramaViewFab {
+  0% { opacity: 0; transform: translate3d(0, 44px, 0) scale(0.935); filter: blur(3px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+.view.active.anim-from-right {
+  animation: dramaViewNext 0.42s var(--spring-cinematic) both !important;
+}
+.view.active.anim-from-left {
+  animation: dramaViewPrev 0.42s var(--spring-cinematic) both !important;
+}
+.view.active.anim-from-fab {
+  animation: dramaViewFab 0.46s var(--spring-snappy) both !important;
+}
+
+/* 4. Staggered Cascade Card Entrance */
+@keyframes dramaCardRise {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.drama-stagger-in {
+  animation: dramaCardRise 0.46s var(--spring-cinematic) both;
+  animation-delay: var(--drama-delay, 0ms);
+}
+
+/* 5. Luxury Sheen on Hero Cards & Progress Bars */
+.dash-hero-card, .stock-hero-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s var(--spring-cinematic), box-shadow 0.32s ease, border-color 0.25s ease;
+}
+.dash-hero-card::before, .stock-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.22) 50%, transparent 66%);
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 1;
+}
+body.dark-mode .dash-hero-card::before, body.dark-mode .stock-hero-card::before {
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.08) 50%, transparent 66%);
+}
+.dash-hero-card.drama-sheen-play::before, .stock-hero-card.drama-sheen-play::before {
+  animation: goldGlintSweep 0.95s var(--spring-cinematic) forwards;
+}
+
+/* 6. Breathing Floating Center POS FAB + Elastic Nav */
+.nav-fab-btn {
+  transition: transform 0.34s var(--spring-bounce), box-shadow 0.34s ease !important;
+  animation: fabBreathGlow 3.2s ease-in-out infinite;
+}
+.nav-fab-btn:active {
+  transform: translateY(-2px) scale(0.88) !important;
+}
+.nav-fab-btn.pos-active {
+  transform: translateY(-4px) scale(1.06);
+  animation: none;
+}
+@keyframes fabBreathGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(0, 102, 255, 0.34), 0 0 0 0 rgba(0, 102, 255, 0.28); }
+  50% { box-shadow: 0 11px 28px rgba(0, 102, 255, 0.48), 0 0 0 9px rgba(0, 102, 255, 0); }
+}
+.nav-btn {
+  transition: transform 0.26s var(--spring-bounce), color 0.2s ease !important;
+}
+.nav-btn:active {
+  transform: scale(0.86) !important;
+}
+.nav-btn.active {
+  transform: translateY(-2px);
+}
+
+/* 7. Tactile Elastic Cards, Buttons & Material Ripple */
+.dash-stat-box, .pos-item, .settings-menu-tile, .history-card, .stock-card, .product-card, .btn, .quick-chip, .pin-key {
+  transition: transform 0.26s var(--spring-bounce), box-shadow 0.26s ease, border-color 0.22s ease, background-color 0.2s ease;
+}
+.dash-stat-box:active, .pos-item:active, .settings-menu-tile:active, .btn:active, .quick-chip:active, .pin-key:active {
+  transform: scale(0.94) !important;
+}
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.muhex-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(0, 102, 255, 0.16) 65%, transparent 100%);
+  transform: scale(0);
+  animation: muhexRippleAnim 0.56s var(--spring-cinematic) forwards;
+  z-index: 4;
+}
+@keyframes muhexRippleAnim {
+  0% { transform: scale(0); opacity: 0.9; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* 8. Dramatic Spring Toast, Modals & Celebration Particles */
+#toast.show {
+  animation: toastDramaDrop 0.45s var(--spring-bounce) both !important;
+}
+@keyframes toastDramaDrop {
+  0% { opacity: 0; transform: translate(-50%, -24px) scale(0.82); }
+  65% { opacity: 1; transform: translate(-50%, 4px) scale(1.04); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.confirm-overlay.open, .pin-overlay.open {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.confirm-overlay.open .confirm-dialog, .pin-overlay.open .pin-card {
+  animation: modalDramaPop 0.38s var(--spring-bounce) both;
+}
+@keyframes modalDramaPop {
+  0% { opacity: 0; transform: translateY(26px) scale(0.88); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.muhex-spark {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  animation: burstParticle 0.72s var(--spring-cinematic) forwards;
+}
+
+/* 9. Strict Reduce-Motion Safety Override */
+@media (prefers-reduced-motion: reduce) {
+  #muhexLaunchSplash { display: none !important; }
+  .brand-logo-mark::after, .dash-hero-card::before, .stock-hero-card::before, .nav-fab-btn { animation: none !important; }
+}
+body.reduce-motion #muhexLaunchSplash { display: none !important; }
+body.reduce-motion .brand-logo-mark::after,
+body.reduce-motion .dash-hero-card::before,
+body.reduce-motion .stock-hero-card::before,
+body.reduce-motion .nav-fab-btn { animation: none !important; }
+
 </style>
 </head>
 <body>
+<div id="muhexLaunchSplash" aria-hidden="true">
+  <div class="splash-emblem">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="muhexGoldSplash" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#eab308"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>
+      <path d="M14 21H22.5V49.5H14V21Z" fill="url(#muhexGoldSplash)" fill-opacity="0.9"/>
+      <path d="M41.5 29L49.5 21V47.5C49.5 48.6 48.6 49.5 47.5 49.5H43.5C42.4 49.5 41.5 48.6 41.5 47.5V29Z" fill="url(#muhexGoldSplash)" fill-opacity="0.84"/>
+      <path d="M14 21H23L33 36.5L28 41.5L14 21Z" fill="url(#muhexGoldSplash)"/>
+      <path d="M28 41.5L43.5 19L39 16.5L51.5 12L52 24.5L47.5 21.8L35 41.5H28Z" fill="url(#muhexGoldSplash)"/>
+      <circle cx="32" cy="48" r="3.8" fill="url(#muhexGoldSplash)"/>
+    </svg>
+  </div>
+  <div class="splash-wordmark">Muhex POS</div>
+</div>
+
 
 <header>
   <div class="brand">
-    <span class="brand-dot"></span>
+    <span class="brand-logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="muhexGoldHdr" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#eab308"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>
+        <path d="M14 21H22.5V49.5H14V21Z" fill="url(#muhexGoldHdr)" fill-opacity="0.9"/>
+        <path d="M41.5 29L49.5 21V47.5C49.5 48.6 48.6 49.5 47.5 49.5H43.5C42.4 49.5 41.5 48.6 41.5 47.5V29Z" fill="url(#muhexGoldHdr)" fill-opacity="0.84"/>
+        <path d="M14 21H23L33 36.5L28 41.5L14 21Z" fill="url(#muhexGoldHdr)"/>
+        <path d="M28 41.5L43.5 19L39 16.5L51.5 12L52 24.5L47.5 21.8L35 41.5H28Z" fill="url(#muhexGoldHdr)"/>
+        <circle cx="32" cy="48" r="3.8" fill="url(#muhexGoldHdr)"/>
+      </svg>
+    </span>
     <span id="brandTitleText">Muhex POS</span>
     <span class="header-ctx-pill" id="headerCtxPill">Dashboard</span>
   </div>
@@ -4450,6 +4763,16 @@ body.dark-mode[data-accent="slate"] {
 
 <div id="pinLockOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-label="App PIN Lock">
   <div class="pin-card">
+    <div class="pin-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="muhexGoldPin" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#eab308"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>
+        <path d="M14 21H22.5V49.5H14V21Z" fill="url(#muhexGoldPin)" fill-opacity="0.9"/>
+        <path d="M41.5 29L49.5 21V47.5C49.5 48.6 48.6 49.5 47.5 49.5H43.5C42.4 49.5 41.5 48.6 41.5 47.5V29Z" fill="url(#muhexGoldPin)" fill-opacity="0.84"/>
+        <path d="M14 21H23L33 36.5L28 41.5L14 21Z" fill="url(#muhexGoldPin)"/>
+        <path d="M28 41.5L43.5 19L39 16.5L51.5 12L52 24.5L47.5 21.8L35 41.5H28Z" fill="url(#muhexGoldPin)"/>
+        <circle cx="32" cy="48" r="3.8" fill="url(#muhexGoldPin)"/>
+      </svg>
+    </div>
     <div class="pin-title" id="pinLockTitle">Muhex POS Locked</div>
     <div class="pin-sub" id="pinLockSub">Enter your 4-digit PIN to unlock</div>
     <div class="pin-dots" id="pinDotsWrap">
@@ -10855,13 +11178,130 @@ body.dark-mode[data-accent="slate"] {
 })();
 </script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function (e) {
-      console.warn("Service worker not registered:", e);
-    });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
   });
 }
 </script>
+
+<script>
+(function() {
+  function isReducedMotion() {
+    return document.body.classList.contains('reduce-motion') ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // 1. Dismiss Launch Splash cleanly after 620ms
+  var splash = document.getElementById('muhexLaunchSplash');
+  if (splash) {
+    if (isReducedMotion()) {
+      splash.remove();
+    } else {
+      setTimeout(function() {
+        splash.classList.add('splash-hide');
+        runCascadeForActiveView();
+        setTimeout(function() { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 560);
+      }, 620);
+    }
+  }
+
+  // 2. Staggered Cascade Entrance whenever the active view changes
+  function runCascadeForActiveView() {
+    if (isReducedMotion()) return;
+    var activeView = document.querySelector('.view.active');
+    if (!activeView) return;
+    var targets = activeView.querySelectorAll(
+      '.dash-hero-card, .dash-stat-box, .dash-section-card, .stock-hero-card, .stock-card, .history-card, .pos-item, .settings-group, .settings-menu-tile, .product-card, .box'
+    );
+    var limit = Math.min(targets.length, 10);
+    for (var i = 0; i < limit; i++) {
+      var el = targets[i];
+      el.classList.remove('drama-stagger-in');
+      el.style.setProperty('--drama-delay', (i * 42) + 'ms');
+      void el.offsetWidth;
+      el.classList.add('drama-stagger-in');
+    }
+    // Trigger hero card metallic sheen
+    var hero = activeView.querySelector('.dash-hero-card, .stock-hero-card');
+    if (hero) {
+      hero.classList.remove('drama-sheen-play');
+      void hero.offsetWidth;
+      hero.classList.add('drama-sheen-play');
+    }
+  }
+
+  // Observe .view class changes so every tab switch cascades automatically
+  var views = document.querySelectorAll('.view');
+  if (typeof MutationObserver !== 'undefined' && views.length) {
+    var lastActiveId = '';
+    var obs = new MutationObserver(function() {
+      var act = document.querySelector('.view.active');
+      if (act && act.id !== lastActiveId) {
+        lastActiveId = act.id;
+        setTimeout(runCascadeForActiveView, 16);
+      }
+    });
+    views.forEach(function(v) { obs.observe(v, { attributes: true, attributeFilter: ['class'] }); });
+  }
+
+  // 3. Global Tactile Ripple on interactive cards & buttons
+  document.addEventListener('pointerdown', function(e) {
+    if (isReducedMotion()) return;
+    var host = e.target && e.target.closest
+      ? e.target.closest('.pos-item, .btn, .dash-stat-box, .settings-menu-tile, .quick-chip, .pin-key')
+      : null;
+    if (!host) return;
+    host.classList.add('ripple-host');
+    var rect = host.getBoundingClientRect();
+    var size = Math.max(rect.width, rect.height) * 0.72;
+    var rip = document.createElement('span');
+    rip.className = 'muhex-ripple';
+    rip.style.width = size + 'px';
+    rip.style.height = size + 'px';
+    rip.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    rip.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    host.appendChild(rip);
+    setTimeout(function() { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 580);
+  }, { passive: true });
+
+  // 4. Golden Celebration Sparkle Burst on Order Save / Settlement toasts
+  function spawnCelebrationBurst() {
+    if (isReducedMotion()) return;
+    var cx = window.innerWidth * 0.5;
+    var cy = window.innerHeight * 0.76;
+    var colors = ['#eab308', '#fef08a', '#3b82f6', '#10b981', '#f59e0b'];
+    for (var i = 0; i < 16; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'muhex-spark';
+      var angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.35 - 0.17);
+      var dist = 56 + Math.random() * 68;
+      sp.style.left = cx + 'px';
+      sp.style.top = cy + 'px';
+      sp.style.background = colors[i % colors.length];
+      sp.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      sp.style.setProperty('--dy', (Math.sin(angle) * dist - 28).toFixed(1) + 'px');
+      document.body.appendChild(sp);
+      (function(node) {
+        setTimeout(function() { if (node.parentNode) node.parentNode.removeChild(node); }, 760);
+      })(sp);
+    }
+  }
+
+  var toastEl = document.getElementById('toast');
+  if (toastEl && typeof MutationObserver !== 'undefined') {
+    var toastObs = new MutationObserver(function() {
+      if (toastEl.classList.contains('show')) {
+        var txt = (toastEl.textContent || '').toLowerCase();
+        if (txt.indexOf('saved') !== -1 || txt.indexOf('settled') !== -1 || txt.indexOf('paid') !== -1 || txt.indexOf('completed') !== -1) {
+          spawnCelebrationBurst();
+        }
+      }
+    });
+    toastObs.observe(toastEl, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+
 </body>
 </html>

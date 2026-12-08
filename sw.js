@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muhex-pos-v3';
+const CACHE_NAME = 'muhex-pos-v4';
 const ASSETS = [
   './',
   './index.html',
