@@ -1125,7 +1125,7 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   gap: 6px;
 }
 .cmd-search-pill svg { width: 13px; height: 13px; stroke: var(--primary); stroke-width: 2.3; fill: none; flex-shrink: 0; }
-.cmd-search-pill input { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; height: 100% !important; font-size: 12px !important; }
+.cmd-search-pill input { border: none; background: transparent; box-shadow: none; padding: 0; height: 100%; font-size: 12px; }
 
 .cmd-close-btn {
   width: 28px;
@@ -1142,7 +1142,7 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   justify-content: center;
   flex-shrink: 0;
 }
-.cmd-custom-view input { height: 28px !important; padding: 0 7px !important; font-size: 11.5px !important; }
+.cmd-custom-view input { height: 28px; padding: 0 7px; font-size: 11.5px; }
 .cmd-custom-add-btn {
   height: 28px;
   padding: 0 10px;
@@ -1707,17 +1707,19 @@ button:active { transform: scale(0.97); opacity: 0.9; }
 
 .oled-calc-shell {
   flex: 1 1 auto;
+  height: 100%;
   min-height: 0;
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: 6px 18px 10px 18px;
+  padding: 8px 18px 20px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background: var(--calc-bg);
   color: var(--calc-text);
   position: relative;
+  overflow: hidden;
 }
 
 .oled-top-icons {
@@ -1726,6 +1728,8 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  z-index: 5;
 }
 
 .oled-ico-btn {
@@ -1742,12 +1746,13 @@ button:active { transform: scale(0.97); opacity: 0.9; }
 }
 .oled-ico-btn:hover, .oled-ico-btn.active { color: var(--calc-text); background: var(--calc-ico-hover); }
 .oled-ico-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.oled-right-icons { display: flex; align-items: center; gap: 8px; }
+.oled-ico-btn:disabled { opacity: 0.28; cursor: default; pointer-events: none; }
+.oled-left-icons, .oled-right-icons { display: flex; align-items: center; gap: 8px; }
 
 .oled-drawer {
   display: none;
   position: absolute;
-  top: 44px;
+  top: 48px;
   left: 16px;
   right: 16px;
   background: var(--calc-drawer-bg);
@@ -1805,13 +1810,13 @@ button:active { transform: scale(0.97); opacity: 0.9; }
 .oled-tool-pill.green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
 
 .oled-display-area {
-  flex: 1 1 auto;
-  min-height: 105px;
+  flex: 1 1 88px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-end;
-  padding: 6px 4px 14px 4px;
+  padding: 6px 4px 12px 4px;
   overflow: hidden;
 }
 
@@ -1830,7 +1835,30 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   letter-spacing: -0.3px;
 }
 .oled-expr-text::-webkit-scrollbar { display: none; }
-.oled-expr-text.is-evaluated { font-size: 19px; color: var(--calc-sub); margin-bottom: 4px; }
+.oled-expr-text.is-evaluated { font-size: 19px; color: var(--calc-sub); margin-bottom: 4px; cursor: text; }
+.oled-expr-text { cursor: text; }
+.calc-ch, .calc-comma {
+  display: inline-block;
+  padding: 2px 0;
+  touch-action: manipulation;
+}
+.calc-ch.calc-op { padding: 2px 1.5px; color: var(--primary); }
+.oled-expr-text.is-evaluated .calc-ch.calc-op { color: inherit; }
+.calc-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--primary);
+  border-radius: 2px;
+  vertical-align: -0.14em;
+  margin: 0 -1px;
+  pointer-events: none;
+  animation: calcCaretBlink 1.05s steps(1, end) infinite;
+}
+@keyframes calcCaretBlink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
 
 .oled-preview-text {
   width: 100%;
@@ -1853,20 +1881,20 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px 14px;
-  padding-top: 6px;
+  gap: clamp(6px, 1.3vh, 10px) 14px;
+  padding-top: 8px;
   border-top: 1px solid var(--calc-divider);
 }
 
 .oled-key {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  max-height: 70px;
+  height: clamp(44px, 7.6vh, 66px);
+  height: clamp(44px, 7.6dvh, 66px);
   border-radius: var(--r-pill);
   border: none;
   background: var(--calc-key-bg);
   color: var(--calc-key-fg);
-  font-size: 26px;
+  font-size: clamp(21px, 3.2vh, 26px);
   font-weight: 400;
   cursor: pointer;
   display: flex;
@@ -1876,6 +1904,17 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-height: 660px) {
+  .oled-calc-shell { padding: 6px 14px 18px 14px; }
+  .oled-display-area { padding: 2px 4px 8px 4px; }
+  .oled-expr-text { font-size: 24px; }
+  .oled-preview-text { font-size: 20px; min-height: 24px; margin-top: 4px; }
+  .oled-preview-text.is-final { font-size: 30px; min-height: 36px; }
+  .oled-keypad { gap: 6px 10px; padding-top: 6px; }
+  .oled-key { height: clamp(40px, 7.2vh, 54px); height: clamp(40px, 7.2dvh, 54px); font-size: 21px; }
+  .oled-key.op-light, .oled-key.eq-charcoal { font-size: 24px; }
+}
+
 .oled-key:active { transform: scale(0.92); filter: brightness(0.9); }
 body.dark-mode .oled-key:active { filter: brightness(1.35); }
 .oled-key.op-light { background: var(--calc-op-bg); color: var(--calc-op-fg); font-size: 29px; }
@@ -1883,6 +1922,37 @@ body.dark-mode .oled-key:active { filter: brightness(1.35); }
 .oled-key svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 .empty-state { text-align: center; padding: 18px 12px; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+
+.backup-reminder-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  border-radius: var(--r-md);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 11px;
+  font-weight: 700;
+}
+.backup-reminder-banner.show { display: flex; }
+.backup-reminder-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.self-test-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-subtle);
+}
+.self-test-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
 
 .stock-hero-card {
   border: 1px solid var(--border-subtle);
@@ -3033,13 +3103,6 @@ input[type="text"], input[type="number"], textarea, select {
   z-index: 999;
   animation: burstParticle 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
 #toast {
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -3106,7 +3169,7 @@ input[type="text"], input[type="number"], textarea, select {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
-.receipt-shop-title, .receipt-date-pill, .r-item-name, .note-text-body, .oled-expr-text, .oled-preview-text {
+.receipt-shop-title, .receipt-date-pill, .r-item-name, .note-text-body, .oled-preview-text {
   user-select: text;
   -webkit-user-select: text;
 }
@@ -4758,6 +4821,14 @@ body.dark-mode #stockKeypadSheet {
     </div>
   </div>
 
+  <div class="backup-reminder-banner" id="dashBackupReminder" role="status">
+    <span id="dashBackupReminderText">Backup overdue</span>
+    <div class="backup-reminder-actions">
+      <button type="button" class="btn-mini b-pay" id="btnDashQuickBackup" style="height:24px; padding:0 9px; font-size:10px;">Backup Now</button>
+      <button type="button" class="btn-mini b-del" id="btnDismissBackupReminder" aria-label="Dismiss reminder" style="height:24px; padding:0 7px; font-size:10px;">✕</button>
+    </div>
+  </div>
+
   <div class="dash-hero-card">
     <div class="dash-hero-top">
       <div class="dash-hero-col">
@@ -5240,6 +5311,10 @@ body.dark-mode #stockKeypadSheet {
       <button class="btn-mini b-edit f-1" id="btnExportText" style="height:30px;">Copy JSON</button>
       <button class="btn-mini b-pay f-1" id="btnImportText" style="height:30px;">Paste JSON</button>
     </div>
+    <div class="self-test-row">
+      <span class="self-test-lbl" id="selfTestResultLbl">Integrity checks ready</span>
+      <button type="button" class="btn-mini b-edit" id="btnRunSelfTest" style="height:24px; padding:0 9px; font-size:10px;">Run Self-Test</button>
+    </div>
 
     <div id="exportTextBox" style="display:none; margin-top:8px;">
       <textarea id="outBackupText" readonly onclick="this.focus();this.select();"></textarea>
@@ -5260,27 +5335,26 @@ body.dark-mode #stockKeypadSheet {
 <main id="view-calc" class="view">
   <div class="oled-calc-shell">
     <div class="oled-top-icons">
-      <button class="oled-ico-btn" id="btnOledHistory" aria-label="Calculator History">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
-          <polyline points="3 3 3 8 8 8"></polyline>
-          <polyline points="12 7 12 12 15 15"></polyline>
-        </svg>
-      </button>
+      <div class="oled-left-icons">
+        <button class="oled-ico-btn" id="btnOledHistory" aria-label="Calculator History">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+            <polyline points="3 3 3 8 8 8"></polyline>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+        </button>
+
+        <button class="oled-ico-btn" id="btnOledUndo" aria-label="Undo Edit" title="Undo" disabled>
+          <svg viewBox="0 0 24 24">
+            <path d="M9 14 4 9l5-5"></path>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+          </svg>
+        </button>
+      </div>
 
       <div class="oled-right-icons">
         <button class="oled-ico-btn" id="btnCalcThemeToggle" aria-label="Toggle Theme">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        </button>
-
-        <button class="oled-ico-btn" id="btnOledTools" aria-label="Calculator Tools">
-          <svg viewBox="0 0 24 24">
-            <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"></path>
-            <path d="m14.5 12.5 2-2"></path>
-            <path d="m11.5 9.5 2-2"></path>
-            <path d="m8.5 6.5 2-2"></path>
-            <path d="m17.5 15.5 2-2"></path>
-          </svg>
         </button>
 
         <button class="oled-ico-btn" id="btnOledSqrt" aria-label="Square Root">
@@ -5298,24 +5372,6 @@ body.dark-mode #stockKeypadSheet {
         <button class="btn-mini b-del" id="btnClearTape" style="height:21px; padding:0 7px; font-size:9.5px;">Clear</button>
       </div>
       <div class="oled-tape-list" id="calcTapeStrip"></div>
-    </div>
-
-    <div class="oled-drawer" id="oledToolsDrawer">
-      <div class="oled-drawer-head">
-        <span>Tools</span>
-        <span id="calcMemBadge" style="color:var(--primary);">M: 0</span>
-      </div>
-      <div class="oled-tools-grid" id="calcMemRow">
-        <button class="oled-tool-pill green" id="btnCalcToPos">＋ POS</button>
-        <button class="oled-tool-pill accent" id="btnCalcCopyAns">⎘ Copy</button>
-        <button class="oled-tool-pill" data-m="+/-">+/−</button>
-        <button class="oled-tool-pill accent" data-m="+VAT">+15% VAT</button>
-        <button class="oled-tool-pill accent" data-m="-VAT">−15% VAT</button>
-        <button class="oled-tool-pill" data-m="MC">MC</button>
-        <button class="oled-tool-pill" data-m="MR">MR</button>
-        <button class="oled-tool-pill" data-m="M-">M−</button>
-        <button class="oled-tool-pill" data-m="M+">M+</button>
-      </div>
     </div>
 
     <div class="oled-display-area" id="oledDisplayArea">
@@ -5815,6 +5871,7 @@ body.dark-mode #stockKeypadSheet {
       accentTheme: "blue"
     },
     histFilter: "all",
+    histPageLimit: 40,
     stockFilter: "all",
     noteFilter: "all",
     noteDraft: { tag: "Note", urgent: false, pinned: false },
@@ -5829,6 +5886,8 @@ body.dark-mode #stockKeypadSheet {
       exp: "",
       ans: "",
       isEvaluated: false,
+      cursor: 0,
+      undoStack: [],
       mem: 0,
       tape: []
     },
@@ -6126,7 +6185,8 @@ body.dark-mode #stockKeypadSheet {
             var isCus = kStr.indexOf("cus_") === 0;
             var baseName = isCus ? ln.name : String(ln.name).replace(/\s*\[(Ctn|Pc|Doz|cs\.ps)\]$/i, "").trim();
             var matchedProd = !isCus ? State.products.find(function(x) { return String(x.id) === kStr.split("_")[0] || x.name.toLowerCase() === baseName.toLowerCase(); }) : null;
-            if (!skuMap[baseName]) skuMap[baseName] = { name: baseName, prodId: matchedProd ? matchedProd.id : null, qty: 0, pcs: 0, pack: matchedProd ? Math.max(1, matchedProd.pack || 1) : 1, isCus: isCus, rev: 0 };
+            var itemPack = (ln.pack && parseInt(ln.pack, 10) > 0) ? parseInt(ln.pack, 10) : (matchedProd ? Math.max(1, matchedProd.pack || 1) : 1);
+            if (!skuMap[baseName]) skuMap[baseName] = { name: baseName, prodId: matchedProd ? matchedProd.id : null, qty: 0, pcs: 0, pack: itemPack, isCus: isCus, rev: 0 };
             if (isCus) {
               skuMap[baseName].qty = round4(skuMap[baseName].qty + round4(ln.qty));
               unitTotals.Cus = round4((unitTotals.Cus || 0) + round4(ln.qty));
@@ -6190,6 +6250,7 @@ body.dark-mode #stockKeypadSheet {
   var IdVault = (function() {
     var DB_NAME = "MuhexPOS_Vault_DB";
     var STORE_NAME = "kv";
+    var _ready = false;
     function openDb(cb) {
       try {
         if (!window.indexedDB) return cb(null);
@@ -6198,19 +6259,34 @@ body.dark-mode #stockKeypadSheet {
           var db = ev.target.result;
           if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
         };
-        req.onsuccess = function(ev) { cb(ev.target.result); };
+        req.onsuccess = function(ev) {
+          _ready = true;
+          cb(ev.target.result);
+        };
         req.onerror = function() { cb(null); };
       } catch (e) { cb(null); }
     }
     return {
-      write: function(payloadObj) {
+      isReady: function() { return _ready; },
+      write: function(payloadObj, onDone) {
         openDb(function(db) {
-          if (!db) return;
+          if (!db) { if (onDone) onDone(false); return; }
           try {
             var tx = db.transaction(STORE_NAME, "readwrite");
             tx.objectStore(STORE_NAME).put(payloadObj, "master");
-            tx.oncomplete = function() { try { db.close(); } catch (e) {} };
-          } catch (e) { try { db.close(); } catch (err) {} }
+            tx.oncomplete = function() {
+              _ready = true;
+              try { db.close(); } catch (e) {}
+              if (onDone) onDone(true);
+            };
+            tx.onerror = function() {
+              try { db.close(); } catch (e) {}
+              if (onDone) onDone(false);
+            };
+          } catch (e) {
+            try { db.close(); } catch (err) {}
+            if (onDone) onDone(false);
+          }
         });
       },
       read: function(cb) {
@@ -6402,7 +6478,7 @@ body.dark-mode #stockKeypadSheet {
           var pcs = hasPcs ? Math.max(1, Math.round(ln.pieces)) : Math.max(1, Math.round(q));
           var cspsStr = ln.csps !== undefined ? String(ln.csps) : String(q);
           var tot = (ln.total !== undefined && sanitizePositiveNumber(ln.total, 2) > 0) ? sanitizePositiveNumber(ln.total, 2) : round2(pcs * p);
-          return {
+          var itemObj = {
             id: Number(ln.id) || generateUid(),
             key: keyStr,
             name: String(ln.name),
@@ -6412,6 +6488,8 @@ body.dark-mode #stockKeypadSheet {
             qty: parseFloat(cspsStr) || q,
             total: tot
           };
+          if (ln.pack && parseInt(ln.pack, 10) > 0) itemObj.pack = parseInt(ln.pack, 10);
+          return itemObj;
         }
         return {
           id: Number(ln.id) || generateUid(),
@@ -6563,7 +6641,8 @@ body.dark-mode #stockKeypadSheet {
       data: getBackupJson()
     };
     stack.unshift(snap);
-    if (stack.length > 3) stack = stack.slice(0, 3);
+    var maxSnaps = getStorageUsageKb() > 1200 ? 1 : 2;
+    if (stack.length > maxSnaps) stack = stack.slice(0, maxSnaps);
     try { localStorage.removeItem("ul_pos_safety_snap_v11"); } catch (e) {}
     safeStorageSet("ul_pos_safety_stack_v11", stack);
   }
@@ -6595,32 +6674,33 @@ body.dark-mode #stockKeypadSheet {
     var ok5 = safeStorageSet("ul_pos_notes_v11", State.dailyNotes);
     var ok6 = safeStorageSet("ul_pos_settings_v11", State.settings);
     safeStorageSet("ul_pos_calc_v11", { mem: State.calc.mem, tape: State.calc.tape });
-    if (getStorageUsageKb() < 2600) {
-      safeStorageSet("ul_pos_master_vault_v11", {
-        ts: Date.now(),
-        products: State.products,
-        history: State.history,
-        expenses: State.expenses,
-        dailyStock: State.dailyStock,
-        dailyNotes: State.dailyNotes,
-        settings: getExportableSettings()
-      });
-    }
-    safeStorageSet("ul_pos_last_save_v11", String(Date.now()));
-    saveDraftStorage();
-    updateSafetyStatusUI();
-    IdVault.write({
-      ts: Date.now(),
+    var saveTs = Date.now();
+    var vaultPayload = {
+      ts: saveTs,
       products: State.products,
       history: State.history,
       expenses: State.expenses,
       dailyStock: State.dailyStock,
       dailyNotes: State.dailyNotes,
-      settings: getExportableSettings()
-    });
-    if (!ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6) {
-      notify("Storage Full! Export Backup Now");
+      settings: getExportableSettings(),
+      calc: { mem: State.calc.mem, tape: State.calc.tape }
+    };
+    if (!IdVault.isReady() && getStorageUsageKb() < 1800) {
+      safeStorageSet("ul_pos_master_vault_v11", vaultPayload);
+    } else if (IdVault.isReady()) {
+      try { localStorage.removeItem("ul_pos_master_vault_v11"); } catch (e) {}
     }
+    safeStorageSet("ul_pos_last_save_v11", String(saveTs));
+    saveDraftStorage();
+    IdVault.write(vaultPayload, function(idbOk) {
+      updateSafetyStatusUI();
+      if ((!ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6) && !idbOk) {
+        notify("Storage Full! Export Backup Now");
+      } else if ((!ok2 || !ok3 || !ok4) && idbOk) {
+        notify("Saved to IndexedDB Vault — Export Backup Soon");
+      }
+    });
+    updateSafetyStatusUI();
   }
 
   var _saveStorageTimer = null;
@@ -6689,24 +6769,35 @@ body.dark-mode #stockKeypadSheet {
     State.expenses.forEach(function(ex) { if (ex && Number(ex.id) > _lastGeneratedUid) _lastGeneratedUid = Number(ex.id); });
     _isHydrated = true;
 
-    if (State.history.length === 0 && State.expenses.length === 0) {
-      IdVault.read(function(mirror) {
-        if (!mirror || typeof mirror !== "object") return;
-        var hasMirrorData = (Array.isArray(mirror.history) && mirror.history.length > 0)
-          || (Array.isArray(mirror.expenses) && mirror.expenses.length > 0);
-        if (hasMirrorData && State.history.length === 0 && State.expenses.length === 0) {
-          if (Array.isArray(mirror.products) && mirror.products.length > 0) State.products = sanitizeProducts(mirror.products);
-          if (Array.isArray(mirror.history)) State.history = sanitizeHistory(mirror.history);
-          if (Array.isArray(mirror.expenses)) State.expenses = sanitizeExpenses(mirror.expenses);
-          if (mirror.dailyStock) State.dailyStock = sanitizeDailyStock(mirror.dailyStock);
-          if (mirror.dailyNotes) State.dailyNotes = sanitizeDailyNotes(mirror.dailyNotes);
-          if (mirror.settings) applySettingsObject(mirror.settings);
-          saveStorage();
-          render();
-          notify("Recovered Saved Data");
+    var localLastSaveTs = 0;
+    try { localLastSaveTs = parseInt(localStorage.getItem("ul_pos_last_save_v11") || "0", 10) || 0; } catch (err) {}
+    IdVault.read(function(mirror) {
+      updateSafetyStatusUI();
+      if (!mirror || typeof mirror !== "object") return;
+      var mirrorTs = Number(mirror.ts) || 0;
+      var hasMirrorData = (Array.isArray(mirror.history) && mirror.history.length > 0)
+        || (Array.isArray(mirror.expenses) && mirror.expenses.length > 0);
+      var localEmpty = State.history.length === 0 && State.expenses.length === 0;
+      var idbIsNewer = mirrorTs > localLastSaveTs + 500 && hasMirrorData;
+      if ((localEmpty && hasMirrorData) || idbIsNewer) {
+        if (Array.isArray(mirror.products) && mirror.products.length > 0) State.products = sanitizeProducts(mirror.products);
+        if (Array.isArray(mirror.history)) State.history = sanitizeHistory(mirror.history);
+        if (Array.isArray(mirror.expenses)) State.expenses = sanitizeExpenses(mirror.expenses);
+        if (mirror.dailyStock) State.dailyStock = sanitizeDailyStock(mirror.dailyStock);
+        if (mirror.dailyNotes) State.dailyNotes = sanitizeDailyNotes(mirror.dailyNotes);
+        if (mirror.settings) applySettingsObject(mirror.settings);
+        if (mirror.calc && typeof mirror.calc === "object") {
+          if (typeof mirror.calc.mem === "number" && isFinite(mirror.calc.mem)) State.calc.mem = mirror.calc.mem;
+          if (Array.isArray(mirror.calc.tape)) State.calc.tape = mirror.calc.tape.slice(0, 25);
         }
-      });
-    }
+        State.history.forEach(function(hRec) { if (hRec && Number(hRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(hRec.id); });
+        State.expenses.forEach(function(exRec) { if (exRec && Number(exRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(exRec.id); });
+        render();
+        updateCalcUI();
+        updateSafetyStatusUI();
+        notify(localEmpty ? "Recovered from IndexedDB Vault" : "Synced latest data from Vault");
+      }
+    });
     try {
       if (navigator.storage && navigator.storage.persist) {
         navigator.storage.persist().catch(function() {});
@@ -6806,8 +6897,6 @@ body.dark-mode #stockKeypadSheet {
 
   function renderCalcTape() {
     var strip = document.getElementById("calcTapeStrip");
-    var memBadge = document.getElementById("calcMemBadge");
-    if (memBadge) memBadge.textContent = "M: " + fmtCalc(State.calc.mem);
     if (!strip) return;
     if (State.calc.tape.length === 0) {
       strip.innerHTML = '<div style="font-size:11px; color:var(--calc-sub); text-align:center; padding:12px;">Empty</div>';
@@ -6818,13 +6907,24 @@ body.dark-mode #stockKeypadSheet {
       var row = document.createElement("div");
       row.className = "oled-tape-item";
       row.innerHTML = '<div class="t-exp">' + escHtml(entry.expr) + '</div><div class="t-ans">= ' + fmtCalc(entry.ans) + "</div>";
-      row.onclick = function() {
-        State.calc.exp = String(entry.ans);
-        State.calc.ans = entry.ans;
-        State.calc.isEvaluated = false;
+      row.onclick = function(ev) {
+        pushCalcUndo();
+        var clickedExp = ev.target && ev.target.closest(".t-exp");
+        if (clickedExp && entry.rawExpr) {
+          State.calc.exp = String(entry.rawExpr);
+          State.calc.cursor = State.calc.exp.length;
+          State.calc.isEvaluated = false;
+          notify("Editing expression");
+        } else {
+          State.calc.exp = String(entry.ans);
+          State.calc.cursor = State.calc.exp.length;
+          State.calc.ans = entry.ans;
+          State.calc.isEvaluated = false;
+          notify("Loaded");
+        }
         document.getElementById("oledHistDrawer").classList.remove("open");
+        document.getElementById("btnOledHistory").classList.remove("active");
         updateCalcUI();
-        notify("Loaded");
       };
       strip.appendChild(row);
     });
@@ -6833,24 +6933,98 @@ body.dark-mode #stockKeypadSheet {
   function pushCalcTape(exprStr, ansVal) {
     var pretty = formatPrettyExpression(exprStr);
     if (!pretty) return;
-    State.calc.tape.unshift({ expr: pretty, ans: ansVal });
+    State.calc.tape.unshift({ expr: pretty, rawExpr: String(exprStr || ""), ans: ansVal });
     if (State.calc.tape.length > 25) State.calc.tape.pop();
     safeStorageSet("ul_pos_calc_v11", { mem: State.calc.mem, tape: State.calc.tape });
     renderCalcTape();
   }
 
+  function getCalcCursor() {
+    var len = State.calc.exp.length;
+    if (typeof State.calc.cursor !== "number" || isNaN(State.calc.cursor)) return len;
+    if (State.calc.cursor < 0) return 0;
+    if (State.calc.cursor > len) return len;
+    return State.calc.cursor;
+  }
+
+  function pushCalcUndo() {
+    if (!Array.isArray(State.calc.undoStack)) State.calc.undoStack = [];
+    var snap = {
+      exp: State.calc.exp,
+      ans: State.calc.ans,
+      isEvaluated: State.calc.isEvaluated,
+      cursor: getCalcCursor()
+    };
+    var prev = State.calc.undoStack[State.calc.undoStack.length - 1];
+    if (prev && prev.exp === snap.exp && prev.isEvaluated === snap.isEvaluated && prev.cursor === snap.cursor) return;
+    State.calc.undoStack.push(snap);
+    if (State.calc.undoStack.length > 30) State.calc.undoStack.shift();
+  }
+
+  function undoCalcEdit() {
+    if (!Array.isArray(State.calc.undoStack) || State.calc.undoStack.length === 0) return;
+    var snap = State.calc.undoStack.pop();
+    State.calc.exp = snap.exp;
+    State.calc.ans = snap.ans;
+    State.calc.isEvaluated = snap.isEvaluated;
+    State.calc.cursor = snap.cursor;
+    updateCalcUI();
+  }
+
+  function buildCalcDisplayHtml(raw, cursorPos, showCaret) {
+    if (!raw) {
+      return showCaret ? '<span class="calc-ch" data-i="0" style="opacity:0.55">0</span><span class="calc-caret"></span>' : "0";
+    }
+    var parts = [];
+    var caret = '<span class="calc-caret"></span>';
+    var re = /\d+(?:\.\d*)?|./g;
+    var m;
+    while ((m = re.exec(raw)) !== null) {
+      var tok = m[0];
+      var start = m.index;
+      if (/^\d/.test(tok)) {
+        var dotIdx = tok.indexOf(".");
+        var intPart = dotIdx === -1 ? tok : tok.slice(0, dotIdx);
+        var decPart = dotIdx === -1 ? "" : tok.slice(dotIdx);
+        for (var j = 0; j < intPart.length; j++) {
+          var idx = start + j;
+          if (showCaret && cursorPos === idx) parts.push(caret);
+          if (j > 0 && (intPart.length - j) % 3 === 0) {
+            parts.push('<span class="calc-comma" data-i="' + idx + '">,</span>');
+          }
+          parts.push('<span class="calc-ch" data-i="' + idx + '">' + intPart.charAt(j) + "</span>");
+        }
+        for (var d = 0; d < decPart.length; d++) {
+          var dIdx = start + intPart.length + d;
+          if (showCaret && cursorPos === dIdx) parts.push(caret);
+          parts.push('<span class="calc-ch" data-i="' + dIdx + '">' + decPart.charAt(d) + "</span>");
+        }
+      } else {
+        if (showCaret && cursorPos === start) parts.push(caret);
+        var sym = tok === "*" ? "×" : (tok === "/" ? "÷" : (tok === "-" ? "−" : tok));
+        var isOp = /[+\-*\/%()√]/.test(tok);
+        parts.push('<span class="calc-ch' + (isOp ? " calc-op" : "") + '" data-i="' + start + '">' + escHtml(sym) + "</span>");
+      }
+    }
+    if (showCaret && cursorPos >= raw.length) parts.push(caret);
+    return parts.join("");
+  }
+
   function updateCalcUI() {
     var mainEl = document.getElementById("calcMain");
     var subEl = document.getElementById("calcSub");
-    var prettyExp = formatPrettyExpression(State.calc.exp);
+    var undoBtn = document.getElementById("btnOledUndo");
+    if (undoBtn) undoBtn.disabled = !(State.calc.undoStack && State.calc.undoStack.length > 0);
+    var cur = getCalcCursor();
+    State.calc.cursor = cur;
 
     if (State.calc.isEvaluated) {
-      mainEl.textContent = prettyExp;
+      mainEl.innerHTML = buildCalcDisplayHtml(State.calc.exp, cur, false);
       mainEl.classList.add("is-evaluated");
       subEl.textContent = fmtCalc(State.calc.ans);
       subEl.classList.add("is-final");
     } else {
-      mainEl.textContent = prettyExp || "0";
+      mainEl.innerHTML = buildCalcDisplayHtml(State.calc.exp, cur, !!State.calc.exp);
       mainEl.classList.remove("is-evaluated");
       subEl.classList.remove("is-final");
       var hasOperator = /[\+\-\*\/%\(\)√]/.test(State.calc.exp.replace(/^-/, ""));
@@ -6863,15 +7037,13 @@ body.dark-mode #stockKeypadSheet {
         State.calc.ans = "";
       }
     }
-    mainEl.scrollTop = mainEl.scrollHeight;
+    if (cur >= State.calc.exp.length) mainEl.scrollTop = mainEl.scrollHeight;
     renderCalcTape();
   }
 
   function closeOledDrawers() {
     document.getElementById("oledHistDrawer").classList.remove("open");
-    document.getElementById("oledToolsDrawer").classList.remove("open");
     document.getElementById("btnOledHistory").classList.remove("active");
-    document.getElementById("btnOledTools").classList.remove("active");
   }
 
   /* ==========================================================================
@@ -7045,19 +7217,43 @@ body.dark-mode #stockKeypadSheet {
     saveStorage();
   }
 
+  var _backupReminderDismissed = false;
+
+  function getBackupOverdueDays() {
+    var totalRecs = State.history.length + State.expenses.length;
+    if (totalRecs === 0) return -1;
+    var rawTs = 0;
+    try { rawTs = parseInt(localStorage.getItem("ul_pos_last_backup_v11") || "0", 10) || 0; } catch (e) {}
+    if (!rawTs) return 999;
+    var diffDays = Math.floor((Date.now() - rawTs) / 86400000);
+    return diffDays;
+  }
+
   function updateSafetyStatusUI() {
     var infoEl = document.getElementById("lblLastSavedInfo");
     var undoBtn = document.getElementById("btnUndoRecovery");
     var barEl = document.getElementById("safetyStatusBar");
     var healthEl = document.getElementById("backupHealthLbl");
+    var bannerEl = document.getElementById("dashBackupReminder");
+    var bannerTxt = document.getElementById("dashBackupReminderText");
     var kb = getStorageUsageKb();
+    var overdueDays = getBackupOverdueDays();
+    var isOverdue = overdueDays >= 7;
+
     if (infoEl) {
       var totalRecs = State.history.length + State.expenses.length;
-      infoEl.textContent = State.products.length + " SKUs • " + totalRecs + " Logs • " + kb + " KB";
+      var vaultTag = IdVault.isReady() ? " • IDB Vault" : "";
+      infoEl.textContent = State.products.length + " SKUs • " + totalRecs + " Logs • " + kb + " KB" + vaultTag;
     }
     if (barEl && healthEl) {
       if (kb > 3500) {
         healthEl.textContent = "⚠ Storage High";
+        healthEl.style.color = "var(--warn)";
+        barEl.style.background = "var(--warn-soft)";
+        barEl.style.borderColor = "var(--warn-border)";
+        barEl.style.color = "var(--warn)";
+      } else if (isOverdue) {
+        healthEl.textContent = overdueDays >= 999 ? "⚠ Not Backed Up" : ("⚠ " + overdueDays + "d Since Backup");
         healthEl.style.color = "var(--warn)";
         barEl.style.background = "var(--warn-soft)";
         barEl.style.borderColor = "var(--warn-border)";
@@ -7068,6 +7264,16 @@ body.dark-mode #stockKeypadSheet {
         barEl.style.background = "var(--green-soft)";
         barEl.style.borderColor = "var(--green-border)";
         barEl.style.color = "var(--green)";
+      }
+    }
+    if (bannerEl && bannerTxt) {
+      if (isOverdue && !_backupReminderDismissed) {
+        bannerTxt.textContent = overdueDays >= 999
+          ? "No JSON backup yet — export a copy to protect your sales."
+          : ("Backup overdue (" + overdueDays + " days since last export).");
+        bannerEl.classList.add("show");
+      } else {
+        bannerEl.classList.remove("show");
       }
     }
     if (undoBtn) {
@@ -7123,7 +7329,6 @@ body.dark-mode #stockKeypadSheet {
     bar.style.transform = "translate3d(" + targetX + "px, 0, 0)";
   }
 
-  function spawnFloatChip() {}
 
   function animateNumericRoll(el, targetVal) {
     if (!el) return;
@@ -7829,9 +8034,6 @@ body.dark-mode #stockKeypadSheet {
         return true;
       });
 
-      var nowDate = new Date();
-      var nowHHMM = String(nowDate.getHours()).padStart(2, "0") + ":" + String(nowDate.getMinutes()).padStart(2, "0");
-
       notesEl.innerHTML = "";
       if (visibleNotes.length === 0) {
         notesEl.innerHTML = '<div class="empty-state" style="padding:10px;">' + (collectedNotes.length === 0 ? "No notes yet" : "No matching notes") + '</div>';
@@ -7993,7 +8195,10 @@ body.dark-mode #stockKeypadSheet {
       return;
     }
 
-    filteredFeed.forEach(function(item) {
+    var pageLimit = Math.max(40, State.histPageLimit || 40);
+    var visibleFeed = filteredFeed.slice(0, pageLimit);
+
+    visibleFeed.forEach(function(item) {
       var box = document.createElement("div");
       box.className = "receipt-box";
       var prettyTime = formatShortDate(item.time, true);
@@ -8222,6 +8427,21 @@ body.dark-mode #stockKeypadSheet {
         hList.appendChild(box);
       }
     });
+
+    if (filteredFeed.length > visibleFeed.length) {
+      var remaining = filteredFeed.length - visibleFeed.length;
+      var loadMoreBtn = document.createElement("button");
+      loadMoreBtn.type = "button";
+      loadMoreBtn.className = "btn-expand-top-prods";
+      loadMoreBtn.style.marginTop = "4px";
+      loadMoreBtn.style.marginBottom = "8px";
+      loadMoreBtn.textContent = "Load More (" + remaining + " remaining)";
+      loadMoreBtn.onclick = function() {
+        State.histPageLimit = pageLimit + 40;
+        render();
+      };
+      hList.appendChild(loadMoreBtn);
+    }
   }
 
   function scrollReorderedRowIntoView(prodId) {
@@ -8389,6 +8609,7 @@ body.dark-mode #stockKeypadSheet {
   function computePosSoldForStockDate(stockDate) {
     var pieces = {};
     var values = {};
+    var unmatchedValue = 0;
     State.history.forEach(function(rec) {
       if (toDateKey(rec.id) === stockDate) {
         (rec.items || []).forEach(function(ln) {
@@ -8400,45 +8621,57 @@ body.dark-mode #stockKeypadSheet {
             var cleanN = String(ln.name).replace(/\s*\[(Ctn|Pc|Doz|cs\.ps)\]$/i, "").trim().toLowerCase();
             prod = State.products.find(function(x) { return x.name.toLowerCase() === cleanN; });
           }
-          if (!prod) return;
+          if (!prod) {
+            unmatchedValue = round2(unmatchedValue + round2(ln.total));
+            return;
+          }
           var pcs = getCartItemPieces(ln, prod);
           pieces[prod.id] = (pieces[prod.id] || 0) + pcs;
           values[prod.id] = round2((values[prod.id] || 0) + round2(ln.total));
         });
       }
     });
-    return { pieces: pieces, values: values };
+    return { pieces: pieces, values: values, unmatchedValue: unmatchedValue };
   }
 
   function renderStockView(activeDate) {
     var stockDate = (activeDate === "all") ? toDateKey(Date.now()) : activeDate;
-    if (!State.dailyStock[stockDate]) State.dailyStock[stockDate] = {};
-    var dayMap = State.dailyStock[stockDate];
-
     var posSoldData = computePosSoldForStockDate(stockDate);
     var posSoldPieces = posSoldData.pieces;
     var posSoldValue = posSoldData.values;
+    var unmatchedPosVal = posSoldData.unmatchedValue || 0;
 
     var prevDateKey = findPreviousStockDateKey(stockDate);
-
     var stockProducts = State.products.filter(function(p) { return !p.hidden; });
-    stockProducts.forEach(function(p) {
+
+    function getAutoYRetForProduct(p) {
       var pk = Math.max(1, p.pack || 1);
-      if (!dayMap[p.id]) {
-        var autoYRet = "0";
-        if (State.settings.autoPullYRet !== false && prevDateKey && State.dailyStock[prevDateKey] && State.dailyStock[prevDateKey][p.id]) {
-          var prevPcs = parseCtnPcToPieces(State.dailyStock[prevDateKey][p.id].tRet, pk);
-          autoYRet = piecesToCtnPcInput(prevPcs, pk);
-        }
-        dayMap[p.id] = { yRet: autoYRet, tIss: "0", tRet: "" };
+      if (State.settings.autoPullYRet !== false && prevDateKey && State.dailyStock[prevDateKey] && State.dailyStock[prevDateKey][p.id]) {
+        var prevPcs = parseCtnPcToPieces(State.dailyStock[prevDateKey][p.id].tRet, pk);
+        return piecesToCtnPcInput(prevPcs, pk);
       }
-    });
+      return "0";
+    }
+
+    function readStockEntry(p) {
+      var existingDay = State.dailyStock[stockDate];
+      if (existingDay && existingDay[p.id]) return existingDay[p.id];
+      return { yRet: getAutoYRetForProduct(p), tIss: "0", tRet: "" };
+    }
+
+    function ensureWritableStockEntry(p) {
+      if (!State.dailyStock[stockDate]) State.dailyStock[stockDate] = {};
+      if (!State.dailyStock[stockDate][p.id]) {
+        State.dailyStock[stockDate][p.id] = { yRet: getAutoYRetForProduct(p), tIss: "0", tRet: "" };
+      }
+      return State.dailyStock[stockDate][p.id];
+    }
 
     function computeSkuStockMetrics(p) {
       var pk = Math.max(1, p.pack || 1);
       var pcRate = getPiecePrice(p);
       var ctnRate = round2(pcRate * pk);
-      var entry = dayMap[p.id] || { yRet: "0", tIss: "0", tRet: "" };
+      var entry = readStockEntry(p);
       var yRetPcs = parseCtnPcToPieces(entry.yRet, pk);
       var tIssPcs = parseCtnPcToPieces(entry.tIss, pk);
       var hasTRet = (entry.tRet !== undefined && entry.tRet !== null && String(entry.tRet).trim() !== "");
@@ -8479,7 +8712,7 @@ body.dark-mode #stockKeypadSheet {
       var sumBegCtn = 0, sumBegPc = 0;
       var sumTRetCtn = 0, sumTRetPc = 0;
       var sumSoldCtn = 0, sumSoldPc = 0;
-      var sumExpectedVal = 0, sumPosVal = 0;
+      var sumExpectedVal = 0, sumPosVal = unmatchedPosVal;
       var cntAll = stockProducts.length;
       var cntActive = 0, cntDiff = 0, cntOk = 0, cntShort = 0, cntNeg = 0, cntPending = 0;
 
@@ -8652,9 +8885,10 @@ body.dark-mode #stockKeypadSheet {
         ev.stopPropagation();
         var cur = computeSkuStockMetrics(p);
         var remPcs = Math.max(0, cur.begPcs - cur.posPcs);
-        entry.tRet = piecesToCtnPcInput(remPcs, pk);
+        var writable = ensureWritableStockEntry(p);
+        writable.tRet = piecesToCtnPcInput(remPcs, pk);
         var tretInp = card.querySelector('input[data-stock-field="tRet"]');
-        if (tretInp) tretInp.value = entry.tRet;
+        if (tretInp) tretInp.value = writable.tRet;
         saveStorage();
         if (State.stockFilter !== "all") render();
         else {
@@ -8775,15 +9009,16 @@ body.dark-mode #stockKeypadSheet {
         inp.onclick = function() { this.select(); };
 
         function syncFieldValue(rawStr, normalizeDisplay) {
+          var writable = ensureWritableStockEntry(p);
           var trimmed = String(rawStr || "").trim();
           if (isTRetField && trimmed === "") {
-            entry[fieldKey] = "";
+            writable[fieldKey] = "";
             if (normalizeDisplay) inp.value = "";
             return;
           }
           var pks = parseCtnPcToPieces(trimmed, pk);
-          entry[fieldKey] = piecesToCtnPcInput(pks, pk);
-          if (normalizeDisplay) inp.value = entry[fieldKey];
+          writable[fieldKey] = piecesToCtnPcInput(pks, pk);
+          if (normalizeDisplay) inp.value = writable[fieldKey];
         }
 
         inp.addEventListener("input", function() {
@@ -9174,11 +9409,6 @@ body.dark-mode #stockKeypadSheet {
 
   function syncDynamicSettingsUI() {
     document.body.classList.toggle("reduce-motion", !!State.settings.reduceMotion);
-    var vatVal = (State.settings && State.settings.vatRate !== undefined) ? round2(State.settings.vatRate) : 15;
-    var plusVatBtn = document.querySelector('#calcMemRow [data-m="+VAT"]');
-    var minusVatBtn = document.querySelector('#calcMemRow [data-m="-VAT"]');
-    if (plusVatBtn) plusVatBtn.textContent = "+" + vatVal + "% VAT";
-    if (minusVatBtn) minusVatBtn.textContent = "−" + vatVal + "% VAT";
 
     var chipsWrap = document.getElementById("bankQuickChips");
     if (chipsWrap) {
@@ -9327,6 +9557,7 @@ body.dark-mode #stockKeypadSheet {
         existing.key = key;
         existing.name = prod.name;
         existing.price = pcRate;
+        existing.pack = pk;
         existing.pieces = pcs;
         existing.csps = cspsStr;
         existing.qty = parseFloat(cspsStr) || 0;
@@ -9338,6 +9569,7 @@ body.dark-mode #stockKeypadSheet {
           key: key,
           name: prod.name,
           price: pcRate,
+          pack: pk,
           pieces: pcs,
           csps: cspsStr,
           qty: parseFloat(cspsStr) || 0,
@@ -10010,6 +10242,7 @@ body.dark-mode #stockKeypadSheet {
       var btn = e.target.closest(".hist-seg-btn");
       if (!btn) return;
       State.histFilter = btn.getAttribute("data-hf");
+      State.histPageLimit = 40;
       render();
     };
 
@@ -10225,10 +10458,10 @@ body.dark-mode #stockKeypadSheet {
     document.getElementById("inpCatalogSearch").oninput = debouncedRender;
     document.getElementById("inpStockSearch").oninput = debouncedRender;
 
-    document.getElementById("btnUniM5").onclick = function() { spawnFloatChip("−5", this); adjustActiveTarget(-5); };
-    document.getElementById("btnUniMinus").onclick = function() { spawnFloatChip("−1", this); adjustActiveTarget(-1); };
-    document.getElementById("btnUniPlus").onclick = function() { spawnFloatChip("+1", this); adjustActiveTarget(1); };
-    document.getElementById("btnUniP5").onclick = function() { spawnFloatChip("+5", this); adjustActiveTarget(5); };
+    document.getElementById("btnUniM5").onclick = function() { adjustActiveTarget(-5); };
+    document.getElementById("btnUniMinus").onclick = function() { adjustActiveTarget(-1); };
+    document.getElementById("btnUniPlus").onclick = function() { adjustActiveTarget(1); };
+    document.getElementById("btnUniP5").onclick = function() { adjustActiveTarget(5); };
 
     document.getElementById("inpUniQty").onclick = function() { this.select(); };
     document.getElementById("inpUniQty").onchange = function() {
@@ -10392,6 +10625,13 @@ body.dark-mode #stockKeypadSheet {
         var curStyle = (idx % 2 === 1) ? "sAltCur" : "sCur";
         dataRowCount++;
 
+        var tRetCellTxt = hasTR ? piecesToCtnPcInput(rPcs, pk) : "";
+        var stockSoldCellTxt = hasTR ? (soldPcs < 0 ? ("-" + piecesToCtnPcInput(Math.abs(soldPcs), pk)) : piecesToCtnPcInput(soldPcs, pk)) : "—";
+        var diffQtyCellTxt = !hasTR ? (isActive ? "Pending" : "0") : (diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk));
+        var diffCurCellXml = hasTR
+          ? ('<Cell ss:StyleID="' + curStyle + '" ss:Formula="=RC[-1]-RC[-2]"><Data ss:Type="Number">' + diffVal.toFixed(2) + '</Data></Cell>')
+          : ('<Cell ss:StyleID="' + curStyle + '"><Data ss:Type="Number">0.00</Data></Cell>');
+
         rowsXml.push(
           '<Row ss:Height="21">'
           + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="Number">' + (idx + 1) + '</Data></Cell>'
@@ -10401,13 +10641,13 @@ body.dark-mode #stockKeypadSheet {
           + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(yPcs, pk)) + '</Data></Cell>'
           + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(iPcs, pk)) + '</Data></Cell>'
           + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(begPcs, pk)) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(rPcs, pk)) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(soldPcs < 0 ? ("-" + piecesToCtnPcInput(Math.abs(soldPcs), pk)) : piecesToCtnPcInput(soldPcs, pk)) + '</Data></Cell>'
+          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(tRetCellTxt) + '</Data></Cell>'
+          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(stockSoldCellTxt) + '</Data></Cell>'
           + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(pPcs, pk)) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + statusStyle + '"><Data ss:Type="String">' + escXml(diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk)) + '</Data></Cell>'
+          + '<Cell ss:StyleID="' + statusStyle + '"><Data ss:Type="String">' + escXml(diffQtyCellTxt) + '</Data></Cell>'
           + '<Cell ss:StyleID="' + curStyle + '"><Data ss:Type="Number">' + expVal.toFixed(2) + '</Data></Cell>'
           + '<Cell ss:StyleID="' + curStyle + '"><Data ss:Type="Number">' + posVal.toFixed(2) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + curStyle + '" ss:Formula="=RC[-1]-RC[-2]"><Data ss:Type="Number">' + diffVal.toFixed(2) + '</Data></Cell>'
+          + diffCurCellXml
           + '<Cell ss:StyleID="' + statusStyle + '"><Data ss:Type="String">' + escXml(statusTxt) + '</Data></Cell>'
           + '</Row>'
         );
@@ -10500,7 +10740,7 @@ body.dark-mode #stockKeypadSheet {
       var activeDate = syncDateSelectors();
       var stockDate = (activeDate === "all") ? toDateKey(Date.now()) : activeDate;
       var xml = buildStockExcelXml(stockDate);
-      var safeStore = ((State.settings && State.settings.storeName) ? State.settings.storeName : "Poseeb").replace(/[^a-zA-Z0-9_-]+/g, "_") || "Muhex POS";
+      var safeStore = ((State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex_POS").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Muhex_POS";
       var fileName = safeStore + "_Stock_Report_" + stockDate + ".xls";
       try {
         if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
@@ -10688,9 +10928,10 @@ body.dark-mode #stockKeypadSheet {
     document.getElementById("btnDownloadFile").onclick = function() {
       try {
         var jsonPayload = getBackupJson();
-        var safeStore = ((State.settings && State.settings.storeName) ? State.settings.storeName : "Poseeb").replace(/[^a-zA-Z0-9_-]+/g, "_") || "Muhex POS";
+        var safeStore = ((State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex_POS").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Muhex_POS";
         var fileName = safeStore + "_Backup_" + new Date().toISOString().slice(0, 10) + ".json";
         safeStorageSet("ul_pos_last_backup_v11", String(Date.now()));
+        updateSafetyStatusUI();
         if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
           window.AndroidBridge.saveFile(fileName, jsonPayload);
           notify("Backup Saved");
@@ -10781,34 +11022,70 @@ body.dark-mode #stockKeypadSheet {
       if (!isOpen) { d.classList.add("open"); this.classList.add("active"); }
     };
 
-    document.getElementById("btnOledTools").onclick = function(e) {
-      e.stopPropagation();
-      playIconAnim(this, 540);
-      var d = document.getElementById("oledToolsDrawer");
-      var isOpen = d.classList.contains("open");
-      closeOledDrawers();
-      if (!isOpen) { d.classList.add("open"); this.classList.add("active"); }
-    };
+    var btnUndoEl = document.getElementById("btnOledUndo");
+    if (btnUndoEl) {
+      btnUndoEl.onclick = function(e) {
+        e.stopPropagation();
+        closeOledDrawers();
+        undoCalcEdit();
+      };
+    }
 
     document.getElementById("btnOledSqrt").onclick = function() {
       closeOledDrawers();
+      pushCalcUndo();
       var curVal = parseFloat(State.calc.isEvaluated ? State.calc.ans : (evaluateCalcString(State.calc.exp) || State.calc.exp || 0));
       if (!isNaN(curVal) && curVal > 0 && (State.calc.isEvaluated || !/[\+\-\*\/]/.test(State.calc.exp))) {
         var sq = parseFloat(Math.sqrt(curVal).toFixed(8));
         pushCalcTape("√(" + curVal + ")", sq);
         State.calc.exp = String(sq);
+        State.calc.cursor = State.calc.exp.length;
         State.calc.ans = sq;
         State.calc.isEvaluated = true;
       } else {
-        var last = State.calc.exp.slice(-1);
-        if (/[0-9\)]/.test(last)) State.calc.exp += "*√(";
-        else State.calc.exp += "√(";
+        var cPos = getCalcCursor();
+        var before = State.calc.exp.slice(0, cPos);
+        var after = State.calc.exp.slice(cPos);
+        var last = before.slice(-1);
+        var ins = /[0-9\)]/.test(last) ? "*√(" : "√(";
+        State.calc.exp = before + ins + after;
+        State.calc.cursor = cPos + ins.length;
         State.calc.isEvaluated = false;
       }
       updateCalcUI();
     };
 
-    document.getElementById("oledDisplayArea").onclick = closeOledDrawers;
+    document.getElementById("oledDisplayArea").onclick = function(e) {
+      closeOledDrawers();
+      if (!State.calc.exp) return;
+      var ch = e.target.closest(".calc-ch, .calc-comma");
+      var mainEl = document.getElementById("calcMain");
+      if (ch && mainEl && mainEl.contains(ch)) {
+        var idx = parseInt(ch.getAttribute("data-i"), 10);
+        if (!isNaN(idx)) {
+          if (ch.classList.contains("calc-comma")) {
+            State.calc.cursor = idx;
+          } else {
+            var rect = ch.getBoundingClientRect();
+            State.calc.cursor = (e.clientX < rect.left + rect.width / 2) ? idx : (idx + 1);
+          }
+          if (State.calc.isEvaluated) State.calc.isEvaluated = false;
+          updateCalcUI();
+          return;
+        }
+      }
+      if (e.target.closest("#calcMain")) {
+        var spans = mainEl.querySelectorAll(".calc-ch");
+        if (spans.length > 0) {
+          var firstRect = spans[0].getBoundingClientRect();
+          State.calc.cursor = (e.clientX < firstRect.left) ? 0 : State.calc.exp.length;
+        } else {
+          State.calc.cursor = State.calc.exp.length;
+        }
+        if (State.calc.isEvaluated) State.calc.isEvaluated = false;
+        updateCalcUI();
+      }
+    };
 
     document.getElementById("padKeys").onclick = function(e) {
       closeOledDrawers();
@@ -10818,116 +11095,94 @@ body.dark-mode #stockKeypadSheet {
       if (!k) return;
 
       if (k === "C") {
+        if (State.calc.exp || State.calc.isEvaluated) pushCalcUndo();
         State.calc.exp = "";
         State.calc.ans = "";
+        State.calc.cursor = 0;
         State.calc.isEvaluated = false;
       } else if (k === "BKS") {
         if (State.calc.isEvaluated) {
-          State.calc.exp = String(State.calc.ans !== "" ? State.calc.ans : "");
+          pushCalcUndo();
           State.calc.isEvaluated = false;
+          if (State.calc.exp.length > 0) {
+            State.calc.exp = State.calc.exp.slice(0, -1);
+            State.calc.cursor = State.calc.exp.length;
+          }
         } else {
-          State.calc.exp = State.calc.exp.slice(0, -1);
+          var delPos = getCalcCursor();
+          if (delPos > 0) {
+            pushCalcUndo();
+            State.calc.exp = State.calc.exp.slice(0, delPos - 1) + State.calc.exp.slice(delPos);
+            State.calc.cursor = delPos - 1;
+          }
         }
       } else if (k === "=") {
         var finalRes = evaluateCalcString(State.calc.exp);
         if (finalRes !== null) {
+          pushCalcUndo();
           pushCalcTape(State.calc.exp, finalRes);
           State.calc.ans = finalRes;
+          State.calc.cursor = State.calc.exp.length;
           State.calc.isEvaluated = true;
         }
       } else if (k === "()") {
+        pushCalcUndo();
         if (State.calc.isEvaluated) {
           State.calc.exp = "(" + String(State.calc.ans || 0);
+          State.calc.cursor = State.calc.exp.length;
           State.calc.isEvaluated = false;
         } else {
-          var openCnt = (State.calc.exp.match(/\(/g) || []).length;
-          var closeCnt = (State.calc.exp.match(/\)/g) || []).length;
-          var lastCh = State.calc.exp.slice(-1);
-          if (openCnt > closeCnt && /[0-9\)%]/.test(lastCh)) State.calc.exp += ")";
-          else if (/[0-9\)%]/.test(lastCh)) State.calc.exp += "*(";
-          else State.calc.exp += "(";
+          var pPos = getCalcCursor();
+          var pBefore = State.calc.exp.slice(0, pPos);
+          var pAfter = State.calc.exp.slice(pPos);
+          var openCnt = (pBefore.match(/\(/g) || []).length;
+          var closeCnt = (pBefore.match(/\)/g) || []).length;
+          var lastCh = pBefore.slice(-1);
+          var pIns = "(";
+          if (openCnt > closeCnt && /[0-9\)%]/.test(lastCh)) pIns = ")";
+          else if (/[0-9\)%]/.test(lastCh)) pIns = "*(";
+          State.calc.exp = pBefore + pIns + pAfter;
+          State.calc.cursor = pPos + pIns.length;
         }
       } else {
+        pushCalcUndo();
         if (State.calc.isEvaluated) {
           if (/[0-9]/.test(k)) State.calc.exp = k;
           else if (k === ".") State.calc.exp = "0.";
           else if (["+", "-", "*", "/", "%"].indexOf(k) !== -1) State.calc.exp = String(State.calc.ans) + k;
+          State.calc.cursor = State.calc.exp.length;
           State.calc.isEvaluated = false;
         } else {
-          var last = State.calc.exp.slice(-1);
+          var cPos = getCalcCursor();
+          var before = State.calc.exp.slice(0, cPos);
+          var after = State.calc.exp.slice(cPos);
+          var last = before.slice(-1);
           if (k === ".") {
-            var curNum = State.calc.exp.match(/(\d+\.?\d*)$/);
-            if (!curNum || curNum[0].indexOf(".") === -1) State.calc.exp += (/[0-9]/.test(last) ? "." : "0.");
+            var leftNum = (before.match(/\d*\.?\d*$/) || [""])[0];
+            var rightNum = (after.match(/^\d*\.?\d*/) || [""])[0];
+            if ((leftNum + rightNum).indexOf(".") === -1) {
+              var dotIns = /[0-9]/.test(last) ? "." : "0.";
+              State.calc.exp = before + dotIns + after;
+              State.calc.cursor = cPos + dotIns.length;
+            }
           } else if (k === "%") {
-            if (/[0-9\)]/.test(last)) State.calc.exp += "%";
+            if (/[0-9\)]/.test(last)) {
+              State.calc.exp = before + "%" + after;
+              State.calc.cursor = cPos + 1;
+            }
           } else if (["+", "-", "*", "/"].indexOf(k) !== -1) {
-            if (["+", "-", "*", "/"].indexOf(last) !== -1) State.calc.exp = State.calc.exp.slice(0, -1) + k;
-            else if (State.calc.exp || k === "-") State.calc.exp += k;
+            if (["+", "-", "*", "/"].indexOf(last) !== -1) {
+              State.calc.exp = before.slice(0, -1) + k + after;
+              State.calc.cursor = cPos;
+            } else if (before || k === "-") {
+              State.calc.exp = before + k + after;
+              State.calc.cursor = cPos + 1;
+            }
           } else {
-            if (last === "%" || last === ")") State.calc.exp += "*" + k;
-            else State.calc.exp += k;
+            var digitIns = (last === "%" || last === ")") ? ("*" + k) : k;
+            State.calc.exp = before + digitIns + after;
+            State.calc.cursor = cPos + digitIns.length;
           }
-        }
-      }
-      updateCalcUI();
-    };
-
-    document.getElementById("calcMemRow").onclick = function(e) {
-      var btn = e.target.closest("[data-m]");
-      if (!btn) return;
-      var m = btn.getAttribute("data-m");
-      var curVal = parseFloat(State.calc.isEvaluated ? State.calc.ans : (evaluateCalcString(State.calc.exp) || State.calc.exp || 0)) || 0;
-
-      if (m === "+/-") {
-        if (State.calc.isEvaluated) {
-          State.calc.exp = String(-1 * curVal);
-          State.calc.isEvaluated = false;
-        } else {
-          var match = State.calc.exp.match(/(-?\d+\.?\d*)$/);
-          if (match) {
-            var num = match[1];
-            var prefix = State.calc.exp.substring(0, State.calc.exp.length - num.length);
-            State.calc.exp = prefix + (num.indexOf("-") === 0 ? num.substring(1) : "-" + num);
-          } else if (!State.calc.exp) State.calc.exp = "-";
-        }
-        closeOledDrawers();
-      } else if (m === "MC") {
-        State.calc.mem = 0;
-        notify("MC");
-      } else if (m === "MR") {
-        if (State.calc.isEvaluated || !State.calc.exp) {
-          State.calc.exp = String(State.calc.mem);
-          State.calc.isEvaluated = false;
-        } else {
-          var last = State.calc.exp.slice(-1);
-          State.calc.exp += (/[0-9\)%]/.test(last) ? "*" : "") + String(State.calc.mem);
-        }
-        closeOledDrawers();
-      } else if (m === "M+") {
-        State.calc.mem = round4(State.calc.mem + curVal);
-        notify("M+ (" + fmtCalc(State.calc.mem) + ")");
-      } else if (m === "M-") {
-        State.calc.mem = round4(State.calc.mem - curVal);
-        notify("M− (" + fmtCalc(State.calc.mem) + ")");
-      } else if (m === "+VAT") {
-        if (curVal > 0) {
-          var vr = (State.settings && State.settings.vatRate !== undefined) ? round2(State.settings.vatRate) : 15;
-          var withVat = round2(curVal * (1 + vr / 100));
-          pushCalcTape(curVal + " + " + vr + "%", withVat);
-          State.calc.exp = String(withVat);
-          State.calc.ans = withVat;
-          State.calc.isEvaluated = true;
-          closeOledDrawers();
-        }
-      } else if (m === "-VAT") {
-        if (curVal > 0) {
-          var vr2 = (State.settings && State.settings.vatRate !== undefined) ? round2(State.settings.vatRate) : 15;
-          var exVat = round2(curVal / (1 + vr2 / 100));
-          pushCalcTape(curVal + " − " + vr2 + "%", exVat);
-          State.calc.exp = String(exVat);
-          State.calc.ans = exVat;
-          State.calc.isEvaluated = true;
-          closeOledDrawers();
         }
       }
       updateCalcUI();
@@ -10942,33 +11197,12 @@ body.dark-mode #stockKeypadSheet {
       });
     };
 
-    document.getElementById("btnCalcCopyAns").onclick = function() {
-      var val = State.calc.isEvaluated ? State.calc.ans : (evaluateCalcString(State.calc.exp) || State.calc.exp || 0);
-      var numVal = round2(parseFloat(val) || 0);
-      if (numVal <= 0) return notify("Empty");
-      copyTextUniversal(String(numVal), function() {
-        closeOledDrawers();
-        notify("Copied: " + fmt(numVal));
-      });
-    };
-
-    document.getElementById("btnCalcToPos").onclick = function() {
-      var val = State.calc.isEvaluated ? State.calc.ans : (evaluateCalcString(State.calc.exp) || State.calc.exp || 0);
-      var numVal = sanitizePositiveNumber(val, 2);
-      if (numVal <= 0) return notify("Invalid Amount");
-      closeOledDrawers();
-      switchView("pos");
-      setCmdMode("custom");
-      document.getElementById("cusPrice").value = numVal;
-      document.getElementById("cusName").focus();
-      notify("Sent to POS");
-    };
-
     ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(id) {
       var el = document.getElementById(id);
       if (el) {
         el.onchange = function() {
           State.selectedDateKey = this.value;
+          State.histPageLimit = 40;
           render();
         };
       }
@@ -11052,6 +11286,22 @@ body.dark-mode #stockKeypadSheet {
       }
 
       if (!inField && document.body.classList.contains("on-calc-tab")) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) {
+          e.preventDefault();
+          undoCalcEdit();
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          if (State.calc.isEvaluated) State.calc.isEvaluated = false;
+          var curIdx = getCalcCursor();
+          if (e.key === "ArrowLeft") State.calc.cursor = Math.max(0, curIdx - 1);
+          else if (e.key === "ArrowRight") State.calc.cursor = Math.min(State.calc.exp.length, curIdx + 1);
+          else if (e.key === "Home") State.calc.cursor = 0;
+          else if (e.key === "End") State.calc.cursor = State.calc.exp.length;
+          updateCalcUI();
+          return;
+        }
         var keyMap = {
           "0": "0", "1": "1", "2": "2", "3": "3", "4": "4",
           "5": "5", "6": "6", "7": "7", "8": "8", "9": "9",
@@ -11098,10 +11348,125 @@ body.dark-mode #stockKeypadSheet {
 
   }
 
+  function runMuhexSelfTests() {
+    var results = [];
+    function check(name, cond) {
+      results.push({ name: name, ok: !!cond });
+    }
+    try {
+      // 1-5: Calculator parser & security
+      check("Calc precedence (2+3*4=14)", evaluateCalcString("2+3*4") === 14);
+      check("Calc parens ((2+3)*4=20)", evaluateCalcString("(2+3)*4") === 20);
+      check("Calc percent (200+15%=230)", evaluateCalcString("200+15%") === 230);
+      check("Calc sqrt (√(81)+1=10)", evaluateCalcString("√(81)+1") === 10);
+      check("Calc rejects code injection", evaluateCalcString("window.location") === null);
+
+      // 6-7: PIN hashing & backup stripping
+      var hashed = hashPin("1234");
+      check("PIN hash non-plaintext & deterministic", /^h_[0-9a-f]+$/.test(hashed) && hashed === hashPin("1234"));
+      var origPin = State.settings.pinCode;
+      State.settings.pinCode = hashed;
+      var exportedSt = getExportableSettings();
+      State.settings.pinCode = origPin;
+      check("Exportable settings strips PIN", !("pinCode" in exportedSt));
+
+      // 8-10: Isolated synthetic financial, stock reconciliation & Excel XML tests
+      var testDate = "__test_2099_12_31__";
+      var origProds = State.products;
+      var origHist = State.history;
+      var origExp = State.expenses;
+      var origStock = State.dailyStock;
+      try {
+        State.products = [{ id: 999901, name: "Test & Soap <A>", price: 10, pack: 12, cat: "Test" }];
+        State.history = [{
+          id: 999901,
+          dateKey: testDate,
+          shop: "Test Shop",
+          grand: 200,
+          cash: 120,
+          transfer: 50,
+          credit: 30,
+          items: [
+            { id: 999901, name: "Test & Soap <A>", price: 10, pack: 10, qty: 12 },
+            { id: 888888, name: "Deleted SKU", price: 20, pack: 6, qty: 4 }
+          ]
+        }];
+        State.expenses = [{ id: 999902, dateKey: testDate, amount: 20, cat: "Fuel", note: "Test" }];
+        State.dailyStock = {};
+        State.dailyStock[testDate] = { "999901": { yRet: 2, tIss: 0, tRet: null } };
+
+        var ledger = computeLedgerMetrics(testDate);
+        check(
+          "Ledger cash/bank/credit/netCash & pack snapshot",
+          round2(ledger.rev) === 200 &&
+          round2(ledger.cash) === 120 &&
+          round2(ledger.bank) === 50 &&
+          round2(ledger.credit) === 30 &&
+          round2(ledger.netCash) === 100 &&
+          ledger.movedProducts && ledger.movedProducts[0] && ledger.movedProducts[0].pack === 10
+        );
+
+        var posSold = computePosSoldForStockDate(testDate);
+        check(
+          "Stock POS reconciliation tracks matched + deleted SKUs",
+          posSold.byId[999901] && posSold.byId[999901].pcs === 12 && round2(posSold.unmatchedVal) === 80
+        );
+
+        var xml = buildStockExcelXml(testDate);
+        check(
+          "Excel XML escapes entities & keeps blank T. Return empty",
+          xml.indexOf("Test &amp; Soap &lt;A&gt;") !== -1 && xml.indexOf('<Cell ss:StyleID="Empty"/>') !== -1
+        );
+      } finally {
+        State.products = origProds;
+        State.history = origHist;
+        State.expenses = origExp;
+        State.dailyStock = origStock;
+      }
+    } catch (err) {
+      results.push({ name: "Unexpected error: " + (err && err.message ? err.message : String(err)), ok: false });
+    }
+    var passed = results.filter(function(r) { return r.ok; }).length;
+    var summary = { passed: passed, total: results.length, allPassed: passed === results.length, results: results };
+    var lbl = document.getElementById("selfTestResultLbl");
+    if (lbl) {
+      lbl.textContent = summary.allPassed
+        ? ("✓ " + passed + "/" + results.length + " checks passed")
+        : ("⚠ " + passed + "/" + results.length + " passed");
+      lbl.style.color = summary.allPassed ? "var(--green)" : "var(--red)";
+    }
+    return summary;
+  }
+  window.runMuhexSelfTests = runMuhexSelfTests;
+
+  var btnQuickBk = document.getElementById("btnDashQuickBackup");
+  if (btnQuickBk) {
+    btnQuickBk.onclick = function() {
+      var dl = document.getElementById("btnDownloadFile");
+      if (dl) dl.click();
+      setTimeout(updateSafetyStatusUI, 120);
+    };
+  }
+  var btnDismissBk = document.getElementById("btnDismissBackupReminder");
+  if (btnDismissBk) {
+    btnDismissBk.onclick = function() {
+      _backupReminderDismissed = true;
+      updateSafetyStatusUI();
+    };
+  }
+  var btnSelfTest = document.getElementById("btnRunSelfTest");
+  if (btnSelfTest) {
+    btnSelfTest.onclick = function() {
+      var res = runMuhexSelfTests();
+      notify(res.allPassed ? ("Self-Test Passed (" + res.passed + "/" + res.total + ")") : ("Self-Test Failed (" + res.passed + "/" + res.total + ")"));
+    };
+  }
+
   loadStorage();
   bindEvents();
   render();
   updateCalcUI();
+  updateSafetyStatusUI();
   setTimeout(syncNavGlowBar, 30);
 })();
 </script>
@@ -11199,7 +11564,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       var fk = inp.getAttribute('data-stock-field') || 'tRet';
       var base = FIELD_META[fk] || { label: fk, cls: '' };
       var card = inp.closest('.stock-sku-card');
-      var nameEl = card ? card.querySelector('.st-sku-name, .stock-sku-name, strong') : null;
+      var nameEl = card ? card.querySelector('.stock-sku-title, .st-sku-name, .stock-sku-name, strong') : null;
       return {
         label: base.label,
         cls: base.cls,
@@ -11365,12 +11730,24 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       closeKeypad(true, false);
       return;
     }
-    // Commit current input cleanly first
+    var beforeInputs = Array.prototype.slice.call(stockList.querySelectorAll('input.st-inp-box[data-stock-field="' + fieldKey + '"]'));
+    var oldIdx = beforeInputs.indexOf(activeInp);
+    var targetPid = (oldIdx >= 0 && beforeInputs[oldIdx + dir]) ? beforeInputs[oldIdx + dir].getAttribute('data-stock-pid') : null;
+
+    // Commit current input cleanly first (may re-render the list if a stock filter is active)
     try { activeInp.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
 
-    var colInputs = Array.prototype.slice.call(stockList.querySelectorAll('input.st-inp-box[data-stock-field="' + fieldKey + '"]'));
-    var idx = colInputs.indexOf(activeInp);
-    var nextInp = (idx >= 0) ? colInputs[idx + dir] : null;
+    var afterInputs = Array.prototype.slice.call(stockList.querySelectorAll('input.st-inp-box[data-stock-field="' + fieldKey + '"]'));
+    var nextInp = null;
+    if (targetPid) {
+      nextInp = stockList.querySelector('input.st-inp-box[data-stock-pid="' + targetPid + '"][data-stock-field="' + fieldKey + '"]');
+    }
+    if (!nextInp && afterInputs.length > 0 && oldIdx >= 0) {
+      var fallbackIdx = dir > 0 ? Math.min(oldIdx, afterInputs.length - 1) : Math.max(0, oldIdx - 1);
+      if (afterInputs[fallbackIdx] && afterInputs[fallbackIdx] !== activeInp) {
+        nextInp = afterInputs[fallbackIdx];
+      }
+    }
     if (nextInp) {
       bindInput(nextInp);
     } else {
