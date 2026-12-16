@@ -4725,6 +4725,101 @@ body.dark-mode #stockKeypadSheet {
   transform: scale(0.97);
 }
 
+/* ==========================================================================
+   SUNLIGHT READABILITY, DAY CLOSE CHECKLIST & TABLET/LANDSCAPE LAYOUT
+   ========================================================================== */
+.dash-stat-lbl, .kpi-pill-lbl, .st-kpi-lbl, .pay-bar-sub, .dash-hero-sub, .setting-row-sub {
+  font-size: 11.5px;
+}
+.dash-sec-title, .r-item-name, .stock-sku-title, .pos-item-name {
+  font-size: 13.5px;
+}
+.dash-stat-val, .pay-bar-total {
+  font-size: 16px;
+}
+.empty-state {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.backup-reminder-banner.is-danger {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+.day-close-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.day-close-chip {
+  border: 1px solid var(--border-subtle);
+  background: var(--card-elevated);
+  border-radius: var(--r-sm);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+.day-close-chip.is-done {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+.day-close-chip.is-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+}
+.dc-top {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dc-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.day-close-chip.is-done .dc-top { color: var(--green); }
+.day-close-chip.is-warn .dc-top { color: var(--warn); }
+.theme-surface-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+.collect-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  flex-shrink: 0;
+}
+@media (min-width: 720px) {
+  .view:not(#view-calc) {
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .dash-matrix-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  }
+  .bottom-nav {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4932,6 +5027,27 @@ body.dark-mode #stockKeypadSheet {
         <div class="dash-stat-sub" id="subStatExp">0 entries</div>
       </div>
       <span class="dash-stat-badge b-del">Exp</span>
+    </div>
+  </div>
+
+  <div class="dash-section-card" id="dashDayCloseCard">
+    <div class="dash-sec-head">
+      <span class="dash-sec-title">Day Close Checklist</span>
+      <span class="dash-sec-badge" id="dayCloseBadge">0/3</span>
+    </div>
+    <div class="day-close-grid">
+      <button type="button" class="day-close-chip" id="dcStockBtn">
+        <span class="dc-top" id="dcStockTop">○ Stock</span>
+        <span class="dc-sub" id="dcStockSub">Not counted</span>
+      </button>
+      <button type="button" class="day-close-chip" id="dcCashBtn">
+        <span class="dc-top" id="dcCashTop">○ Cash</span>
+        <span class="dc-sub" id="dcCashSub">No sales yet</span>
+      </button>
+      <button type="button" class="day-close-chip" id="dcBackupBtn">
+        <span class="dc-top" id="dcBackupTop">○ Backup</span>
+        <span class="dc-sub" id="dcBackupSub">Pending</span>
+      </button>
     </div>
   </div>
 
@@ -5589,6 +5705,7 @@ body.dark-mode #stockKeypadSheet {
         <span class="setting-row-sub">Choose daylight, warm paper, dark, or battery-saving AMOLED</span>
       </div>
       <div class="theme-surface-grid" id="themeSurfaceGrid" role="group" aria-label="App surface theme">
+        <button type="button" class="theme-surface-btn" data-surface="auto"><span class="theme-surf-dot" style="background:linear-gradient(135deg,#f3f5f9 50%,#0f172a 50%);"></span>Auto</button>
         <button type="button" class="theme-surface-btn active" data-surface="light"><span class="theme-surf-dot" style="background:#f3f5f9;"></span>Light</button>
         <button type="button" class="theme-surface-btn" data-surface="warm"><span class="theme-surf-dot" style="background:#f5f1e8;"></span>Warm</button>
         <button type="button" class="theme-surface-btn" data-surface="dark"><span class="theme-surf-dot" style="background:#0f172a;"></span>Dark</button>
@@ -5748,7 +5865,7 @@ body.dark-mode #stockKeypadSheet {
           <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
         </svg>
       </span>
-      <span class="nav-lbl">Dash</span>
+      <span class="nav-lbl">Home</span>
     </button>
 
     <button class="nav-btn" data-tab="history">
@@ -5822,7 +5939,7 @@ body.dark-mode #stockKeypadSheet {
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </span>
-      <span class="nav-lbl">Menu</span>
+      <span class="nav-lbl">Settings</span>
     </button>
   </nav>
 </div>
@@ -6361,7 +6478,7 @@ body.dark-mode #stockKeypadSheet {
       else if (/^\d{4}$/.test(stObj.pinCode)) State.settings.pinCode = hashPin(stObj.pinCode);
       else if (stObj.pinCode === "") State.settings.pinCode = "";
     }
-    if (["light", "warm", "dark", "amoled"].indexOf(stObj.surfaceTheme) !== -1) State.settings.surfaceTheme = stObj.surfaceTheme;
+    if (["auto", "light", "warm", "dark", "amoled"].indexOf(stObj.surfaceTheme) !== -1) State.settings.surfaceTheme = stObj.surfaceTheme;
     if (["blue", "emerald", "violet", "amber", "rose", "slate"].indexOf(stObj.accentTheme) !== -1) State.settings.accentTheme = stObj.accentTheme;
   }
 
@@ -7157,13 +7274,14 @@ body.dark-mode #stockKeypadSheet {
     State.settings.surfaceTheme = surf;
     var accent = (State.settings && State.settings.accentTheme) || "blue";
 
-    document.body.classList.toggle("dark-mode", surf === "dark" || surf === "amoled");
-    document.body.setAttribute("data-surface", surf);
+    var sysDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var effectiveSurf = (surf === "auto") ? (sysDark ? "dark" : "light") : surf;
+    var darkFlag = (effectiveSurf === "dark" || effectiveSurf === "amoled");
+    document.body.classList.toggle("dark-mode", darkFlag);
+    document.body.setAttribute("data-surface", effectiveSurf);
     document.body.setAttribute("data-accent", accent);
 
-    var darkFlag = (surf === "dark" || surf === "amoled");
-
-    var surfNames = { light: "Light Mode", warm: "Warm Paper", dark: "Dark Mode", amoled: "AMOLED Black" };
+    var surfNames = { auto: "Auto (System)", light: "Light Mode", warm: "Warm Paper", dark: "Dark Mode", amoled: "AMOLED Black" };
     var accNames = { blue: "Blue", emerald: "Emerald", violet: "Violet", amber: "Amber", rose: "Rose", slate: "Slate" };
     var modeLbl = document.getElementById("lblThemeModeStatus");
     if (modeLbl) modeLbl.textContent = (surfNames[surf] || "Light Mode") + " • " + (accNames[accent] || "Blue");
@@ -7245,13 +7363,17 @@ body.dark-mode #stockKeypadSheet {
       }
     }
     if (bannerEl && bannerTxt) {
-      if (isOverdue && !_backupReminderDismissed) {
+      if (kb > 3800) {
+        bannerTxt.textContent = "Storage nearly full (" + kb + " KB) — export a JSON backup now.";
+        bannerEl.classList.add("show", "is-danger");
+      } else if (isOverdue && !_backupReminderDismissed) {
         bannerTxt.textContent = overdueDays >= 999
           ? "No JSON backup yet — export a copy to protect your sales."
           : ("Backup overdue (" + overdueDays + " days since last export).");
+        bannerEl.classList.remove("is-danger");
         bannerEl.classList.add("show");
       } else {
-        bannerEl.classList.remove("show");
+        bannerEl.classList.remove("show", "is-danger");
       }
     }
     if (undoBtn) {
@@ -7954,18 +8076,58 @@ body.dark-mode #stockKeypadSheet {
     var debtShopsEl = document.getElementById("dashDebtShopsList");
     if (debtShopsEl) {
       if (m.debtList.length === 0) {
-        debtShopsEl.innerHTML = '<div class="empty-state" style="padding:10px; color:var(--green);">✓ Settled</div>';
+        debtShopsEl.innerHTML = '<div class="empty-state" style="padding:10px; color:var(--green);">✓ All shops settled — no unpaid balances</div>';
       } else {
         debtShopsEl.innerHTML = m.debtList.map(function(d) {
           return '<div class="dash-rank-item" style="cursor:pointer;" data-shop="' + escHtml(d.shop) + '">'
             + '<div class="dash-rank-row">'
             + '<span class="rank-num" style="background:var(--warn-soft); color:var(--warn);">!</span>'
             + '<span class="r-item-name">' + escHtml(d.shop) + "</span>"
-            + '<span class="tag t-cred">' + d.count + "</span>"
             + '<span class="r-item-tot" style="color:var(--warn);">' + fmt(d.debt) + "</span>"
+            + '<span class="collect-pill">Collect →</span>'
             + "</div></div>";
         }).join("");
       }
+    }
+
+    // Update Day Close Checklist (Stock Counted • Cash/Debt • Backup Done)
+    var dcBadge = document.getElementById("dayCloseBadge");
+    if (dcBadge) {
+      var closeDate = (dateFilter === "all") ? toDateKey(Date.now()) : dateFilter;
+      var dayMap = State.dailyStock[closeDate] || {};
+      var activeSkus = 0, countedSkus = 0;
+      State.products.forEach(function(p) {
+        if (p.hidden) return;
+        var st = dayMap[p.id];
+        if (!st) return;
+        var hasBeg = parseFloat(st.yRet || 0) > 0 || parseFloat(st.tIss || 0) > 0;
+        var hasTR = st.tRet !== undefined && st.tRet !== null && String(st.tRet).trim() !== "";
+        if (hasBeg || hasTR) {
+          activeSkus++;
+          if (hasTR) countedSkus++;
+        }
+      });
+      var stockDone = activeSkus > 0 && countedSkus === activeSkus;
+      var cashDone = m.orderCount > 0 && m.dayCredit <= 0.009;
+      var overdueD = getBackupOverdueDays();
+      var backupDone = overdueD >= 0 && overdueD < 7;
+      var doneCnt = (stockDone ? 1 : 0) + (cashDone ? 1 : 0) + (backupDone ? 1 : 0);
+      dcBadge.textContent = doneCnt + "/3";
+
+      var setDc = function(btnId, topId, subId, isDone, isWarn, topTxt, subTxt) {
+        var b = document.getElementById(btnId), t = document.getElementById(topId), s = document.getElementById(subId);
+        if (!b || !t || !s) return;
+        b.classList.toggle("is-done", !!isDone);
+        b.classList.toggle("is-warn", !isDone && !!isWarn);
+        t.textContent = (isDone ? "✓ " : "○ ") + topTxt;
+        s.textContent = subTxt;
+      };
+      setDc("dcStockBtn", "dcStockTop", "dcStockSub", stockDone, activeSkus > 0 && !stockDone, "Stock",
+        activeSkus === 0 ? "Tap to start" : (countedSkus + "/" + activeSkus + " counted"));
+      setDc("dcCashBtn", "dcCashTop", "dcCashSub", cashDone, m.dayCredit > 0.009, "Cash",
+        m.orderCount === 0 ? "No sales yet" : (m.dayCredit > 0.009 ? (m.creditCount + " unpaid") : "All collected"));
+      setDc("dcBackupBtn", "dcBackupTop", "dcBackupSub", backupDone, overdueD >= 7, "Backup",
+        overdueD < 0 ? "No logs yet" : (backupDone ? "Up to date" : (overdueD >= 999 ? "Not backed up" : (overdueD + "d ago"))));
     }
 
     var notesEl = document.getElementById("dashNotesList");
@@ -11825,6 +11987,49 @@ body.dark-mode #stockKeypadSheet {
     }
   }, { passive: true });
 
+  var dcStockBtn = document.getElementById("dcStockBtn");
+  if (dcStockBtn) dcStockBtn.onclick = function() { switchView("stock"); };
+  var dcCashBtn = document.getElementById("dcCashBtn");
+  if (dcCashBtn) dcCashBtn.onclick = function() { State.histFilter = "credit"; switchView("history"); };
+  var dcBackupBtn = document.getElementById("dcBackupBtn");
+  if (dcBackupBtn) dcBackupBtn.onclick = function() {
+    var dl = document.getElementById("btnDownloadFile");
+    if (dl) dl.click();
+  };
+
+  window._muhexPreviewCsPs = function(rawBuf, inp) {
+    if (!rawBuf || !inp) return "";
+    var pk = 1;
+    if (inp.classList.contains("st-inp-box")) {
+      var pid = inp.getAttribute("data-stock-pid");
+      var prod = State.products.find(function(p) { return String(p.id) === String(pid); });
+      if (prod) pk = Math.max(1, prod.pack || 1);
+    } else if (inp.id === "inpUniQty") {
+      var activeP = State.products.find(function(p) { return p.id === State.activeProdId; });
+      if (activeP) pk = Math.max(1, activeP.pack || 1);
+    } else {
+      return "";
+    }
+    var totalPcs = parseCtnPcToPieces(rawBuf, pk);
+    if (pk <= 1) return totalPcs + " pcs";
+    var ctn = Math.floor(totalPcs / pk);
+    var pcs = totalPcs % pk;
+    if (ctn > 0 && pcs > 0) return ctn + " ctn + " + pcs + " pcs = " + totalPcs + " pcs";
+    if (ctn > 0) return ctn + " ctn = " + totalPcs + " pcs";
+    return pcs + " pcs";
+  };
+
+  if (window.matchMedia) {
+    try {
+      var mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSysTheme = function() {
+        if (State.settings && State.settings.surfaceTheme === "auto") applyAppTheme(false);
+      };
+      if (mqDark.addEventListener) mqDark.addEventListener("change", onSysTheme);
+      else if (mqDark.addListener) mqDark.addListener(onSysTheme);
+    } catch (e) {}
+  }
+
   loadStorage();
   bindEvents();
   render();
@@ -11942,12 +12147,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   function updateHeaderDisplay() {
     if (!activeInp || !skuLbl) return;
     var meta = getMeta(activeInp);
+    var csPreview = (buf !== '' && typeof window._muhexPreviewCsPs === 'function')
+      ? window._muhexPreviewCsPs(buf, activeInp)
+      : '';
     if (meta.isStock) {
-      skuLbl.textContent = meta.title + (buf !== '' ? (' • ' + buf) : '');
+      skuLbl.textContent = meta.title + (csPreview ? (' • ' + csPreview) : (buf !== '' ? (' • ' + buf) : ''));
     } else if (meta.isPin) {
       skuLbl.textContent = meta.title + (buf ? (' • ' + '•'.repeat(buf.length)) : '');
     } else {
-      skuLbl.textContent = meta.title + (buf !== '' ? (' • ' + buf) : '');
+      skuLbl.textContent = meta.title + (csPreview ? (' • ' + csPreview) : (buf !== '' ? (' • ' + buf) : ''));
     }
   }
 
