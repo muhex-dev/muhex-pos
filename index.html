@@ -7377,13 +7377,23 @@ body.dark-mode #stockKeypadSheet {
     }
   }
 
-  function switchView(tabName) {
+  var _navBackStack = ["dashboard"];
+  var _exitBackArmTs = 0;
+
+  function switchView(tabName, fromBack) {
     if (_saveStorageTimer) saveStorage();
     if (document.activeElement && document.activeElement.tagName === "INPUT") {
       try { document.activeElement.blur(); } catch (e) {}
     }
     var prevEl = document.querySelector(".view.active");
     var prevTab = prevEl ? prevEl.id.replace("view-", "") : "dashboard";
+    if (!fromBack && tabName && tabName !== prevTab) {
+      if (_navBackStack[_navBackStack.length - 1] !== tabName) {
+        _navBackStack.push(tabName);
+        if (_navBackStack.length > 25) _navBackStack.shift();
+      }
+      _exitBackArmTs = 0;
+    }
     var prevIdx = TAB_ORDER.indexOf(prevTab);
     var nextIdx = TAB_ORDER.indexOf(tabName);
     var dirCls = (tabName === "pos") ? "anim-from-fab" : (nextIdx > prevIdx ? "anim-from-right" : (nextIdx < prevIdx ? "anim-from-left" : ""));
@@ -11741,11 +11751,133 @@ body.dark-mode #stockKeypadSheet {
     };
   }
 
+  var _backSentinelArmed = false;
+  function armBackSentinel() {
+    if (!window.history || typeof history.pushState !== "function") return;
+    try {
+      if (!_backSentinelArmed) {
+        history.replaceState({ muhexRoot: true }, "");
+        history.pushState({ muhexGuard: true }, "");
+        _backSentinelArmed = true;
+      } else if (!history.state || !history.state.muhexGuard) {
+        history.pushState({ muhexGuard: true }, "");
+      }
+    } catch (e) {}
+  }
+
+  // Native Android Activity / Intent-style back handler:
+  // Closes topmost sheet/modal/drawer -> pops tab back stack -> returns to Dashboard -> double-back to exit
+  function handleAppBackNavigation(fromPopState) {
+    // Never bypass active PIN lock overlay
+    var pinOv = document.getElementById("pinLockOverlay");
+    if (pinOv && pinOv.classList.contains("open")) {
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 1. Built-in numeric keypad
+    if (typeof window._muhexIsKeypadOpen === "function" && window._muhexIsKeypadOpen()) {
+      if (typeof window._muhexCloseKeypad === "function") window._muhexCloseKeypad(true);
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 2. In-page confirmation modal
+    var cModal = document.getElementById("appConfirmModal");
+    if (cModal && cModal.classList.contains("open")) {
+      closeConfirmModal();
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 3. Expanded POS Payment drawer
+    if (State.payExpanded) {
+      togglePayDrawer(false);
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 4. Expanded POS Order receipt sheet
+    if (State.orderExpanded) {
+      setOrderExpanded(false);
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 5. Calculator History Tape drawer
+    var histDrawer = document.getElementById("oledHistDrawer");
+    if (histDrawer && histDrawer.classList.contains("open")) {
+      closeOledDrawers();
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 6. Expense quick-add drawer
+    var expBox = document.getElementById("expenseFormBox");
+    if (expBox && expBox.style.display !== "none") {
+      expBox.style.display = "none";
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 7. POS Search / Custom command bar
+    var cmdBar = document.getElementById("posCmdBar");
+    if (cmdBar && cmdBar.classList.contains("mode-active")) {
+      setCmdMode("default");
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 8. Activity Tab Back Stack (pop previous tab, or return to Dashboard before exit)
+    var activeEl = document.querySelector(".view.active");
+    var curTab = activeEl ? activeEl.id.replace("view-", "") : "dashboard";
+    while (_navBackStack.length > 0 && _navBackStack[_navBackStack.length - 1] === curTab) {
+      _navBackStack.pop();
+    }
+    if (_navBackStack.length > 0) {
+      var prevTab = _navBackStack[_navBackStack.length - 1];
+      switchView(prevTab, true);
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+    if (curTab !== "dashboard") {
+      _navBackStack = ["dashboard"];
+      switchView("dashboard", true);
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 9. At Dashboard root: require double-back within 2 seconds to exit (standard Android behavior)
+    var nowTs = Date.now();
+    if (nowTs - _exitBackArmTs < 2000) {
+      _exitBackArmTs = 0;
+      return false; // Allow browser / Android Activity to exit naturally
+    }
+    _exitBackArmTs = nowTs;
+    if (fromPopState) armBackSentinel();
+    notify("Press back again to exit");
+    return true;
+  }
+
+  window.muhexHandleBack = function() { return handleAppBackNavigation(false); };
+
+  window.addEventListener("popstate", function() {
+    handleAppBackNavigation(true);
+  });
+
+  // Re-arm on first user gesture for mobile browsers that require interaction before trapping Back
+  document.addEventListener("pointerdown", function() {
+    if (!_backSentinelArmed || !history.state || !history.state.muhexGuard) {
+      armBackSentinel();
+    }
+  }, { passive: true });
+
   loadStorage();
   bindEvents();
   render();
   updateCalcUI();
   updateSafetyStatusUI();
+  armBackSentinel();
   setTimeout(syncNavGlowBar, 30);
 })();
 </script>
@@ -11807,8 +11939,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   var replaceFirst = true;
   var systemKbTarget = null;
   var buf = '';
-  var pushedHistory = false;
-  var ignoringPop = false;
 
   var FIELD_META = {
     yRet: { label: 'Y. Return', cls: '' },
@@ -11941,14 +12071,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     document.body.classList.add('skp-open');
     sheet.classList.add('open');
 
-    // Push a history entry when opening so Android Back closes the keypad instead of exiting the PWA!
-    if (wasClosed && !pushedHistory && window.history && history.pushState) {
-      try {
-        history.pushState({ muhexKeypad: true }, '');
-        pushedHistory = true;
-      } catch (e) {}
-    }
-
     ensureInputVisibleAboveKeypad(inp);
   }
 
@@ -11970,26 +12092,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     document.body.classList.remove('skp-open');
     sheet.classList.remove('open');
 
-    if (pushedHistory) {
-      pushedHistory = false;
-      if (!fromPopState && window.history && history.back) {
-        ignoringPop = true;
-        try { history.back(); } catch (e) {}
-        setTimeout(function() { ignoringPop = false; }, 120);
-      }
-    }
   }
-
-  // Android Back button handler: closes built-in keypad instead of closing the app!
-  window.addEventListener('popstate', function() {
-    if (ignoringPop) {
-      ignoringPop = false;
-      return;
-    }
-    if (sheet.classList.contains('open')) {
-      closeKeypad(true, true);
-    }
-  });
 
   function applyBuffer(inp, newBuf) {
     buf = newBuf;
@@ -12227,8 +12330,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     updateHeaderDisplay();
   };
 
-  window._muhexCloseKeypad = function() {
-    if (sheet.classList.contains('open')) closeKeypad(false, false);
+  window._muhexIsKeypadOpen = function() {
+    return sheet.classList.contains('open');
+  };
+
+  window._muhexCloseKeypad = function(commit) {
+    if (sheet.classList.contains('open')) closeKeypad(!!commit, false);
   };
 
   // Auto-close keypad on bottom nav tab switches
