@@ -1,0 +1,15 @@
+# Muhex POS
+
+Offline-first, zero-dependency mobile retail Point of Sale (POS) and daily van-stock reconciliation PWA.
+
+## Key Features
+- **Fast Mobile POS**: Carton/piece (`cs.ps`) entry, quick cash checkout, split Cash/Bank/Credit payments, custom items, shop autocomplete, and synchronized built-in numpad.
+- **Daily Van-Stock Reconciliation**: Tracks Yesterday's Return, Today's Issue, Today's Return, POS Sold, and variance (Short/Extra/OK), with touch-scroll-safe numpad input.
+- **Native Excel (`.xlsx`) Export**: Pure offline OOXML `.xlsx` generator with formatted **Stock Report** (frozen headers, live formulas) and **Day Summary** sheets—compatible with Excel Mobile, Google Sheets, and Desktop Excel.
+- **Inline-Editable Calculator**: Safe recursive-descent math parser, tap-anywhere blinking cursor editing, post-`=` expression editing, history tape reload, and 30-step Undo.
+- **Resilient Offline Storage**: Hybrid `localStorage` + IndexedDB (`MuhexPOS_Vault_DB`) persistence, 7-day backup overdue reminder, JSON export/import, and built-in 10-check financial/calculator self-test (`runMuhexSelfTests()`).
+
+## Deploy to GitHub Pages
+1. Upload `index.html`, `manifest.webmanifest`, `sw.js`, and `README.md` to your GitHub repository root.
+2. Open **Settings → Pages**, select **Deploy from a branch** (`main` / `/(root)`), and save.
+3. Open your GitHub Pages URL on your phone and tap **Add to Home Screen** for full offline PWA mode.

@@ -58,13 +58,15 @@
   --calc-text: #0f172a;
   --calc-sub: #64748b;
   --calc-ico: #475569;
+  --calc-ico-border: #e5e7eb;
   --calc-ico-hover: rgba(15, 23, 42, 0.06);
   --calc-divider: #f1f5f9;
   --calc-key-bg: #f3f4f6;
-  --calc-key-fg: #111827;
-  --calc-op-bg: #d4d4d8;
-  --calc-op-fg: #09090b;
-  --calc-eq-bg: #0066ff;
+  --calc-key-border: #e6e8ec;
+  --calc-key-fg: #0f172a;
+  --calc-op-bg: #d4d6dc;
+  --calc-op-fg: #0f172a;
+  --calc-eq-bg: #0b1220;
   --calc-eq-fg: #ffffff;
   --calc-drawer-bg: rgba(255, 255, 255, 0.94);
   --calc-drawer-border: #e2e8f0;
@@ -118,14 +120,16 @@ body.dark-mode {
   --calc-text: #f3f4f6;
   --calc-sub: #9ca3af;
   --calc-ico: #a3a3a3;
+  --calc-ico-border: #262626;
   --calc-ico-hover: rgba(255, 255, 255, 0.08);
   --calc-divider: #141414;
   --calc-key-bg: #171717;
+  --calc-key-border: #262626;
   --calc-key-fg: #f5f5f5;
   --calc-op-bg: #9e9e9e;
   --calc-op-fg: #0a0a0a;
-  --calc-eq-bg: #2563eb;
-  --calc-eq-fg: #ffffff;
+  --calc-eq-bg: #f8fafc;
+  --calc-eq-fg: #0b1220;
   --calc-drawer-bg: rgba(20, 20, 20, 0.94);
   --calc-drawer-border: #262626;
   --calc-item-bg: #1c1c1c;
@@ -1736,7 +1740,7 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: none;
+  border: 1px solid var(--calc-ico-border);
   background: transparent;
   color: var(--calc-ico);
   display: inline-flex;
@@ -1823,7 +1827,7 @@ button:active { transform: scale(0.97); opacity: 0.9; }
 .oled-expr-text {
   width: 100%;
   text-align: right;
-  font-size: 28px;
+  font-size: 36px;
   font-weight: 400;
   color: var(--calc-text);
   line-height: 1.24;
@@ -1881,20 +1885,20 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: clamp(6px, 1.3vh, 10px) 14px;
-  padding-top: 8px;
+  gap: clamp(8px, 1.4vh, 11px) 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--calc-divider);
 }
 
 .oled-key {
   width: 100%;
-  height: clamp(44px, 7.6vh, 66px);
-  height: clamp(44px, 7.6dvh, 66px);
-  border-radius: var(--r-pill);
-  border: none;
+  height: clamp(48px, 8.1vh, 68px);
+  height: clamp(48px, 8.1dvh, 68px);
+  border-radius: 24px;
+  border: 1px solid var(--calc-key-border);
   background: var(--calc-key-bg);
   color: var(--calc-key-fg);
-  font-size: clamp(21px, 3.2vh, 26px);
+  font-size: clamp(22px, 3.3vh, 27px);
   font-weight: 400;
   cursor: pointer;
   display: flex;
@@ -1905,20 +1909,20 @@ button:active { transform: scale(0.97); opacity: 0.9; }
 }
 
 @media (max-height: 660px) {
-  .oled-calc-shell { padding: 6px 14px 18px 14px; }
+  .oled-calc-shell { padding: 6px 14px 20px 14px; }
   .oled-display-area { padding: 2px 4px 8px 4px; }
-  .oled-expr-text { font-size: 24px; }
+  .oled-expr-text { font-size: 28px; }
   .oled-preview-text { font-size: 20px; min-height: 24px; margin-top: 4px; }
-  .oled-preview-text.is-final { font-size: 30px; min-height: 36px; }
-  .oled-keypad { gap: 6px 10px; padding-top: 6px; }
-  .oled-key { height: clamp(40px, 7.2vh, 54px); height: clamp(40px, 7.2dvh, 54px); font-size: 21px; }
-  .oled-key.op-light, .oled-key.eq-charcoal { font-size: 24px; }
+  .oled-preview-text.is-final { font-size: 32px; min-height: 36px; }
+  .oled-keypad { gap: 7px 10px; padding-top: 8px; }
+  .oled-key { height: clamp(42px, 7.4vh, 56px); height: clamp(42px, 7.4dvh, 56px); border-radius: 20px; font-size: 22px; }
+  .oled-key.op-light, .oled-key.eq-charcoal { font-size: 25px; }
 }
 
-.oled-key:active { transform: scale(0.92); filter: brightness(0.9); }
-body.dark-mode .oled-key:active { filter: brightness(1.35); }
-.oled-key.op-light { background: var(--calc-op-bg); color: var(--calc-op-fg); font-size: 29px; }
-.oled-key.eq-charcoal { background: var(--calc-eq-bg); color: var(--calc-eq-fg); font-size: 29px; font-weight: 600; }
+.oled-key:active { transform: scale(0.93); filter: brightness(0.92); }
+body.dark-mode .oled-key:active { filter: brightness(1.3); }
+.oled-key.op-light { background: var(--calc-op-bg); color: var(--calc-op-fg); border-color: transparent; font-size: 30px; }
+.oled-key.eq-charcoal { background: var(--calc-eq-bg); color: var(--calc-eq-fg); border-color: transparent; font-size: 30px; font-weight: 600; }
 .oled-key svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 .empty-state { text-align: center; padding: 18px 12px; color: var(--muted); font-size: 11.5px; font-weight: 700; }
@@ -4542,9 +4546,14 @@ body.dark-mode[data-accent="slate"] {
 .view.keypad-open {
   padding-bottom: calc(var(--skp-h, 272px) + 96px) !important;
 }
+#view-pos.active.keypad-open {
+  padding-bottom: calc(var(--skp-h, 272px) + 6px) !important;
+}
+body.skp-open .pos-pay-zone.expanded,
 body.skp-pay-lift .pos-pay-zone.expanded {
-  bottom: var(--skp-h, 272px) !important;
+  bottom: calc(var(--skp-h, 272px) + 4px) !important;
   max-height: calc(100vh - var(--skp-h, 272px) - 56px) !important;
+  max-height: calc(100dvh - var(--skp-h, 272px) - 56px) !important;
   overflow-y: auto;
 }
 .skp-active-inp {
@@ -7438,6 +7447,9 @@ body.dark-mode #stockKeypadSheet {
       var sb = document.getElementById("shopSuggestBar");
       if (sb) sb.classList.remove("open");
     }
+    if (typeof window._muhexOnPayDrawerToggle === "function") {
+      window._muhexOnPayDrawerToggle(State.payExpanded);
+    }
   }
 
   function clearOrderState() {
@@ -7449,6 +7461,9 @@ body.dark-mode #stockKeypadSheet {
     document.getElementById("inpBankRef").value = "";
     document.getElementById("payAmountInput").value = "";
     togglePayDrawer(false);
+    if (typeof window._muhexCloseKeypad === "function") {
+      window._muhexCloseKeypad();
+    }
     saveDraftStorage();
   }
 
@@ -9666,6 +9681,9 @@ body.dark-mode #stockKeypadSheet {
     }
     State.currentPayments.push({ id: generateUid(), type: type, amount: val });
     inp.value = "";
+    if (typeof window._muhexSyncKeypadInput === "function") {
+      window._muhexSyncKeypadInput(inp);
+    }
     saveDraftStorage();
     render();
   }
@@ -10579,7 +10597,135 @@ body.dark-mode #stockKeypadSheet {
         .replace(/'/g, "&apos;");
     }
 
-    function buildStockExcelXml(stockDate) {
+    // Pure offline zero-dependency ZIP (Store + CRC32) builder for native .xlsx OOXML files
+    var _crc32Table = null;
+    function crc32Bytes(bytes) {
+      if (!_crc32Table) {
+        _crc32Table = new Uint32Array(256);
+        for (var n = 0; n < 256; n++) {
+          var c = n;
+          for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          _crc32Table[n] = c >>> 0;
+        }
+      }
+      var crc = 0xffffffff;
+      for (var i = 0; i < bytes.length; i++) crc = _crc32Table[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function utf8ToBytes(str) {
+      if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str);
+      var out = [];
+      for (var i = 0; i < str.length; i++) {
+        var cp = str.charCodeAt(i);
+        if (cp < 0x80) out.push(cp);
+        else if (cp < 0x800) out.push(0xc0 | (cp >> 6), 0x80 | (cp & 0x3f));
+        else if (cp < 0xd800 || cp >= 0xe000) out.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+        else {
+          i++;
+          cp = 0x10000 + (((cp & 0x3ff) << 10) | (str.charCodeAt(i) & 0x3ff));
+          out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+        }
+      }
+      return new Uint8Array(out);
+    }
+
+    function buildZipStore(entries) {
+      var localParts = [];
+      var centralParts = [];
+      var offset = 0;
+      for (var i = 0; i < entries.length; i++) {
+        var nameBytes = utf8ToBytes(entries[i].name);
+        var dataBytes = utf8ToBytes(entries[i].data);
+        var crc = crc32Bytes(dataBytes);
+        var local = new Uint8Array(30 + nameBytes.length);
+        var lv = new DataView(local.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        local.set(nameBytes, 30);
+        localParts.push(local, dataBytes);
+
+        var central = new Uint8Array(46 + nameBytes.length);
+        var cv = new DataView(central.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        central.set(nameBytes, 46);
+        centralParts.push(central);
+        offset += local.length + dataBytes.length;
+      }
+      var centralSize = 0;
+      for (var cIdx = 0; cIdx < centralParts.length; cIdx++) centralSize += centralParts[cIdx].length;
+      var eocd = new Uint8Array(22);
+      var ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      var totalLen = offset + centralSize + eocd.length;
+      var result = new Uint8Array(totalLen);
+      var pos = 0;
+      for (var pIdx = 0; pIdx < localParts.length; pIdx++) { result.set(localParts[pIdx], pos); pos += localParts[pIdx].length; }
+      for (var cpIdx = 0; cpIdx < centralParts.length; cpIdx++) { result.set(centralParts[cpIdx], pos); pos += centralParts[cpIdx].length; }
+      result.set(eocd, pos);
+      return result;
+    }
+
+    function xlsxColLetter(idx) {
+      var s = "";
+      var n = idx + 1;
+      while (n > 0) {
+        var r = (n - 1) % 26;
+        s = String.fromCharCode(65 + r) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function xlsxStrCell(colIdx, rowNum, val, styleId) {
+      var ref = xlsxColLetter(colIdx) + rowNum;
+      return '<c r="' + ref + '" s="' + styleId + '" t="inlineStr"><is><t>' + escXml(val) + '</t></is></c>';
+    }
+
+    function xlsxNumCell(colIdx, rowNum, numVal, styleId, formula) {
+      var ref = xlsxColLetter(colIdx) + rowNum;
+      var fXml = formula ? ('<f>' + escXml(formula) + '</f>') : '';
+      return '<c r="' + ref + '" s="' + styleId + '">' + fXml + '<v>' + numVal + '</v></c>';
+    }
+
+    function xlsxEmptyCell(colIdx, rowNum, styleId) {
+      return '<c r="' + xlsxColLetter(colIdx) + rowNum + '" s="' + styleId + '"/>';
+    }
+
+    function buildStockExcelXlsx(stockDate) {
       var storeName = (State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex POS";
       var curr = (State.settings && State.settings.currency) ? State.settings.currency : "ETB";
       var dayMap = State.dailyStock[stockDate] || {};
@@ -10589,11 +10735,31 @@ body.dark-mode #stockKeypadSheet {
       var ledger = computeLedgerMetrics(stockDate);
       var visibleProds = State.products.filter(function(p) { return !p.hidden; });
 
-      var rowsXml = [];
+      // Style indices in xl/styles.xml:
+      // 0=Default, 1=Title, 2=Subtitle, 3=Header, 4=Cell, 5=AltCell,
+      // 6=NumCenter, 7=AltNumCenter, 8=CurRight, 9=AltCurRight,
+      // 10=OK, 11=Short, 12=Extra, 13=Warn, 14=Muted, 15=Total, 16=TotalCur
+      var sheet1Rows = [];
+      sheet1Rows.push('<row r="1" ht="24" customHeight="1">' + xlsxStrCell(0, 1, storeName + " — Daily Stock Reconciliation Report", 1) + '</row>');
+      sheet1Rows.push('<row r="2" ht="18" customHeight="1">' + xlsxStrCell(0, 2, "Date: " + formatDateKeyLabel(stockDate) + " (" + stockDate + ")  |  Currency: " + curr + "  |  Units: cs.ps (Cartons.Pieces)", 2) + '</row>');
+      sheet1Rows.push('<row r="3" ht="8" customHeight="1"/>');
+
+      var headers = [
+        "#", "Product", "Category", "Pack", "Y. Return", "T. Issue", "Beginning",
+        "T. Return", "Stock Sold", "POS Sold", "Diff (cs.ps)",
+        "Stock Sold (" + curr + ")", "POS Sold (" + curr + ")", "Diff (" + curr + ")", "Status"
+      ];
+      sheet1Rows.push(
+        '<row r="4" ht="26" customHeight="1">'
+        + headers.map(function(h, ci) { return xlsxStrCell(ci, 4, h, 3); }).join("")
+        + '</row>'
+      );
+
       var activeCount = 0, matchedCount = 0, shortCount = 0, extraCount = 0;
-      var dataRowCount = 0;
+      var sumExpVal = 0, sumPosVal = 0, sumDiffVal = 0;
 
       visibleProds.forEach(function(p, idx) {
+        var rNum = 5 + idx;
         var pk = Math.max(1, p.pack || 1);
         var pcRate = getPiecePrice(p);
         var e = dayMap[p.id] || { yRet: "0", tIss: "0", tRet: "" };
@@ -10610,145 +10776,256 @@ body.dark-mode #stockKeypadSheet {
         var posVal = round2(posValues[p.id] !== undefined ? posValues[p.id] : (pPcs * pcRate));
         var diffVal = hasTR ? round2(posVal - expVal) : 0;
 
+        sumExpVal = round2(sumExpVal + expVal);
+        sumPosVal = round2(sumPosVal + posVal);
+        sumDiffVal = round2(sumDiffVal + diffVal);
+
         if (isActive) activeCount++;
         var statusTxt = "Idle";
-        var statusStyle = "sMuted";
-        if (!hasTR && isActive) { statusTxt = "Pending"; statusStyle = "sWarn"; }
-        else if (hasTR && soldPcs < 0) { statusTxt = "Check T.Iss"; statusStyle = "sWarn"; }
-        else if (hasTR && diffPcs < 0) { statusTxt = "Short"; statusStyle = "sShort"; shortCount++; }
-        else if (hasTR && diffPcs > 0) { statusTxt = "Extra"; statusStyle = "sExtra"; extraCount++; }
-        else if (isActive) { statusTxt = "OK"; statusStyle = "sOk"; matchedCount++; }
+        var statusStyle = 14;
+        if (!hasTR && isActive) { statusTxt = "Pending"; statusStyle = 13; }
+        else if (hasTR && soldPcs < 0) { statusTxt = "Check T.Iss"; statusStyle = 13; }
+        else if (hasTR && diffPcs < 0) { statusTxt = "Short"; statusStyle = 11; shortCount++; }
+        else if (hasTR && diffPcs > 0) { statusTxt = "Extra"; statusStyle = 12; extraCount++; }
+        else if (isActive) { statusTxt = "OK"; statusStyle = 10; matchedCount++; }
         else { matchedCount++; }
 
-        var rowStyle = (idx % 2 === 1) ? "sAlt" : "sCell";
-        var numStyle = (idx % 2 === 1) ? "sAltNum" : "sNum";
-        var curStyle = (idx % 2 === 1) ? "sAltCur" : "sCur";
-        dataRowCount++;
+        var rowStyle = (idx % 2 === 1) ? 5 : 4;
+        var numStyle = (idx % 2 === 1) ? 7 : 6;
+        var curStyle = (idx % 2 === 1) ? 9 : 8;
 
-        var tRetCellTxt = hasTR ? piecesToCtnPcInput(rPcs, pk) : "";
-        var stockSoldCellTxt = hasTR ? (soldPcs < 0 ? ("-" + piecesToCtnPcInput(Math.abs(soldPcs), pk)) : piecesToCtnPcInput(soldPcs, pk)) : "—";
-        var diffQtyCellTxt = !hasTR ? (isActive ? "Pending" : "0") : (diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk));
-        var diffCurCellXml = hasTR
-          ? ('<Cell ss:StyleID="' + curStyle + '" ss:Formula="=RC[-1]-RC[-2]"><Data ss:Type="Number">' + diffVal.toFixed(2) + '</Data></Cell>')
-          : ('<Cell ss:StyleID="' + curStyle + '"><Data ss:Type="Number">0.00</Data></Cell>');
+        var tRetCell = hasTR ? xlsxStrCell(7, rNum, piecesToCtnPcInput(rPcs, pk), numStyle) : xlsxEmptyCell(7, rNum, numStyle);
+        var stockSoldTxt = hasTR ? (soldPcs < 0 ? ("-" + piecesToCtnPcInput(Math.abs(soldPcs), pk)) : piecesToCtnPcInput(soldPcs, pk)) : "—";
+        var diffQtyTxt = !hasTR ? (isActive ? "Pending" : "0") : (diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk));
+        var diffCurCell = hasTR
+          ? xlsxNumCell(13, rNum, diffVal.toFixed(2), curStyle, "M" + rNum + "-L" + rNum)
+          : xlsxNumCell(13, rNum, "0.00", curStyle);
 
-        rowsXml.push(
-          '<Row ss:Height="21">'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="Number">' + (idx + 1) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + rowStyle + '"><Data ss:Type="String">' + escXml(p.name) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + rowStyle + '"><Data ss:Type="String">' + escXml(getProductCategory(p) || "-") + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="Number">' + pk + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(yPcs, pk)) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(iPcs, pk)) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(begPcs, pk)) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(tRetCellTxt) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(stockSoldCellTxt) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + numStyle + '"><Data ss:Type="String">' + escXml(piecesToCtnPcInput(pPcs, pk)) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + statusStyle + '"><Data ss:Type="String">' + escXml(diffQtyCellTxt) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + curStyle + '"><Data ss:Type="Number">' + expVal.toFixed(2) + '</Data></Cell>'
-          + '<Cell ss:StyleID="' + curStyle + '"><Data ss:Type="Number">' + posVal.toFixed(2) + '</Data></Cell>'
-          + diffCurCellXml
-          + '<Cell ss:StyleID="' + statusStyle + '"><Data ss:Type="String">' + escXml(statusTxt) + '</Data></Cell>'
-          + '</Row>'
+        sheet1Rows.push(
+          '<row r="' + rNum + '" ht="21" customHeight="1">'
+          + xlsxNumCell(0, rNum, idx + 1, numStyle)
+          + xlsxStrCell(1, rNum, p.name, rowStyle)
+          + xlsxStrCell(2, rNum, getProductCategory(p) || "-", rowStyle)
+          + xlsxNumCell(3, rNum, pk, numStyle)
+          + xlsxStrCell(4, rNum, piecesToCtnPcInput(yPcs, pk), numStyle)
+          + xlsxStrCell(5, rNum, piecesToCtnPcInput(iPcs, pk), numStyle)
+          + xlsxStrCell(6, rNum, piecesToCtnPcInput(begPcs, pk), numStyle)
+          + tRetCell
+          + xlsxStrCell(8, rNum, stockSoldTxt, numStyle)
+          + xlsxStrCell(9, rNum, piecesToCtnPcInput(pPcs, pk), numStyle)
+          + xlsxStrCell(10, rNum, diffQtyTxt, statusStyle)
+          + xlsxNumCell(11, rNum, expVal.toFixed(2), curStyle)
+          + xlsxNumCell(12, rNum, posVal.toFixed(2), curStyle)
+          + diffCurCell
+          + xlsxStrCell(14, rNum, statusTxt, statusStyle)
+          + '</row>'
         );
       });
 
-      var totalRowXml = "";
-      if (dataRowCount > 0) {
-        var sumFormula = "=SUM(R[-" + dataRowCount + "]C:R[-1]C)";
-        totalRowXml = '<Row ss:Height="24">'
-          + '<Cell ss:StyleID="sTotal" ss:MergeAcross="10"><Data ss:Type="String">TOTALS (' + dataRowCount + ' SKUs)</Data></Cell>'
-          + '<Cell ss:StyleID="sTotalCur" ss:Formula="' + sumFormula + '"><Data ss:Type="Number">0</Data></Cell>'
-          + '<Cell ss:StyleID="sTotalCur" ss:Formula="' + sumFormula + '"><Data ss:Type="Number">0</Data></Cell>'
-          + '<Cell ss:StyleID="sTotalCur" ss:Formula="' + sumFormula + '"><Data ss:Type="Number">0</Data></Cell>'
-          + '<Cell ss:StyleID="sTotal"><Data ss:Type="String">' + escXml(shortCount > 0 ? (shortCount + " Short") : "Balanced") + '</Data></Cell>'
-          + '</Row>';
+      var merges1 = ['<mergeCell ref="A1:O1"/>', '<mergeCell ref="A2:O2"/>'];
+      if (visibleProds.length > 0) {
+        var totRow = 5 + visibleProds.length;
+        var lastDataRow = totRow - 1;
+        merges1.push('<mergeCell ref="A' + totRow + ':K' + totRow + '"/>');
+        var totCells = [xlsxStrCell(0, totRow, "TOTALS (" + visibleProds.length + " SKUs)", 15)];
+        for (var mc = 1; mc <= 10; mc++) totCells.push(xlsxEmptyCell(mc, totRow, 15));
+        totCells.push(xlsxNumCell(11, totRow, sumExpVal.toFixed(2), 16, "SUM(L5:L" + lastDataRow + ")"));
+        totCells.push(xlsxNumCell(12, totRow, sumPosVal.toFixed(2), 16, "SUM(M5:M" + lastDataRow + ")"));
+        totCells.push(xlsxNumCell(13, totRow, sumDiffVal.toFixed(2), 16, "SUM(N5:N" + lastDataRow + ")"));
+        totCells.push(xlsxStrCell(14, totRow, shortCount > 0 ? (shortCount + " Short") : "Balanced", 15));
+        sheet1Rows.push('<row r="' + totRow + '" ht="24" customHeight="1">' + totCells.join("") + '</row>');
       }
 
-      var colWidths = [34, 175, 92, 46, 72, 72, 76, 72, 78, 76, 82, 96, 96, 92, 78];
-      var colsXml = colWidths.map(function(w) { return '<Column ss:Width="' + w + '"/>'; }).join("");
+      var colWidths1 = [6, 28, 15, 8, 12, 12, 12, 12, 12, 12, 13, 15, 15, 14, 13];
+      var cols1Xml = '<cols>' + colWidths1.map(function(w, i) {
+        return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+      }).join("") + '</cols>';
 
-      return '<?xml version="1.0" encoding="UTF-8"?>\n'
-        + '<?mso-application progid="Excel.Sheet"?>\n'
-        + '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"'
-        + ' xmlns:o="urn:schemas-microsoft-com:office:office"'
-        + ' xmlns:x="urn:schemas-microsoft-com:office:excel"'
-        + ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n'
-        + '<Styles>'
-        + '<Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="Calibri" ss:Size="10" ss:Color="#0F172A"/></Style>'
-        + '<Style ss:ID="sTitle"><Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#0F172A"/></Style>'
-        + '<Style ss:ID="sSub"><Font ss:FontName="Calibri" ss:Size="10" ss:Color="#475569"/></Style>'
-        + '<Style ss:ID="sHead"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#003D99"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0052CC" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sCell"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders></Style>'
-        + '<Style ss:ID="sAlt"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sNum"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders></Style>'
-        + '<Style ss:ID="sAltNum"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sCur"><Alignment ss:Horizontal="Right" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><NumberFormat ss:Format="#,##0.00"/></Style>'
-        + '<Style ss:ID="sAltCur"><Alignment ss:Horizontal="Right" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0.00"/></Style>'
-        + '<Style ss:ID="sOk"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#047857"/><Interior ss:Color="#ECFDF5" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sShort"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#BE123C"/><Interior ss:Color="#FFF1F2" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sExtra"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0369A1"/><Interior ss:Color="#F0F9FF" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sWarn"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#B45309"/><Interior ss:Color="#FFFBEB" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sMuted"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Color="#64748B"/></Style>'
-        + '<Style ss:ID="sTotal"><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#EEF2F7" ss:Pattern="Solid"/></Style>'
-        + '<Style ss:ID="sTotalCur"><Alignment ss:Horizontal="Right" ss:Vertical="Center"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/></Borders><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#EEF2F7" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0.00"/></Style>'
-        + '</Styles>\n'
-        + '<Worksheet ss:Name="Stock Report"><Table>' + colsXml
-        + '<Row ss:Height="24"><Cell ss:StyleID="sTitle" ss:MergeAcross="14"><Data ss:Type="String">' + escXml(storeName + " — Daily Stock Reconciliation Report") + '</Data></Cell></Row>'
-        + '<Row ss:Height="18"><Cell ss:StyleID="sSub" ss:MergeAcross="14"><Data ss:Type="String">' + escXml("Date: " + formatDateKeyLabel(stockDate) + " (" + stockDate + ")  |  Currency: " + curr + "  |  Units: cs.ps (Cartons.Pieces)") + '</Data></Cell></Row>'
-        + '<Row ss:Height="8"/>'
-        + '<Row ss:Height="26">'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">#</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Product</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Category</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Pack</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Y. Return</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">T. Issue</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Beginning</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">T. Return</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Stock Sold</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">POS Sold</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Diff (cs.ps)</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Stock Sold (' + escXml(curr) + ')</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">POS Sold (' + escXml(curr) + ')</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Diff (' + escXml(curr) + ')</Data></Cell>'
-        + '<Cell ss:StyleID="sHead"><Data ss:Type="String">Status</Data></Cell>'
-        + '</Row>'
-        + rowsXml.join("")
-        + totalRowXml
-        + '</Table></Worksheet>\n'
-        + '<Worksheet ss:Name="Day Summary"><Table><Column ss:Width="170"/><Column ss:Width="130"/>'
-        + '<Row ss:Height="24"><Cell ss:StyleID="sTitle" ss:MergeAcross="1"><Data ss:Type="String">' + escXml(storeName + " — Day Summary") + '</Data></Cell></Row>'
-        + '<Row ss:Height="18"><Cell ss:StyleID="sSub" ss:MergeAcross="1"><Data ss:Type="String">' + escXml("Date: " + formatDateKeyLabel(stockDate) + " (" + stockDate + ")") + '</Data></Cell></Row>'
-        + '<Row ss:Height="8"/>'
-        + '<Row ss:Height="24"><Cell ss:StyleID="sHead"><Data ss:Type="String">Metric</Data></Cell><Cell ss:StyleID="sHead"><Data ss:Type="String">Value</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sCell"><Data ss:Type="String">Active SKUs / Total SKUs</Data></Cell><Cell ss:StyleID="sNum"><Data ss:Type="String">' + activeCount + ' / ' + visibleProds.length + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sAlt"><Data ss:Type="String">Matched SKUs</Data></Cell><Cell ss:StyleID="sOk"><Data ss:Type="Number">' + matchedCount + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sCell"><Data ss:Type="String">Short SKUs</Data></Cell><Cell ss:StyleID="' + (shortCount > 0 ? "sShort" : "sNum") + '"><Data ss:Type="Number">' + shortCount + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sAlt"><Data ss:Type="String">Extra SKUs</Data></Cell><Cell ss:StyleID="' + (extraCount > 0 ? "sExtra" : "sNum") + '"><Data ss:Type="Number">' + extraCount + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sCell"><Data ss:Type="String">Total Revenue (' + escXml(curr) + ')</Data></Cell><Cell ss:StyleID="sCur"><Data ss:Type="Number">' + ledger.dayRev.toFixed(2) + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sAlt"><Data ss:Type="String">Cash Collected (' + escXml(curr) + ')</Data></Cell><Cell ss:StyleID="sAltCur"><Data ss:Type="Number">' + ledger.dayCash.toFixed(2) + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sCell"><Data ss:Type="String">Bank Transfers (' + escXml(curr) + ')</Data></Cell><Cell ss:StyleID="sCur"><Data ss:Type="Number">' + ledger.dayBank.toFixed(2) + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sAlt"><Data ss:Type="String">Credit / Debt (' + escXml(curr) + ')</Data></Cell><Cell ss:StyleID="sAltCur"><Data ss:Type="Number">' + ledger.dayCredit.toFixed(2) + '</Data></Cell></Row>'
-        + '<Row ss:Height="21"><Cell ss:StyleID="sCell"><Data ss:Type="String">Expenses (' + escXml(curr) + ')</Data></Cell><Cell ss:StyleID="sCur"><Data ss:Type="Number">' + ledger.dayExp.toFixed(2) + '</Data></Cell></Row>'
-        + '<Row ss:Height="22"><Cell ss:StyleID="sTotal"><Data ss:Type="String">Net Cash (' + escXml(curr) + ')</Data></Cell><Cell ss:StyleID="sTotalCur"><Data ss:Type="Number">' + round2(ledger.dayCash - ledger.dayExp).toFixed(2) + '</Data></Cell></Row>'
-        + '</Table></Worksheet>\n'
-        + '</Workbook>';
+      var sheet1Xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        + '<sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+        + cols1Xml
+        + '<sheetData>' + sheet1Rows.join("") + '</sheetData>'
+        + '<mergeCells count="' + merges1.length + '">' + merges1.join("") + '</mergeCells>'
+        + '</worksheet>';
+
+      var sheet2Rows = [
+        '<row r="1" ht="24" customHeight="1">' + xlsxStrCell(0, 1, storeName + " — Day Summary", 1) + '</row>',
+        '<row r="2" ht="18" customHeight="1">' + xlsxStrCell(0, 2, "Date: " + formatDateKeyLabel(stockDate) + " (" + stockDate + ")", 2) + '</row>',
+        '<row r="3" ht="8" customHeight="1"/>',
+        '<row r="4" ht="24" customHeight="1">' + xlsxStrCell(0, 4, "Metric", 3) + xlsxStrCell(1, 4, "Value", 3) + '</row>',
+        '<row r="5" ht="21" customHeight="1">' + xlsxStrCell(0, 5, "Active SKUs / Total SKUs", 4) + xlsxStrCell(1, 5, activeCount + " / " + visibleProds.length, 6) + '</row>',
+        '<row r="6" ht="21" customHeight="1">' + xlsxStrCell(0, 6, "Matched SKUs", 5) + xlsxNumCell(1, 6, matchedCount, 10) + '</row>',
+        '<row r="7" ht="21" customHeight="1">' + xlsxStrCell(0, 7, "Short SKUs", 4) + xlsxNumCell(1, 7, shortCount, shortCount > 0 ? 11 : 6) + '</row>',
+        '<row r="8" ht="21" customHeight="1">' + xlsxStrCell(0, 8, "Extra SKUs", 5) + xlsxNumCell(1, 8, extraCount, extraCount > 0 ? 12 : 7) + '</row>',
+        '<row r="9" ht="21" customHeight="1">' + xlsxStrCell(0, 9, "Total Revenue (" + curr + ")", 4) + xlsxNumCell(1, 9, ledger.dayRev.toFixed(2), 8) + '</row>',
+        '<row r="10" ht="21" customHeight="1">' + xlsxStrCell(0, 10, "Cash Collected (" + curr + ")", 5) + xlsxNumCell(1, 10, ledger.dayCash.toFixed(2), 9) + '</row>',
+        '<row r="11" ht="21" customHeight="1">' + xlsxStrCell(0, 11, "Bank Transfers (" + curr + ")", 4) + xlsxNumCell(1, 11, ledger.dayBank.toFixed(2), 8) + '</row>',
+        '<row r="12" ht="21" customHeight="1">' + xlsxStrCell(0, 12, "Credit / Debt (" + curr + ")", 5) + xlsxNumCell(1, 12, ledger.dayCredit.toFixed(2), 9) + '</row>',
+        '<row r="13" ht="21" customHeight="1">' + xlsxStrCell(0, 13, "Expenses (" + curr + ")", 4) + xlsxNumCell(1, 13, ledger.dayExp.toFixed(2), 8) + '</row>',
+        '<row r="14" ht="23" customHeight="1">' + xlsxStrCell(0, 14, "Net Cash (" + curr + ")", 15) + xlsxNumCell(1, 14, round2(ledger.dayCash - ledger.dayExp).toFixed(2), 16) + '</row>'
+      ];
+      var sheet2Xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        + '<cols><col min="1" max="1" width="28" customWidth="1"/><col min="2" max="2" width="18" customWidth="1"/></cols>'
+        + '<sheetData>' + sheet2Rows.join("") + '</sheetData>'
+        + '<mergeCells count="2"><mergeCell ref="A1:B1"/><mergeCell ref="A2:B2"/></mergeCells>'
+        + '</worksheet>';
+
+      var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        + '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>'
+        + '<fonts count="9">'
+        + '<font><sz val="10"/><color rgb="FF0F172A"/><name val="Calibri"/></font>'
+        + '<font><b/><sz val="14"/><color rgb="FF0F172A"/><name val="Calibri"/></font>'
+        + '<font><sz val="10"/><color rgb="FF475569"/><name val="Calibri"/></font>'
+        + '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
+        + '<font><b/><sz val="10"/><color rgb="FF047857"/><name val="Calibri"/></font>'
+        + '<font><b/><sz val="10"/><color rgb="FFBE123C"/><name val="Calibri"/></font>'
+        + '<font><b/><sz val="10"/><color rgb="FF0369A1"/><name val="Calibri"/></font>'
+        + '<font><b/><sz val="10"/><color rgb="FFB45309"/><name val="Calibri"/></font>'
+        + '<font><b/><sz val="10"/><color rgb="FF0F172A"/><name val="Calibri"/></font>'
+        + '</fonts>'
+        + '<fills count="9">'
+        + '<fill><patternFill patternType="none"/></fill>'
+        + '<fill><patternFill patternType="gray125"/></fill>'
+        + '<fill><patternFill patternType="solid"><fgColor rgb="FF0052CC"/></patternFill></fill>'
+        + '<fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>'
+        + '<fill><patternFill patternType="solid"><fgColor rgb="FFECFDF5"/></patternFill></fill>'
+        + '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF1F2"/></patternFill></fill>'
+        + '<fill><patternFill patternType="solid"><fgColor rgb="FFF0F9FF"/></patternFill></fill>'
+        + '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFBEB"/></patternFill></fill>'
+        + '<fill><patternFill patternType="solid"><fgColor rgb="FFEEF2F7"/></patternFill></fill>'
+        + '</fills>'
+        + '<borders count="4">'
+        + '<border><left/><right/><top/><bottom/><diagonal/></border>'
+        + '<border><left/><right/><top/><bottom style="medium"><color rgb="FF003D99"/></bottom><diagonal/></border>'
+        + '<border><left/><right/><top/><bottom style="thin"><color rgb="FFE2E8F0"/></bottom><diagonal/></border>'
+        + '<border><left/><right/><top style="medium"><color rgb="FF0F172A"/></top><bottom/><diagonal/></border>'
+        + '</borders>'
+        + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+        + '<cellXfs count="17">'
+        + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+        + '<xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="0" fillId="3" borderId="2" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="0" fillId="3" borderId="2" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        + '<xf numFmtId="164" fontId="0" fillId="0" borderId="2" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'
+        + '<xf numFmtId="164" fontId="0" fillId="3" borderId="2" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="4" fillId="4" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="5" fillId="5" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="6" fillId="6" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="7" fillId="7" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="2" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        + '<xf numFmtId="0" fontId="8" fillId="8" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>'
+        + '<xf numFmtId="164" fontId="8" fillId="8" borderId="3" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'
+        + '</cellXfs>'
+        + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+        + '</styleSheet>';
+
+      var contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        + '<Default Extension="xml" ContentType="application/xml"/>'
+        + '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+        + '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+        + '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+        + '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+        + '</Types>';
+
+      var rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+        + '</Relationships>';
+
+      var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        + '<sheets>'
+        + '<sheet name="Stock Report" sheetId="1" r:id="rId1"/>'
+        + '<sheet name="Day Summary" sheetId="2" r:id="rId2"/>'
+        + '</sheets>'
+        + '</workbook>';
+
+      var wbRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+        + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+        + '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+        + '</Relationships>';
+
+      return {
+        bytes: buildZipStore([
+          { name: "[Content_Types].xml", data: contentTypesXml },
+          { name: "_rels/.rels", data: rootRelsXml },
+          { name: "xl/workbook.xml", data: workbookXml },
+          { name: "xl/_rels/workbook.xml.rels", data: wbRelsXml },
+          { name: "xl/styles.xml", data: stylesXml },
+          { name: "xl/worksheets/sheet1.xml", data: sheet1Xml },
+          { name: "xl/worksheets/sheet2.xml", data: sheet2Xml }
+        ]),
+        sheet1Xml: sheet1Xml
+      };
+    }
+
+    function buildStockCsvFallback(stockDate) {
+      var curr = (State.settings && State.settings.currency) ? State.settings.currency : "ETB";
+      var dayMap = State.dailyStock[stockDate] || {};
+      var posData = computePosSoldForStockDate(stockDate);
+      var visibleProds = State.products.filter(function(p) { return !p.hidden; });
+      var escCsv = function(v) { return '"' + String(v === undefined || v === null ? "" : v).replace(/"/g, '""') + '"'; };
+      var lines = [[
+        "#", "Product", "Category", "Pack", "Y. Return", "T. Issue", "Beginning",
+        "T. Return", "Stock Sold", "POS Sold", "Stock Sold (" + curr + ")", "POS Sold (" + curr + ")", "Diff (" + curr + ")", "Status"
+      ].map(escCsv).join(",")];
+      visibleProds.forEach(function(p, idx) {
+        var pk = Math.max(1, p.pack || 1);
+        var pcRate = getPiecePrice(p);
+        var e = dayMap[p.id] || { yRet: "0", tIss: "0", tRet: "" };
+        var hasTR = (e.tRet !== undefined && e.tRet !== null && String(e.tRet).trim() !== "");
+        var yPcs = parseCtnPcToPieces(e.yRet, pk);
+        var iPcs = parseCtnPcToPieces(e.tIss, pk);
+        var rPcs = hasTR ? parseCtnPcToPieces(e.tRet, pk) : 0;
+        var begPcs = yPcs + iPcs;
+        var pPcs = posData.pieces[p.id] || 0;
+        var soldPcs = hasTR ? (begPcs - rPcs) : 0;
+        var expVal = hasTR ? round2(soldPcs * pcRate) : 0;
+        var posVal = round2(posData.values[p.id] !== undefined ? posData.values[p.id] : (pPcs * pcRate));
+        var diffVal = hasTR ? round2(posVal - expVal) : 0;
+        var status = !hasTR ? (begPcs > 0 || pPcs > 0 ? "Pending" : "Idle") : (pPcs < soldPcs ? "Short" : (pPcs > soldPcs ? "Extra" : "OK"));
+        lines.push([
+          idx + 1, p.name, getProductCategory(p) || "-", pk,
+          piecesToCtnPcInput(yPcs, pk), piecesToCtnPcInput(iPcs, pk), piecesToCtnPcInput(begPcs, pk),
+          hasTR ? piecesToCtnPcInput(rPcs, pk) : "", hasTR ? piecesToCtnPcInput(soldPcs, pk) : "",
+          piecesToCtnPcInput(pPcs, pk), expVal.toFixed(2), posVal.toFixed(2), diffVal.toFixed(2), status
+        ].map(escCsv).join(","));
+      });
+      return "\uFEFF" + lines.join("\r\n");
     }
 
     document.getElementById("btnExportStockExcel").onclick = function() {
       var activeDate = syncDateSelectors();
       var stockDate = (activeDate === "all") ? toDateKey(Date.now()) : activeDate;
-      var xml = buildStockExcelXml(stockDate);
       var safeStore = ((State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex_POS").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Muhex_POS";
-      var fileName = safeStore + "_Stock_Report_" + stockDate + ".xls";
       try {
-        if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
-          window.AndroidBridge.saveFile(fileName, xml);
-          notify("Excel Saved");
+        var xlsxObj = buildStockExcelXlsx(stockDate);
+        var fileName = safeStore + "_Stock_Report_" + stockDate + ".xlsx";
+        if (window.AndroidBridge && typeof window.AndroidBridge.saveFileBase64 === "function") {
+          var binStr = "";
+          for (var bi = 0; bi < xlsxObj.bytes.length; bi++) binStr += String.fromCharCode(xlsxObj.bytes[bi]);
+          window.AndroidBridge.saveFileBase64(fileName, btoa(binStr));
+          notify("Excel (.xlsx) Saved");
           return;
         }
-        var blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8" });
+        if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
+          var csvName = safeStore + "_Stock_Report_" + stockDate + ".csv";
+          window.AndroidBridge.saveFile(csvName, buildStockCsvFallback(stockDate));
+          notify("Stock CSV Saved");
+          return;
+        }
+        var blob = new Blob([xlsxObj.bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
@@ -10756,7 +11033,7 @@ body.dark-mode #stockKeypadSheet {
         document.body.appendChild(a);
         a.click();
         setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
-        notify("Excel Downloaded");
+        notify("Excel (.xlsx) Downloaded");
       } catch (e) {
         document.getElementById("btnCopyStockReport").click();
       }
@@ -11412,10 +11689,12 @@ body.dark-mode #stockKeypadSheet {
           posSold.byId[999901] && posSold.byId[999901].pcs === 12 && round2(posSold.unmatchedVal) === 80
         );
 
-        var xml = buildStockExcelXml(testDate);
+        var xlsxRes = buildStockExcelXlsx(testDate);
+        var isZip = xlsxRes && xlsxRes.bytes && xlsxRes.bytes.length > 100
+          && xlsxRes.bytes[0] === 0x50 && xlsxRes.bytes[1] === 0x4b && xlsxRes.bytes[2] === 0x03 && xlsxRes.bytes[3] === 0x04;
         check(
-          "Excel XML escapes entities & keeps blank T. Return empty",
-          xml.indexOf("Test &amp; Soap &lt;A&gt;") !== -1 && xml.indexOf('<Cell ss:StyleID="Empty"/>') !== -1
+          "Native .xlsx ZIP valid, escapes entities & keeps blank T. Return empty",
+          isZip && xlsxRes.sheet1Xml.indexOf("Test &amp; Soap &lt;A&gt;") !== -1 && xlsxRes.sheet1Xml.indexOf('<c r="H5" s="6"/>') !== -1
         );
       } finally {
         State.products = origProds;
@@ -11659,6 +11938,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
     activeView = inp.closest('.view');
     if (activeView) activeView.classList.add('keypad-open');
+    document.body.classList.add('skp-open');
     sheet.classList.add('open');
 
     // Push a history entry when opening so Android Back closes the keypad instead of exiting the PWA!
@@ -11687,6 +11967,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       activeView = null;
     }
     document.body.classList.remove('skp-pay-lift');
+    document.body.classList.remove('skp-open');
     sheet.classList.remove('open');
 
     if (pushedHistory) {
@@ -11816,26 +12097,71 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
   }
 
-  // BLOCK native Android/iOS system keyboard on tap by preventing default focus on numeric inputs!
+  // Distinguish deliberate tap from touch-scroll so scrolling over Stock inputs never pops up the keypad!
+  var pendingTap = null;
+  var lastScrollTs = 0;
+
   document.addEventListener('pointerdown', function(e) {
     var inp = e.target && e.target.closest ? e.target.closest('input') : null;
-    if (!inp) return;
-    if (inp === systemKbTarget) return; // User explicitly requested system keyboard for this field
+    if (!inp) {
+      pendingTap = null;
+      return;
+    }
+    if (inp === systemKbTarget) {
+      pendingTap = null;
+      return;
+    }
     if (isNumericTarget(inp)) {
-      e.preventDefault(); // Stops Android/iOS from ever opening the system keyboard!
-      bindInput(inp);
-    } else if (sheet.classList.contains('open')) {
-      // User tapped a normal text input (Shop, Search, Note) — close built-in numpad
-      closeKeypad(true, false);
+      // Suppress native OS keyboard without blocking native touch scrolling
+      if (!inp.hasAttribute('data-orig-im')) {
+        inp.setAttribute('data-orig-im', inp.getAttribute('inputmode') || 'decimal');
+      }
+      inp.setAttribute('inputmode', 'none');
+      pendingTap = { inp: inp, x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
+    } else {
+      pendingTap = null;
+      if (sheet.classList.contains('open')) {
+        // User tapped a normal text input (Shop, Search, Note) — close built-in numpad
+        closeKeypad(true, false);
+      }
     }
   }, true);
 
-  // Fallback for keyboard Tab / programmatic focus
+  document.addEventListener('pointermove', function(e) {
+    if (!pendingTap || e.pointerId !== pendingTap.id) return;
+    if (Math.abs(e.clientX - pendingTap.x) > 8 || Math.abs(e.clientY - pendingTap.y) > 8) {
+      pendingTap.moved = true;
+      lastScrollTs = Date.now();
+    }
+  }, { capture: true, passive: true });
+
+  document.addEventListener('pointercancel', function() {
+    if (pendingTap) {
+      pendingTap.moved = true;
+      lastScrollTs = Date.now();
+      pendingTap = null;
+    }
+  }, true);
+
+  document.addEventListener('pointerup', function(e) {
+    if (!pendingTap || e.pointerId !== pendingTap.id) return;
+    var tap = pendingTap;
+    pendingTap = null;
+    if (tap.moved) return;
+    var inp = e.target && e.target.closest ? e.target.closest('input') : null;
+    if (inp === tap.inp && inp !== systemKbTarget && isNumericTarget(inp)) {
+      try { inp.blur(); } catch (err) {}
+      bindInput(inp);
+    }
+  }, true);
+
+  // Fallback for keyboard Tab / programmatic focus (never fires during a touch scroll)
   document.addEventListener('focusin', function(e) {
     var inp = e.target && e.target.closest ? e.target.closest('input, textarea') : null;
     if (!inp || inp === systemKbTarget) return;
     if (isNumericTarget(inp)) {
       try { inp.blur(); } catch (err) {}
+      if ((pendingTap && pendingTap.moved) || (Date.now() - lastScrollTs < 350)) return;
       bindInput(inp);
     } else if (sheet.classList.contains('open')) {
       closeKeypad(true, false);
@@ -11874,6 +12200,36 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     };
     target.addEventListener('blur', onBlur);
   });
+
+  // Simultaneous Payment Drawer (Expand / Collapse / Split Cash & Bank) + Numpad coordination
+  window._muhexOnPayDrawerToggle = function(isExpanded) {
+    if (!sheet.classList.contains('open')) return;
+    var sheetH = sheet.offsetHeight || 272;
+    document.documentElement.style.setProperty('--skp-h', sheetH + 'px');
+    if (isExpanded) {
+      document.body.classList.add('skp-pay-lift');
+      var payInp = document.getElementById('payAmountInput');
+      if (payInp && activeInp !== payInp) {
+        bindInput(payInp);
+      }
+    } else {
+      document.body.classList.remove('skp-pay-lift');
+      if (activeInp && activeInp.closest && activeInp.closest('#paySection')) {
+        closeKeypad(false, false);
+      }
+    }
+  };
+
+  window._muhexSyncKeypadInput = function(inp) {
+    if (!sheet.classList.contains('open') || !inp || activeInp !== inp) return;
+    buf = String(inp.value || '');
+    replaceFirst = true;
+    updateHeaderDisplay();
+  };
+
+  window._muhexCloseKeypad = function() {
+    if (sheet.classList.contains('open')) closeKeypad(false, false);
+  };
 
   // Auto-close keypad on bottom nav tab switches
   document.addEventListener('click', function(e) {
