@@ -6398,8 +6398,9 @@ body.dark-mode #stockKeypadSheet {
       localStorage.setItem(key, payload);
       return true;
     } catch (e) {
-      // Auto-reclaim space from oldest Undo snapshots so core data never fails to save
-      if (key !== "ul_pos_safety_stack_v11" && key !== "ul_pos_safety_snap_v11") {
+      // Never destroy safety snapshots or backup vaults on quota failure:
+      // IndexedDB remains the high-capacity vault; only trim >1 old snapshot if IDB is unavailable.
+      if (!IdVault.isReady() && key !== "ul_pos_safety_stack_v11" && key !== "ul_pos_safety_snap_v11") {
         try {
           var stack = safeStorageGet("ul_pos_safety_stack_v11", []);
           if (Array.isArray(stack) && stack.length > 1) {
@@ -6412,16 +6413,7 @@ body.dark-mode #stockKeypadSheet {
               } catch (retryErr) {}
             }
           }
-          localStorage.removeItem("ul_pos_safety_stack_v11");
-          localStorage.removeItem("ul_pos_safety_snap_v11");
-          if (key !== "ul_pos_master_vault_v11") {
-            localStorage.removeItem("ul_pos_master_vault_v11");
-          }
-          localStorage.setItem(key, payload);
-          return true;
-        } catch (finalErr) {
-          return false;
-        }
+        } catch (finalErr) {}
       }
       return false;
     }
@@ -9695,6 +9687,9 @@ body.dark-mode #stockKeypadSheet {
       if (!d || typeof d !== "object") throw new Error("Invalid");
       var hasValidKey = Array.isArray(d.products) || Array.isArray(d.history) || Array.isArray(d.expenses) || (d.dailyStock && typeof d.dailyStock === "object") || (d.dailyNotes && typeof d.dailyNotes === "object") || (d.settings && typeof d.settings === "object");
       if (!hasValidKey) throw new Error("Empty schema");
+      if (d.version !== undefined && Number(d.version) > 11) {
+        notify("Backup from newer app version (" + d.version + ") — loading compatible fields");
+      }
 
       if (!skipSnapshot) saveSafetySnapshot("Before Restore");
 
@@ -9705,18 +9700,27 @@ body.dark-mode #stockKeypadSheet {
       var inNotes = (d.dailyNotes && typeof d.dailyNotes === "object") ? sanitizeDailyNotes(d.dailyNotes) : {};
 
       if (mergeMode) {
-        var pMap = {};
-        State.products.forEach(function(p) { pMap[p.id] = p; });
-        inProds.forEach(function(p) { if (!pMap[p.id]) State.products.push(p); });
+        var pIdxMap = {};
+        State.products.forEach(function(p, idx) { pIdxMap[p.id] = idx; });
+        inProds.forEach(function(p) {
+          if (pIdxMap[p.id] === undefined) State.products.push(p);
+          else State.products[pIdxMap[p.id]] = p;
+        });
 
-        var hMap = {};
-        State.history.forEach(function(h) { hMap[h.id] = true; });
-        inHist.forEach(function(h) { if (!hMap[h.id]) State.history.push(h); });
+        var hIdxMap = {};
+        State.history.forEach(function(h, idx) { hIdxMap[h.id] = idx; });
+        inHist.forEach(function(h) {
+          if (hIdxMap[h.id] === undefined) State.history.push(h);
+          else State.history[hIdxMap[h.id]] = h;
+        });
         State.history.sort(function(a, b) { return b.id - a.id; });
 
-        var eMap = {};
-        State.expenses.forEach(function(ex) { eMap[ex.id] = true; });
-        inExp.forEach(function(ex) { if (!eMap[ex.id]) State.expenses.push(ex); });
+        var eIdxMap = {};
+        State.expenses.forEach(function(ex, idx) { eIdxMap[ex.id] = idx; });
+        inExp.forEach(function(ex) {
+          if (eIdxMap[ex.id] === undefined) State.expenses.push(ex);
+          else State.expenses[eIdxMap[ex.id]] = ex;
+        });
         State.expenses.sort(function(a, b) { return b.id - a.id; });
 
         Object.keys(inStock).forEach(function(dk) {
@@ -11561,9 +11565,7 @@ body.dark-mode #stockKeypadSheet {
     document.addEventListener("visibilitychange", function() {
       if (document.visibilityState === "hidden") saveStorage();
     });
-    window.addEventListener("error", function() {
-      try { saveStorage(); } catch (err) {}
-    });
+    // Intentionally do NOT auto-save on uncaught runtime errors to avoid persisting corrupt state.
     window.addEventListener("resize", syncNavGlowBar);
     window.addEventListener("storage", function(ev) {
       if (ev && ev.key === "ul_pos_last_save_v11") {
