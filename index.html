@@ -373,13 +373,15 @@ body.dark-mode.on-calc-tab .bottom-nav-wrap {
 }
 
 .nav-btn .nav-lbl {
+  display: none;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 800;
+  line-height: 1.05;
 }
 
 .nav-btn.active { color: var(--primary); }
 .nav-btn.active .ico svg { stroke-width: 2.3; }
-.nav-btn.active .nav-lbl { font-weight: 800; }
+.nav-btn.active .nav-lbl { display: block; }
 
 .nav-center-slot {
   display: flex;
@@ -4741,11 +4743,6 @@ body.dark-mode #stockKeypadSheet {
     <span id="brandTitleText">Muhex POS</span>
     <span class="header-ctx-pill" id="headerCtxPill">Dashboard</span>
   </div>
-  <button class="theme-toggle-btn" id="btnAppTheme" aria-label="Theme">
-    <span id="themeIconWrap" style="display:flex;align-items:center;">
-      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-    </span>
-  </button>
 </header>
 
 <div id="toast">Saved</div>
@@ -5361,18 +5358,6 @@ body.dark-mode #stockKeypadSheet {
         </button>
       </div>
 
-      <div class="oled-right-icons">
-        <button class="oled-ico-btn" id="btnCalcThemeToggle" aria-label="Toggle Theme">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        </button>
-
-        <button class="oled-ico-btn" id="btnOledSqrt" aria-label="Square Root">
-          <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-            <path d="M7 13h2l2 4 4-8h2"></path>
-          </svg>
-        </button>
-      </div>
     </div>
 
     <div class="oled-drawer" id="oledHistDrawer">
@@ -7184,13 +7169,7 @@ body.dark-mode #stockKeypadSheet {
     document.body.setAttribute("data-surface", surf);
     document.body.setAttribute("data-accent", accent);
 
-    var sunSvg = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
-    var moonSvg = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-    var iconWrap = document.getElementById("themeIconWrap");
-    var calcThemeBtn = document.getElementById("btnCalcThemeToggle");
     var darkFlag = (surf === "dark" || surf === "amoled");
-    if (iconWrap) iconWrap.innerHTML = darkFlag ? sunSvg : moonSvg;
-    if (calcThemeBtn) calcThemeBtn.innerHTML = darkFlag ? sunSvg : moonSvg;
 
     var surfNames = { light: "Light Mode", warm: "Warm Paper", dark: "Dark Mode", amoled: "AMOLED Black" };
     var accNames = { blue: "Blue", emerald: "Emerald", violet: "Violet", amber: "Amber", rose: "Rose", slate: "Slate" };
@@ -7220,8 +7199,6 @@ body.dark-mode #stockKeypadSheet {
   function toggleGlobalTheme() {
     var isDark = !document.body.classList.contains("dark-mode");
     applyAppTheme(isDark);
-    playIconAnim(document.getElementById("btnAppTheme"), 540);
-    playIconAnim(document.getElementById("btnCalcThemeToggle"), 540);
     safeStorageSet("ul_pos_theme_v11", isDark ? "dark" : "light");
     saveStorage();
   }
@@ -9794,7 +9771,6 @@ body.dark-mode #stockKeypadSheet {
       closeConfirmModal();
       if (fn) fn();
     };
-    document.getElementById("btnAppTheme").onclick = toggleGlobalTheme;
     document.getElementById("btnSettingsThemeToggle").onclick = toggleGlobalTheme;
 
     document.getElementById("themeSurfaceGrid").onclick = function(e) {
@@ -10040,7 +10016,6 @@ body.dark-mode #stockKeypadSheet {
     document.getElementById("btnCopyDevPhone").onclick = function() {
       copyTextUniversal("+251 90 956 5685", function() { notify("Phone Copied"); });
     };
-    document.getElementById("btnCalcThemeToggle").onclick = toggleGlobalTheme;
 
     // Strict input guards against negative numbers and multiple decimals
     ["expAmt", "cusPrice", "cusQty", "inpUniQty", "payAmountInput", "skuPrice", "skuPack", "inpSettingVatRate", "inpSettingDailyTarget"].forEach(function(id) {
@@ -11317,30 +11292,6 @@ body.dark-mode #stockKeypadSheet {
         undoCalcEdit();
       };
     }
-
-    document.getElementById("btnOledSqrt").onclick = function() {
-      closeOledDrawers();
-      pushCalcUndo();
-      var curVal = parseFloat(State.calc.isEvaluated ? State.calc.ans : (evaluateCalcString(State.calc.exp) || State.calc.exp || 0));
-      if (!isNaN(curVal) && curVal > 0 && (State.calc.isEvaluated || !/[\+\-\*\/]/.test(State.calc.exp))) {
-        var sq = parseFloat(Math.sqrt(curVal).toFixed(8));
-        pushCalcTape("√(" + curVal + ")", sq);
-        State.calc.exp = String(sq);
-        State.calc.cursor = State.calc.exp.length;
-        State.calc.ans = sq;
-        State.calc.isEvaluated = true;
-      } else {
-        var cPos = getCalcCursor();
-        var before = State.calc.exp.slice(0, cPos);
-        var after = State.calc.exp.slice(cPos);
-        var last = before.slice(-1);
-        var ins = /[0-9\)]/.test(last) ? "*√(" : "√(";
-        State.calc.exp = before + ins + after;
-        State.calc.cursor = cPos + ins.length;
-        State.calc.isEvaluated = false;
-      }
-      updateCalcUI();
-    };
 
     document.getElementById("oledDisplayArea").onclick = function(e) {
       closeOledDrawers();
