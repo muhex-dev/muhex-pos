@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muhex-pos-v16';
+const CACHE_NAME = 'muhex-pos-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,26 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  const isNav = event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+
+  if (isNav) {
+    // Network-first for HTML so installed PWAs immediately get updates when online
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+        }
+        return resp;
+      }).catch(() =>
+        caches.match('./index.html').then((cached) => cached || new Response('Offline', { status: 503 }))
+      )
+    );
+    return;
+  }
+
+  // Cache-first with background refresh for icons and manifest
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) {
@@ -41,12 +61,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return resp;
-      }).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html').then((fallback) => fallback || new Response('Offline', { status: 503 }));
-        }
-        return new Response('Offline', { status: 503 });
-      });
+      }).catch(() => new Response('Offline', { status: 503 }));
     })
   );
 });
