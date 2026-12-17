@@ -5433,6 +5433,163 @@ textarea:focus {
   font-size: 12px !important;
 }
 
+
+/* ==========================================================================
+   COMPACT, CRISP MOBILE TYPOGRAPHY SCALE (USER-TUNED)
+   ========================================================================== */
+body {
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.brand {
+  font-size: 14.5px;
+}
+.header-ctx-pill {
+  font-size: 10px;
+  padding: 2px 8px;
+}
+.nav-lbl {
+  font-size: 10px !important;
+}
+
+.dash-hero-lbl,
+.dash-hero-sub,
+.dash-stat-lbl,
+.dash-stat-sub,
+.kpi-pill-lbl,
+.st-kpi-lbl,
+.st-inp-lbl,
+.st-foot-lbl,
+.st-foot-sub,
+.st-val-lbl,
+.st-sku-sub,
+.hist-ctx-lbl,
+.pay-bar-sub,
+.setting-row-sub,
+.dash-rank-meta,
+.receipt-date-pill,
+.receipt-grand-lbl,
+.dc-sub,
+.skp-meta {
+  font-size: 10.5px !important;
+}
+
+.dash-sec-title,
+.setting-row-title,
+.pos-item-name,
+.pos-name,
+.stock-sku-title,
+.r-item-name,
+.receipt-shop-title,
+.skp-sku {
+  font-size: 12.5px !important;
+}
+
+.pos-rate,
+.stock-sku-rate,
+.pos-qty-badge,
+.dc-top {
+  font-size: 11px !important;
+}
+
+.dash-hero-val {
+  font-size: 19px !important;
+}
+
+.dash-stat-val,
+.pay-bar-total {
+  font-size: 15px !important;
+}
+
+.kpi-pill-val,
+.st-kpi-val,
+.st-foot-val,
+.st-val-num,
+.hist-ctx-val,
+.r-item-tot,
+.receipt-grand-pill {
+  font-size: 12.5px !important;
+}
+.dash-debt-top .r-item-tot {
+  font-size: 13px !important;
+}
+
+.btn-main {
+  height: 36px;
+  font-size: 12.5px;
+}
+.btn-mini,
+.btn-toolbar-act,
+.btn-jump-col,
+.cat-chip,
+.hist-seg-btn,
+.setting-seg-btn {
+  min-height: 28px;
+  font-size: 11px !important;
+}
+.dash-toolbar .btn-toolbar-act,
+.dash-toolbar .date-selector-wrapper {
+  min-height: 34px;
+}
+.dash-sec-head .btn-mini {
+  min-height: 24px !important;
+  padding: 2px 8px !important;
+  font-size: 10.5px !important;
+}
+
+.collect-pill,
+.call-shop-btn,
+.dash-debt-actions .call-shop-btn,
+.dash-debt-actions .collect-pill {
+  font-size: 11px !important;
+  padding: 3px 9px;
+  min-height: 26px;
+}
+
+.st-inp-box {
+  height: 34px !important;
+  font-size: 13px !important;
+}
+.skp-key {
+  height: 44px;
+  font-size: 18px;
+}
+
+.receipt-act-btn {
+  min-width: 28px;
+  height: 28px;
+  font-size: 12px !important;
+}
+.receipt-items-table {
+  font-size: 11.5px !important;
+}
+.receipt-items-table th {
+  font-size: 10px !important;
+}
+.setting-input-sm,
+.setting-input-xs {
+  font-size: 12px !important;
+  min-height: 30px;
+}
+.empty-state {
+  font-size: 12px;
+}
+.confirm-title {
+  font-size: 14.5px;
+}
+.confirm-msg {
+  font-size: 12.5px;
+}
+.confirm-btn-cancel,
+.confirm-btn-ok {
+  min-height: 36px;
+  font-size: 12.5px;
+}
+#toast {
+  font-size: 12px;
+  padding: 7px 14px;
+}
+
 @media (min-width: 720px) {
   .view:not(#view-calc) {
     max-width: 820px;
@@ -12438,7 +12595,7 @@ textarea:focus {
       check("Calc sqrt (√(81)+1=10)", evaluateCalcString("√(81)+1") === 10);
       check("Calc rejects code injection", evaluateCalcString("window.location") === null);
 
-      // Phone number extraction from shop names
+      // 6: Phone number extraction from shop names
       check(
         "Phone extraction (local & +251)",
         extractPhoneFromText("jilalu 0973674747") === "0973674747" &&
@@ -12447,7 +12604,7 @@ textarea:focus {
         extractPhoneFromText("Walk-in") === ""
       );
 
-      // 6-7: PIN hashing & backup stripping
+      // 7-8: PIN hashing & backup stripping
       var hashed = hashPin("1234");
       check("PIN hash non-plaintext & deterministic", /^h_[0-9a-f]+$/.test(hashed) && hashed === hashPin("1234"));
       var origPin = State.settings.pinCode;
@@ -12456,8 +12613,9 @@ textarea:focus {
       State.settings.pinCode = origPin;
       check("Exportable settings strips PIN", !("pinCode" in exportedSt));
 
-      // 8-10: Isolated synthetic financial, stock reconciliation & Excel XML tests
-      var testDate = "__test_2099_12_31__";
+      // 9-11: Isolated synthetic financial, stock reconciliation & native .xlsx tests
+      var testTs = new Date(2099, 11, 31, 12, 0, 0).getTime();
+      var testDate = toDateKey(testTs);
       var origProds = State.products;
       var origHist = State.history;
       var origExp = State.expenses;
@@ -12465,42 +12623,42 @@ textarea:focus {
       try {
         State.products = [{ id: 999901, name: "Test & Soap <A>", price: 10, pack: 12, cat: "Test" }];
         State.history = [{
-          id: 999901,
-          dateKey: testDate,
+          id: testTs,
           shop: "Test Shop",
           grand: 200,
           cash: 120,
           transfer: 50,
           credit: 30,
           items: [
-            { id: 999901, name: "Test & Soap <A>", price: 10, pack: 10, qty: 12 },
-            { id: 888888, name: "Deleted SKU", price: 20, pack: 6, qty: 4 }
+            { key: "999901_Pc", name: "Test & Soap <A> [Pc]", mode: "Pc", price: 10, pack: 10, qty: 12, total: 120 },
+            { key: "888888_Pc", name: "Deleted SKU [Pc]", mode: "Pc", price: 20, pack: 6, qty: 4, total: 80 }
           ]
         }];
-        State.expenses = [{ id: 999902, dateKey: testDate, amount: 20, cat: "Fuel", note: "Test" }];
+        State.expenses = [{ id: testTs + 1000, amount: 20, cat: "Fuel", desc: "Test" }];
         State.dailyStock = {};
         State.dailyStock[testDate] = { "999901": { yRet: 2, tIss: 0, tRet: null } };
 
         var ledger = computeLedgerMetrics(testDate);
+        var testSku = (ledger.skuList || []).find(function(s) { return s.name === "Test & Soap <A>"; });
         check(
           "Ledger cash/bank/credit/netCash & pack snapshot",
-          round2(ledger.rev) === 200 &&
-          round2(ledger.cash) === 120 &&
-          round2(ledger.bank) === 50 &&
-          round2(ledger.credit) === 30 &&
-          round2(ledger.netCash) === 100 &&
-          ledger.movedProducts && ledger.movedProducts[0] && ledger.movedProducts[0].pack === 10
+          round2(ledger.dayRev) === 200 &&
+          round2(ledger.dayCash) === 120 &&
+          round2(ledger.dayBank) === 50 &&
+          round2(ledger.dayCredit) === 30 &&
+          round2(ledger.dayCash - ledger.dayExp) === 100 &&
+          !!testSku && testSku.pack === 10
         );
 
         var posSold = computePosSoldForStockDate(testDate);
         check(
           "Stock POS reconciliation tracks matched + deleted SKUs",
-          posSold.byId[999901] && posSold.byId[999901].pcs === 12 && round2(posSold.unmatchedVal) === 80
+          posSold && posSold.pieces && posSold.pieces[999901] === 12 && round2(posSold.unmatchedValue) === 80
         );
 
         var xlsxRes = buildStockExcelXlsx(testDate);
-        var isZip = xlsxRes && xlsxRes.bytes && xlsxRes.bytes.length > 100
-          && xlsxRes.bytes[0] === 0x50 && xlsxRes.bytes[1] === 0x4b && xlsxRes.bytes[2] === 0x03 && xlsxRes.bytes[3] === 0x04;
+        var isZip = !!(xlsxRes && xlsxRes.bytes && xlsxRes.bytes.length > 100
+          && xlsxRes.bytes[0] === 0x50 && xlsxRes.bytes[1] === 0x4b && xlsxRes.bytes[2] === 0x03 && xlsxRes.bytes[3] === 0x04);
         check(
           "Native .xlsx ZIP valid, escapes entities & keeps blank T. Return empty",
           isZip && xlsxRes.sheet1Xml.indexOf("Test &amp; Soap &lt;A&gt;") !== -1 && xlsxRes.sheet1Xml.indexOf('<c r="H5" s="6"/>') !== -1
@@ -12515,12 +12673,13 @@ textarea:focus {
       results.push({ name: "Unexpected error: " + (err && err.message ? err.message : String(err)), ok: false });
     }
     var passed = results.filter(function(r) { return r.ok; }).length;
-    var summary = { passed: passed, total: results.length, allPassed: passed === results.length, results: results };
+    var failedNames = results.filter(function(r) { return !r.ok; }).map(function(r) { return r.name; });
+    var summary = { passed: passed, total: results.length, allPassed: passed === results.length, failed: failedNames, results: results };
     var lbl = document.getElementById("selfTestResultLbl");
     if (lbl) {
       lbl.textContent = summary.allPassed
         ? ("✓ " + passed + "/" + results.length + " checks passed")
-        : ("⚠ " + passed + "/" + results.length + " passed");
+        : ("⚠ " + passed + "/" + results.length + " (" + failedNames[0] + ")");
       lbl.style.color = summary.allPassed ? "var(--green)" : "var(--red)";
     }
     return summary;
