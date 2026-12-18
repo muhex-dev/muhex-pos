@@ -4725,894 +4725,6 @@ body.dark-mode #stockKeypadSheet {
   transform: scale(0.97);
 }
 
-/* ==========================================================================
-   SUNLIGHT READABILITY, DAY CLOSE CHECKLIST & TABLET/LANDSCAPE LAYOUT
-   ========================================================================== */
-.dash-stat-lbl, .kpi-pill-lbl, .st-kpi-lbl, .pay-bar-sub, .dash-hero-sub, .setting-row-sub {
-  font-size: 11.5px;
-}
-.dash-sec-title, .r-item-name, .stock-sku-title, .pos-item-name {
-  font-size: 13.5px;
-}
-.dash-stat-val, .pay-bar-total {
-  font-size: 16px;
-}
-.empty-state {
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-.backup-reminder-banner.is-danger {
-  background: var(--red-soft);
-  border-color: var(--red-border);
-  color: var(--red);
-}
-.day-close-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.day-close-chip {
-  border: 1px solid var(--border-subtle);
-  background: var(--card-elevated);
-  border-radius: var(--r-sm);
-  padding: 8px 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  cursor: pointer;
-  text-align: left;
-  color: var(--text);
-}
-.day-close-chip.is-done {
-  background: var(--green-soft);
-  border-color: var(--green-border);
-}
-.day-close-chip.is-warn {
-  background: var(--warn-soft);
-  border-color: var(--warn-border);
-}
-.dc-top {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.dc-sub {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.day-close-chip.is-done .dc-top { color: var(--green); }
-.day-close-chip.is-warn .dc-top { color: var(--warn); }
-.theme-surface-grid {
-  grid-template-columns: repeat(5, 1fr);
-}
-.collect-pill {
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: var(--r-pill);
-  background: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary-border);
-  flex-shrink: 0;
-}
-.call-shop-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: var(--r-pill);
-  background: var(--green-soft);
-  color: var(--green);
-  border: 1px solid var(--green-border);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-.call-shop-btn:active { transform: scale(0.94); }
-.receipt-act-btn.is-call {
-  background: var(--green-soft);
-  color: var(--green);
-  border-color: var(--green-border);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ==========================================================================
-   UI & TYPOGRAPHY REFINEMENT PASS (OPTIMIZED READABILITY & CALM CRAFT)
-   ========================================================================== */
-:root {
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
-}
-
-body {
-  font-size: 13.5px;
-  line-height: 1.4;
-  letter-spacing: -0.006em;
-  text-rendering: optimizeLegibility;
-}
-
-/* Tabular numerals across all numeric readouts */
-.dash-hero-val, .dash-stat-val, .kpi-pill-val, .st-kpi-val, .st-foot-val,
-.st-val-num, .hist-ctx-val, .pay-bar-total, .pos-rate, .stock-sku-rate,
-.r-item-tot, .receipt-grand-pill, .st-inp-box, .pos-qty-badge {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Crisp top bar & bottom navigation */
-.bottom-nav-wrap {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-.bottom-nav {
-  height: 58px;
-}
-.nav-btn {
-  transition: color 0.16s ease, transform 0.14s ease;
-}
-.nav-btn:active {
-  transform: scale(0.93);
-}
-.nav-lbl {
-  font-size: 10.5px !important;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-
-/* Cards & surface hierarchy */
-.dash-hero-card,
-.stock-hero-card {
-  border-radius: var(--r-lg);
-  padding: 14px 15px;
-  margin-bottom: 10px;
-}
-.stock-sku-card {
-  border-radius: var(--r-md);
-  padding: 12px 13px;
-  margin-bottom: 10px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.receipt-box {
-  border-radius: var(--r-md);
-  margin-bottom: 11px;
-}
-.pos-item {
-  border-radius: 12px;
-  padding: 9px 11px;
-  gap: 5px;
-  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.pos-item:active {
-  transform: scale(0.98);
-}
-
-/* Elevated typography scale (eliminating cramped micro-text) */
-.dash-hero-lbl,
-.dash-hero-sub,
-.dash-stat-lbl,
-.kpi-pill-lbl,
-.st-kpi-lbl,
-.st-inp-lbl,
-.st-foot-lbl,
-.st-foot-sub,
-.st-val-lbl,
-.st-sku-sub,
-.hist-ctx-lbl,
-.pay-bar-sub,
-.setting-row-sub,
-.dash-rank-meta,
-.receipt-date-pill,
-.receipt-grand-lbl,
-.dc-sub {
-  font-size: 11.5px !important;
-  line-height: 1.3;
-}
-
-.dash-sec-title,
-.setting-row-title {
-  font-size: 14px !important;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.pos-item-name,
-.pos-name,
-.stock-sku-title,
-.r-item-name,
-.receipt-shop-title {
-  font-size: 14px !important;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.pos-rate,
-.stock-sku-rate,
-.pos-qty-badge,
-.dc-top {
-  font-size: 12px !important;
-  font-weight: 800;
-}
-
-.dash-hero-val {
-  font-size: 22px !important;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.dash-stat-val,
-.pay-bar-total {
-  font-size: 17px !important;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-
-.kpi-pill-val,
-.st-kpi-val,
-.st-foot-val,
-.st-val-num,
-.hist-ctx-val {
-  font-size: 14px !important;
-  font-weight: 850;
-  letter-spacing: -0.015em;
-}
-
-.r-item-tot,
-.receipt-grand-pill {
-  font-size: 13.5px !important;
-  font-weight: 800;
-}
-
-/* Comfortable touch targets & crisp controls */
-.btn-main {
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 11px;
-  font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: -0.005em;
-  transition: transform 0.12s ease, opacity 0.15s ease;
-}
-.btn-main:active {
-  transform: scale(0.98);
-}
-
-.btn-mini,
-.btn-toolbar-act,
-.btn-jump-col {
-  min-height: 32px;
-  font-size: 12px !important;
-  font-weight: 700;
-  border-radius: 9px;
-}
-
-.cat-chip,
-.hist-seg-btn,
-.setting-seg-btn {
-  font-size: 12px !important;
-  font-weight: 700;
-  min-height: 30px;
-}
-
-.st-inp-box {
-  height: 36px !important;
-  font-size: 14px !important;
-  font-weight: 850 !important;
-  border-radius: 10px !important;
-}
-
-/* Dashboard Unpaid Shops & Day Close polish */
-.dash-rank-item {
-  padding: 9px 10px;
-  border-radius: 11px;
-}
-.dash-rank-row {
-  gap: 7px;
-}
-.collect-pill,
-.call-shop-btn {
-  font-size: 11.5px !important;
-  font-weight: 800;
-  padding: 4px 10px;
-  min-height: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.day-close-grid {
-  gap: 8px;
-}
-.day-close-chip {
-  padding: 10px 9px;
-  border-radius: 12px;
-  gap: 4px;
-  transition: transform 0.12s ease, border-color 0.15s ease;
-}
-.day-close-chip:active {
-  transform: scale(0.97);
-}
-
-/* History receipt action buttons & table readability */
-.receipt-head {
-  padding: 11px 13px;
-}
-.receipt-act-btn {
-  min-width: 32px;
-  height: 32px;
-  font-size: 13px !important;
-  border-radius: 9px;
-}
-.receipt-items-table {
-  font-size: 12.5px !important;
-}
-.receipt-items-table th {
-  font-size: 11px !important;
-}
-
-/* Settings rows & inputs */
-.setting-row {
-  padding: 12px 13px;
-}
-.setting-input-sm,
-.setting-input-xs {
-  font-size: 13.5px !important;
-  min-height: 34px;
-  border-radius: 9px;
-}
-
-/* Empty states & banners */
-.empty-state {
-  font-size: 13px;
-  line-height: 1.5;
-  padding: 20px 14px;
-}
-
-
-/* ==========================================================================
-   FLAGSHIP UI & UX POLISH (HEADER, NAV, CARDS, POS, STOCK, NUMPAD, DIALOGS)
-   ========================================================================== */
-html {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.view:not(#view-calc) {
-  padding: 12px 12px 24px 12px;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  scroll-behavior: smooth;
-}
-
-/* Header polish */
-header {
-  flex: 0 0 calc(48px + env(safe-area-inset-top));
-  height: calc(48px + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) 16px 0 16px;
-  box-shadow: 0 1px 0 var(--border-subtle);
-}
-.brand {
-  gap: 9px;
-  font-size: 15.5px;
-  font-weight: 850;
-  letter-spacing: -0.025em;
-}
-.header-ctx-pill {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 3px 10px;
-  letter-spacing: 0.01em;
-}
-
-/* Bottom navigation polish */
-.bottom-nav-wrap {
-  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05);
-}
-body.dark-mode .bottom-nav-wrap {
-  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.35);
-}
-.bottom-nav {
-  height: 60px;
-}
-.nav-btn {
-  position: relative;
-  border-radius: 12px;
-}
-.nav-btn.active::before {
-  content: "";
-  position: absolute;
-  inset: 6px 4px;
-  border-radius: 12px;
-  background: var(--primary-soft);
-  z-index: -1;
-}
-.nav-fab-btn {
-  width: 52px;
-  height: 52px;
-  transform: translateY(-13px);
-  transition: transform 0.14s ease, box-shadow 0.16s ease;
-}
-.nav-fab-btn:active {
-  transform: translateY(-11px) scale(0.94);
-}
-
-/* Calm surface depth & dark-mode hairline highlights */
-body.dark-mode .dash-hero-card,
-body.dark-mode .stock-hero-card,
-body.dark-mode .dash-stat-box,
-body.dark-mode .stock-sku-card,
-body.dark-mode .receipt-box,
-body.dark-mode .pos-item,
-body.dark-mode .pos-pay-zone,
-body.dark-mode .confirm-dialog {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), var(--shadow-sm);
-}
-
-/* Dashboard spatial rhythm */
-.dash-matrix-grid {
-  gap: 9px;
-  margin-bottom: 11px;
-}
-.dash-stat-box {
-  border-radius: 14px;
-  padding: 11px 12px;
-}
-.dash-kpi-strip {
-  gap: 8px;
-  padding: 10px 0;
-}
-.kpi-pill-box {
-  border-radius: 11px;
-  padding: 8px 10px;
-  gap: 2px;
-}
-
-/* POS workflow polish */
-.pos-cmd-bar {
-  height: 42px;
-  padding: 4px 8px;
-  border-radius: 13px;
-  gap: 6px;
-}
-.pos-pay-zone {
-  border-radius: 18px;
-  box-shadow: var(--shadow-soft);
-}
-.pay-summary-bar {
-  padding: 10px 13px;
-}
-
-/* Stock & Built-in Numpad tactile polish */
-.st-inp-box {
-  height: 38px !important;
-  font-size: 14.5px !important;
-  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
-}
-.skp-active-inp {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px var(--primary-soft) !important;
-}
-.skp-inner {
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
-  box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.14);
-}
-body.dark-mode .skp-inner {
-  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.55);
-}
-.skp-bar {
-  padding: 9px 12px;
-}
-.skp-sku {
-  font-size: 13.5px !important;
-  font-weight: 800;
-}
-.skp-meta {
-  font-size: 11.5px !important;
-}
-.skp-key {
-  height: 48px;
-  border-radius: 12px;
-  font-size: 20px;
-  font-weight: 750;
-  transition: transform 0.1s ease, background-color 0.12s ease;
-}
-.skp-key:active {
-  transform: scale(0.95);
-}
-
-/* Unified calm focus states for inputs & selects */
-input:not([type="checkbox"]):not([type="radio"]):focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
-}
-
-/* Confirm dialogs & overlays */
-.confirm-overlay {
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-}
-.confirm-dialog {
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
-}
-.confirm-title {
-  font-size: 16px;
-  font-weight: 850;
-  letter-spacing: -0.015em;
-}
-.confirm-msg {
-  font-size: 13.5px;
-  line-height: 1.48;
-}
-.confirm-btn-cancel,
-.confirm-btn-ok {
-  min-height: 40px;
-  border-radius: 11px;
-  font-size: 13.5px;
-  font-weight: 800;
-}
-
-/* Toast pill refinement */
-#toast {
-  border-radius: var(--r-pill);
-  font-size: 13px;
-  font-weight: 750;
-  padding: 9px 16px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* ==========================================================================
-   HOME DASHBOARD STRUCTURED LAYOUT & UNPAID SHOP CALL CARD
-   ========================================================================== */
-.dash-toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 12px;
-}
-.dash-toolbar .date-selector-wrapper {
-  min-height: 38px;
-  border-radius: 11px;
-  padding: 0 10px;
-}
-.dash-toolbar .btn-toolbar-act {
-  min-height: 38px;
-  padding: 0 11px;
-  border-radius: 11px;
-  white-space: nowrap;
-}
-
-.dash-hero-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 15px;
-  margin-bottom: 12px;
-}
-.dash-hero-top {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.dash-hero-lbl {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: 700;
-}
-.dash-kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 0 0 10px 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.kpi-pill-box {
-  padding: 9px 11px;
-  border-radius: 12px;
-  gap: 3px;
-}
-.dash-ratio-track,
-.dash-target-track {
-  height: 8px;
-  border-radius: 999px;
-}
-
-.dash-matrix-grid {
-  gap: 9px;
-  margin-bottom: 12px;
-}
-.dash-stat-box {
-  padding: 12px 13px;
-  border-radius: 14px;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-.dash-stat-lbl {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: 750;
-  margin-bottom: 3px;
-}
-.dash-stat-sub {
-  margin-top: 3px;
-}
-.dash-stat-badge {
-  font-size: 10px !important;
-  padding: 2px 7px;
-  border-radius: 999px;
-  opacity: 0.9;
-}
-
-.dash-section-card {
-  background: var(--card-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 13px 14px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow-sm);
-}
-.dash-sec-head {
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.dash-sec-head .btn-mini {
-  min-height: 28px !important;
-  height: auto !important;
-  padding: 4px 10px !important;
-  font-size: 11.5px !important;
-  border-radius: 999px !important;
-}
-
-/* Structured 2-row Unpaid Shop card so Call + Collect never clip */
-.dash-debt-item {
-  padding: 10px 12px !important;
-  border-radius: 12px !important;
-  gap: 8px !important;
-}
-.dash-debt-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-width: 0;
-}
-.dash-debt-top .r-item-name {
-  flex: 1 1 auto;
-  min-width: 0;
-  white-space: normal;
-  word-break: break-word;
-  line-height: 1.28;
-}
-.dash-debt-top .r-item-tot {
-  flex-shrink: 0;
-  font-size: 14.5px !important;
-  font-weight: 850;
-}
-.dash-debt-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 7px;
-  border-top: 1px dashed var(--border-subtle);
-}
-.dash-debt-actions .call-shop-btn {
-  padding: 5px 12px;
-  min-height: 30px;
-  font-size: 12px !important;
-  gap: 5px;
-}
-.dash-debt-actions .collect-pill {
-  padding: 5px 12px;
-  min-height: 30px;
-  font-size: 12px !important;
-}
-
-
-/* ==========================================================================
-   COMPACT, CRISP MOBILE TYPOGRAPHY SCALE (USER-TUNED)
-   ========================================================================== */
-body {
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-.brand {
-  font-size: 14.5px;
-}
-.header-ctx-pill {
-  font-size: 10px;
-  padding: 2px 8px;
-}
-.nav-lbl {
-  font-size: 10px !important;
-}
-
-.dash-hero-lbl,
-.dash-hero-sub,
-.dash-stat-lbl,
-.dash-stat-sub,
-.kpi-pill-lbl,
-.st-kpi-lbl,
-.st-inp-lbl,
-.st-foot-lbl,
-.st-foot-sub,
-.st-val-lbl,
-.st-sku-sub,
-.hist-ctx-lbl,
-.pay-bar-sub,
-.setting-row-sub,
-.dash-rank-meta,
-.receipt-date-pill,
-.receipt-grand-lbl,
-.dc-sub,
-.skp-meta {
-  font-size: 10.5px !important;
-}
-
-.dash-sec-title,
-.setting-row-title,
-.pos-item-name,
-.pos-name,
-.stock-sku-title,
-.r-item-name,
-.receipt-shop-title,
-.skp-sku {
-  font-size: 12.5px !important;
-}
-
-.pos-rate,
-.stock-sku-rate,
-.pos-qty-badge,
-.dc-top {
-  font-size: 11px !important;
-}
-
-.dash-hero-val {
-  font-size: 19px !important;
-}
-
-.dash-stat-val,
-.pay-bar-total {
-  font-size: 15px !important;
-}
-
-.kpi-pill-val,
-.st-kpi-val,
-.st-foot-val,
-.st-val-num,
-.hist-ctx-val,
-.r-item-tot,
-.receipt-grand-pill {
-  font-size: 12.5px !important;
-}
-.dash-debt-top .r-item-tot {
-  font-size: 13px !important;
-}
-
-.btn-main {
-  height: 36px;
-  font-size: 12.5px;
-}
-.btn-mini,
-.btn-toolbar-act,
-.btn-jump-col,
-.cat-chip,
-.hist-seg-btn,
-.setting-seg-btn {
-  min-height: 28px;
-  font-size: 11px !important;
-}
-.dash-toolbar .btn-toolbar-act,
-.dash-toolbar .date-selector-wrapper {
-  min-height: 34px;
-}
-.dash-sec-head .btn-mini {
-  min-height: 24px !important;
-  padding: 2px 8px !important;
-  font-size: 10.5px !important;
-}
-
-.collect-pill,
-.call-shop-btn,
-.dash-debt-actions .call-shop-btn,
-.dash-debt-actions .collect-pill {
-  font-size: 11px !important;
-  padding: 3px 9px;
-  min-height: 26px;
-}
-
-.st-inp-box {
-  height: 34px !important;
-  font-size: 13px !important;
-}
-.skp-key {
-  height: 44px;
-  font-size: 18px;
-}
-
-.receipt-act-btn {
-  min-width: 28px;
-  height: 28px;
-  font-size: 12px !important;
-}
-.receipt-items-table {
-  font-size: 11.5px !important;
-}
-.receipt-items-table th {
-  font-size: 10px !important;
-}
-.setting-input-sm,
-.setting-input-xs {
-  font-size: 12px !important;
-  min-height: 30px;
-}
-.empty-state {
-  font-size: 12px;
-}
-.confirm-title {
-  font-size: 14.5px;
-}
-.confirm-msg {
-  font-size: 12.5px;
-}
-.confirm-btn-cancel,
-.confirm-btn-ok {
-  min-height: 36px;
-  font-size: 12.5px;
-}
-#toast {
-  font-size: 12px;
-  padding: 7px 14px;
-}
-
-@media (min-width: 720px) {
-  .view:not(#view-calc) {
-    max-width: 820px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-  .dash-kpi-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .dash-matrix-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .pos-grid {
-    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
-  }
-  .bottom-nav {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-}
-
 </style>
 </head>
 <body>
@@ -5820,27 +4932,6 @@ body {
         <div class="dash-stat-sub" id="subStatExp">0 entries</div>
       </div>
       <span class="dash-stat-badge b-del">Exp</span>
-    </div>
-  </div>
-
-  <div class="dash-section-card" id="dashDayCloseCard">
-    <div class="dash-sec-head">
-      <span class="dash-sec-title">Day Close Checklist</span>
-      <span class="dash-sec-badge" id="dayCloseBadge">0/3</span>
-    </div>
-    <div class="day-close-grid">
-      <button type="button" class="day-close-chip" id="dcStockBtn">
-        <span class="dc-top" id="dcStockTop">○ Stock</span>
-        <span class="dc-sub" id="dcStockSub">Not counted</span>
-      </button>
-      <button type="button" class="day-close-chip" id="dcCashBtn">
-        <span class="dc-top" id="dcCashTop">○ Cash</span>
-        <span class="dc-sub" id="dcCashSub">No sales yet</span>
-      </button>
-      <button type="button" class="day-close-chip" id="dcBackupBtn">
-        <span class="dc-top" id="dcBackupTop">○ Backup</span>
-        <span class="dc-sub" id="dcBackupSub">Pending</span>
-      </button>
     </div>
   </div>
 
@@ -6498,7 +5589,6 @@ body {
         <span class="setting-row-sub">Choose daylight, warm paper, dark, or battery-saving AMOLED</span>
       </div>
       <div class="theme-surface-grid" id="themeSurfaceGrid" role="group" aria-label="App surface theme">
-        <button type="button" class="theme-surface-btn" data-surface="auto"><span class="theme-surf-dot" style="background:linear-gradient(135deg,#f3f5f9 50%,#0f172a 50%);"></span>Auto</button>
         <button type="button" class="theme-surface-btn active" data-surface="light"><span class="theme-surf-dot" style="background:#f3f5f9;"></span>Light</button>
         <button type="button" class="theme-surface-btn" data-surface="warm"><span class="theme-surf-dot" style="background:#f5f1e8;"></span>Warm</button>
         <button type="button" class="theme-surface-btn" data-surface="dark"><span class="theme-surf-dot" style="background:#0f172a;"></span>Dark</button>
@@ -6658,7 +5748,7 @@ body {
           <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
         </svg>
       </span>
-      <span class="nav-lbl">Home</span>
+      <span class="nav-lbl">Dash</span>
     </button>
 
     <button class="nav-btn" data-tab="history">
@@ -6732,7 +5822,7 @@ body {
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </span>
-      <span class="nav-lbl">Settings</span>
+      <span class="nav-lbl">Menu</span>
     </button>
   </nav>
 </div>
@@ -6875,26 +5965,6 @@ body {
     var base = d.getDate() + " " + MONTHS_SHORT[d.getMonth()] + " " + String(d.getFullYear()).slice(-2);
     if (!includeTime) return base;
     return base + ", " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
-
-  function extractPhoneFromText(raw) {
-    var s = String(raw || "");
-    var m = s.match(/(?:\+?251[\s\-]?|0)(?:9|7)(?:[\s\-]?\d){8}\b/)
-      || s.match(/\+\d{1,3}(?:[\s\-]?\d){8,12}\b/)
-      || s.match(/\b(?:0\d|\d{2})(?:[\s\-]?\d){7,11}\b/)
-      || s.match(/\b(?:9|7)(?:[\s\-]?\d){8}\b/);
-    if (!m) return "";
-    var cleaned = m[0].replace(/[^\d+]/g, "");
-    if (cleaned.indexOf("+") > 0) cleaned = cleaned.replace(/\+/g, "");
-    var digitsOnly = cleaned.replace(/\D/g, "");
-    if (digitsOnly.length === 9 && (digitsOnly[0] === "9" || digitsOnly[0] === "7")) {
-      return "0" + digitsOnly;
-    }
-    if (digitsOnly.length === 12 && digitsOnly.slice(0, 3) === "251" && cleaned[0] !== "+") {
-      return "+" + digitsOnly;
-    }
-    if (digitsOnly.length < 9 || digitsOnly.length > 15) return "";
-    return cleaned;
   }
 
   function formatDateKeyLabel(dk) {
@@ -7291,7 +6361,7 @@ body {
       else if (/^\d{4}$/.test(stObj.pinCode)) State.settings.pinCode = hashPin(stObj.pinCode);
       else if (stObj.pinCode === "") State.settings.pinCode = "";
     }
-    if (["auto", "light", "warm", "dark", "amoled"].indexOf(stObj.surfaceTheme) !== -1) State.settings.surfaceTheme = stObj.surfaceTheme;
+    if (["light", "warm", "dark", "amoled"].indexOf(stObj.surfaceTheme) !== -1) State.settings.surfaceTheme = stObj.surfaceTheme;
     if (["blue", "emerald", "violet", "amber", "rose", "slate"].indexOf(stObj.accentTheme) !== -1) State.settings.accentTheme = stObj.accentTheme;
   }
 
@@ -7328,9 +6398,8 @@ body {
       localStorage.setItem(key, payload);
       return true;
     } catch (e) {
-      // Never destroy safety snapshots or backup vaults on quota failure:
-      // IndexedDB remains the high-capacity vault; only trim >1 old snapshot if IDB is unavailable.
-      if (!IdVault.isReady() && key !== "ul_pos_safety_stack_v11" && key !== "ul_pos_safety_snap_v11") {
+      // Auto-reclaim space from oldest Undo snapshots so core data never fails to save
+      if (key !== "ul_pos_safety_stack_v11" && key !== "ul_pos_safety_snap_v11") {
         try {
           var stack = safeStorageGet("ul_pos_safety_stack_v11", []);
           if (Array.isArray(stack) && stack.length > 1) {
@@ -7343,7 +6412,16 @@ body {
               } catch (retryErr) {}
             }
           }
-        } catch (finalErr) {}
+          localStorage.removeItem("ul_pos_safety_stack_v11");
+          localStorage.removeItem("ul_pos_safety_snap_v11");
+          if (key !== "ul_pos_master_vault_v11") {
+            localStorage.removeItem("ul_pos_master_vault_v11");
+          }
+          localStorage.setItem(key, payload);
+          return true;
+        } catch (finalErr) {
+          return false;
+        }
       }
       return false;
     }
@@ -8087,14 +7165,13 @@ body {
     State.settings.surfaceTheme = surf;
     var accent = (State.settings && State.settings.accentTheme) || "blue";
 
-    var sysDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    var effectiveSurf = (surf === "auto") ? (sysDark ? "dark" : "light") : surf;
-    var darkFlag = (effectiveSurf === "dark" || effectiveSurf === "amoled");
-    document.body.classList.toggle("dark-mode", darkFlag);
-    document.body.setAttribute("data-surface", effectiveSurf);
+    document.body.classList.toggle("dark-mode", surf === "dark" || surf === "amoled");
+    document.body.setAttribute("data-surface", surf);
     document.body.setAttribute("data-accent", accent);
 
-    var surfNames = { auto: "Auto (System)", light: "Light Mode", warm: "Warm Paper", dark: "Dark Mode", amoled: "AMOLED Black" };
+    var darkFlag = (surf === "dark" || surf === "amoled");
+
+    var surfNames = { light: "Light Mode", warm: "Warm Paper", dark: "Dark Mode", amoled: "AMOLED Black" };
     var accNames = { blue: "Blue", emerald: "Emerald", violet: "Violet", amber: "Amber", rose: "Rose", slate: "Slate" };
     var modeLbl = document.getElementById("lblThemeModeStatus");
     if (modeLbl) modeLbl.textContent = (surfNames[surf] || "Light Mode") + " • " + (accNames[accent] || "Blue");
@@ -8176,17 +7253,13 @@ body {
       }
     }
     if (bannerEl && bannerTxt) {
-      if (kb > 3800) {
-        bannerTxt.textContent = "Storage nearly full (" + kb + " KB) — export a JSON backup now.";
-        bannerEl.classList.add("show", "is-danger");
-      } else if (isOverdue && !_backupReminderDismissed) {
+      if (isOverdue && !_backupReminderDismissed) {
         bannerTxt.textContent = overdueDays >= 999
           ? "No JSON backup yet — export a copy to protect your sales."
           : ("Backup overdue (" + overdueDays + " days since last export).");
-        bannerEl.classList.remove("is-danger");
         bannerEl.classList.add("show");
       } else {
-        bannerEl.classList.remove("show", "is-danger");
+        bannerEl.classList.remove("show");
       }
     }
     if (undoBtn) {
@@ -8889,65 +7962,18 @@ body {
     var debtShopsEl = document.getElementById("dashDebtShopsList");
     if (debtShopsEl) {
       if (m.debtList.length === 0) {
-        debtShopsEl.innerHTML = '<div class="empty-state" style="padding:10px; color:var(--green);">✓ All shops settled — no unpaid balances</div>';
+        debtShopsEl.innerHTML = '<div class="empty-state" style="padding:10px; color:var(--green);">✓ Settled</div>';
       } else {
         debtShopsEl.innerHTML = m.debtList.map(function(d) {
-          var phone = extractPhoneFromText(d.shop);
-          var callHtml = phone
-            ? ('<a class="call-shop-btn" href="tel:' + escHtml(phone) + '" aria-label="Call ' + escHtml(phone) + '" title="Call ' + escHtml(phone) + '">☎ Call ' + escHtml(phone) + '</a>')
-            : "";
-          return '<div class="dash-rank-item dash-debt-item" style="cursor:pointer;" data-shop="' + escHtml(d.shop) + '">'
-            + '<div class="dash-debt-top">'
+          return '<div class="dash-rank-item" style="cursor:pointer;" data-shop="' + escHtml(d.shop) + '">'
+            + '<div class="dash-rank-row">'
             + '<span class="rank-num" style="background:var(--warn-soft); color:var(--warn);">!</span>'
             + '<span class="r-item-name">' + escHtml(d.shop) + "</span>"
+            + '<span class="tag t-cred">' + d.count + "</span>"
             + '<span class="r-item-tot" style="color:var(--warn);">' + fmt(d.debt) + "</span>"
-            + '</div>'
-            + '<div class="dash-debt-actions">'
-            + callHtml
-            + '<span class="collect-pill">Collect →</span>'
-            + '</div></div>';
+            + "</div></div>";
         }).join("");
       }
-    }
-
-    // Update Day Close Checklist (Stock Counted • Cash/Debt • Backup Done)
-    var dcBadge = document.getElementById("dayCloseBadge");
-    if (dcBadge) {
-      var closeDate = (dateFilter === "all") ? toDateKey(Date.now()) : dateFilter;
-      var dayMap = State.dailyStock[closeDate] || {};
-      var activeSkus = 0, countedSkus = 0;
-      State.products.forEach(function(p) {
-        if (p.hidden) return;
-        var st = dayMap[p.id];
-        if (!st) return;
-        var hasBeg = parseFloat(st.yRet || 0) > 0 || parseFloat(st.tIss || 0) > 0;
-        var hasTR = st.tRet !== undefined && st.tRet !== null && String(st.tRet).trim() !== "";
-        if (hasBeg || hasTR) {
-          activeSkus++;
-          if (hasTR) countedSkus++;
-        }
-      });
-      var stockDone = activeSkus > 0 && countedSkus === activeSkus;
-      var cashDone = m.orderCount > 0 && m.dayCredit <= 0.009;
-      var overdueD = getBackupOverdueDays();
-      var backupDone = overdueD >= 0 && overdueD < 7;
-      var doneCnt = (stockDone ? 1 : 0) + (cashDone ? 1 : 0) + (backupDone ? 1 : 0);
-      dcBadge.textContent = doneCnt + "/3";
-
-      var setDc = function(btnId, topId, subId, isDone, isWarn, topTxt, subTxt) {
-        var b = document.getElementById(btnId), t = document.getElementById(topId), s = document.getElementById(subId);
-        if (!b || !t || !s) return;
-        b.classList.toggle("is-done", !!isDone);
-        b.classList.toggle("is-warn", !isDone && !!isWarn);
-        t.textContent = (isDone ? "✓ " : "○ ") + topTxt;
-        s.textContent = subTxt;
-      };
-      setDc("dcStockBtn", "dcStockTop", "dcStockSub", stockDone, activeSkus > 0 && !stockDone, "Stock",
-        activeSkus === 0 ? "Tap to start" : (countedSkus + "/" + activeSkus + " counted"));
-      setDc("dcCashBtn", "dcCashTop", "dcCashSub", cashDone, m.dayCredit > 0.009, "Cash",
-        m.orderCount === 0 ? "No sales yet" : (m.dayCredit > 0.009 ? (m.creditCount + " unpaid") : "All collected"));
-      setDc("dcBackupBtn", "dcBackupTop", "dcBackupSub", backupDone, overdueD >= 7, "Backup",
-        overdueD < 0 ? "No logs yet" : (backupDone ? "Up to date" : (overdueD >= 999 ? "Not backed up" : (overdueD + "d ago"))));
     }
 
     var notesEl = document.getElementById("dashNotesList");
@@ -9236,17 +8262,6 @@ body {
 
         var acts = document.createElement("div");
         acts.className = "row-auto";
-
-        var recPhone = extractPhoneFromText(rec.shop);
-        if (recPhone) {
-          var callLink = document.createElement("a");
-          callLink.className = "receipt-act-btn is-call";
-          callLink.href = "tel:" + recPhone;
-          callLink.setAttribute("aria-label", "Call " + recPhone);
-          callLink.title = "Call " + recPhone;
-          callLink.textContent = "☎";
-          acts.appendChild(callLink);
-        }
 
         var btnCopyRec = document.createElement("button");
         btnCopyRec.type = "button";
@@ -10680,9 +9695,6 @@ body {
       if (!d || typeof d !== "object") throw new Error("Invalid");
       var hasValidKey = Array.isArray(d.products) || Array.isArray(d.history) || Array.isArray(d.expenses) || (d.dailyStock && typeof d.dailyStock === "object") || (d.dailyNotes && typeof d.dailyNotes === "object") || (d.settings && typeof d.settings === "object");
       if (!hasValidKey) throw new Error("Empty schema");
-      if (d.version !== undefined && Number(d.version) > 11) {
-        notify("Backup from newer app version (" + d.version + ") — loading compatible fields");
-      }
 
       if (!skipSnapshot) saveSafetySnapshot("Before Restore");
 
@@ -10693,27 +9705,18 @@ body {
       var inNotes = (d.dailyNotes && typeof d.dailyNotes === "object") ? sanitizeDailyNotes(d.dailyNotes) : {};
 
       if (mergeMode) {
-        var pIdxMap = {};
-        State.products.forEach(function(p, idx) { pIdxMap[p.id] = idx; });
-        inProds.forEach(function(p) {
-          if (pIdxMap[p.id] === undefined) State.products.push(p);
-          else State.products[pIdxMap[p.id]] = p;
-        });
+        var pMap = {};
+        State.products.forEach(function(p) { pMap[p.id] = p; });
+        inProds.forEach(function(p) { if (!pMap[p.id]) State.products.push(p); });
 
-        var hIdxMap = {};
-        State.history.forEach(function(h, idx) { hIdxMap[h.id] = idx; });
-        inHist.forEach(function(h) {
-          if (hIdxMap[h.id] === undefined) State.history.push(h);
-          else State.history[hIdxMap[h.id]] = h;
-        });
+        var hMap = {};
+        State.history.forEach(function(h) { hMap[h.id] = true; });
+        inHist.forEach(function(h) { if (!hMap[h.id]) State.history.push(h); });
         State.history.sort(function(a, b) { return b.id - a.id; });
 
-        var eIdxMap = {};
-        State.expenses.forEach(function(ex, idx) { eIdxMap[ex.id] = idx; });
-        inExp.forEach(function(ex) {
-          if (eIdxMap[ex.id] === undefined) State.expenses.push(ex);
-          else State.expenses[eIdxMap[ex.id]] = ex;
-        });
+        var eMap = {};
+        State.expenses.forEach(function(ex) { eMap[ex.id] = true; });
+        inExp.forEach(function(ex) { if (!eMap[ex.id]) State.expenses.push(ex); });
         State.expenses.sort(function(a, b) { return b.id - a.id; });
 
         Object.keys(inStock).forEach(function(dk) {
@@ -11041,7 +10044,6 @@ body {
     document.getElementById("cardStatExp").onclick = function() { State.histFilter = "expenses"; switchView("history"); };
 
     document.getElementById("dashDebtShopsList").onclick = function(e) {
-      if (e.target.closest(".call-shop-btn")) return;
       var row = e.target.closest("[data-shop]");
       if (!row) return;
       State.histFilter = "credit";
@@ -12559,7 +11561,9 @@ body {
     document.addEventListener("visibilitychange", function() {
       if (document.visibilityState === "hidden") saveStorage();
     });
-    // Intentionally do NOT auto-save on uncaught runtime errors to avoid persisting corrupt state.
+    window.addEventListener("error", function() {
+      try { saveStorage(); } catch (err) {}
+    });
     window.addEventListener("resize", syncNavGlowBar);
     window.addEventListener("storage", function(ev) {
       if (ev && ev.key === "ul_pos_last_save_v11") {
@@ -12595,16 +11599,7 @@ body {
       check("Calc sqrt (√(81)+1=10)", evaluateCalcString("√(81)+1") === 10);
       check("Calc rejects code injection", evaluateCalcString("window.location") === null);
 
-      // 6: Phone number extraction from shop names
-      check(
-        "Phone extraction (local & +251)",
-        extractPhoneFromText("jilalu 0973674747") === "0973674747" &&
-        extractPhoneFromText("Abebe +251 911-22-33-44") === "+251911223344" &&
-        extractPhoneFromText("Shop 2 0973674747") === "0973674747" &&
-        extractPhoneFromText("Walk-in") === ""
-      );
-
-      // 7-8: PIN hashing & backup stripping
+      // 6-7: PIN hashing & backup stripping
       var hashed = hashPin("1234");
       check("PIN hash non-plaintext & deterministic", /^h_[0-9a-f]+$/.test(hashed) && hashed === hashPin("1234"));
       var origPin = State.settings.pinCode;
@@ -12613,9 +11608,8 @@ body {
       State.settings.pinCode = origPin;
       check("Exportable settings strips PIN", !("pinCode" in exportedSt));
 
-      // 9-11: Isolated synthetic financial, stock reconciliation & native .xlsx tests
-      var testTs = new Date(2099, 11, 31, 12, 0, 0).getTime();
-      var testDate = toDateKey(testTs);
+      // 8-10: Isolated synthetic financial, stock reconciliation & Excel XML tests
+      var testDate = "__test_2099_12_31__";
       var origProds = State.products;
       var origHist = State.history;
       var origExp = State.expenses;
@@ -12623,42 +11617,42 @@ body {
       try {
         State.products = [{ id: 999901, name: "Test & Soap <A>", price: 10, pack: 12, cat: "Test" }];
         State.history = [{
-          id: testTs,
+          id: 999901,
+          dateKey: testDate,
           shop: "Test Shop",
           grand: 200,
           cash: 120,
           transfer: 50,
           credit: 30,
           items: [
-            { key: "999901_Pc", name: "Test & Soap <A> [Pc]", mode: "Pc", price: 10, pack: 10, qty: 12, total: 120 },
-            { key: "888888_Pc", name: "Deleted SKU [Pc]", mode: "Pc", price: 20, pack: 6, qty: 4, total: 80 }
+            { id: 999901, name: "Test & Soap <A>", price: 10, pack: 10, qty: 12 },
+            { id: 888888, name: "Deleted SKU", price: 20, pack: 6, qty: 4 }
           ]
         }];
-        State.expenses = [{ id: testTs + 1000, amount: 20, cat: "Fuel", desc: "Test" }];
+        State.expenses = [{ id: 999902, dateKey: testDate, amount: 20, cat: "Fuel", note: "Test" }];
         State.dailyStock = {};
         State.dailyStock[testDate] = { "999901": { yRet: 2, tIss: 0, tRet: null } };
 
         var ledger = computeLedgerMetrics(testDate);
-        var testSku = (ledger.skuList || []).find(function(s) { return s.name === "Test & Soap <A>"; });
         check(
           "Ledger cash/bank/credit/netCash & pack snapshot",
-          round2(ledger.dayRev) === 200 &&
-          round2(ledger.dayCash) === 120 &&
-          round2(ledger.dayBank) === 50 &&
-          round2(ledger.dayCredit) === 30 &&
-          round2(ledger.dayCash - ledger.dayExp) === 100 &&
-          !!testSku && testSku.pack === 10
+          round2(ledger.rev) === 200 &&
+          round2(ledger.cash) === 120 &&
+          round2(ledger.bank) === 50 &&
+          round2(ledger.credit) === 30 &&
+          round2(ledger.netCash) === 100 &&
+          ledger.movedProducts && ledger.movedProducts[0] && ledger.movedProducts[0].pack === 10
         );
 
         var posSold = computePosSoldForStockDate(testDate);
         check(
           "Stock POS reconciliation tracks matched + deleted SKUs",
-          posSold && posSold.pieces && posSold.pieces[999901] === 12 && round2(posSold.unmatchedValue) === 80
+          posSold.byId[999901] && posSold.byId[999901].pcs === 12 && round2(posSold.unmatchedVal) === 80
         );
 
         var xlsxRes = buildStockExcelXlsx(testDate);
-        var isZip = !!(xlsxRes && xlsxRes.bytes && xlsxRes.bytes.length > 100
-          && xlsxRes.bytes[0] === 0x50 && xlsxRes.bytes[1] === 0x4b && xlsxRes.bytes[2] === 0x03 && xlsxRes.bytes[3] === 0x04);
+        var isZip = xlsxRes && xlsxRes.bytes && xlsxRes.bytes.length > 100
+          && xlsxRes.bytes[0] === 0x50 && xlsxRes.bytes[1] === 0x4b && xlsxRes.bytes[2] === 0x03 && xlsxRes.bytes[3] === 0x04;
         check(
           "Native .xlsx ZIP valid, escapes entities & keeps blank T. Return empty",
           isZip && xlsxRes.sheet1Xml.indexOf("Test &amp; Soap &lt;A&gt;") !== -1 && xlsxRes.sheet1Xml.indexOf('<c r="H5" s="6"/>') !== -1
@@ -12673,13 +11667,12 @@ body {
       results.push({ name: "Unexpected error: " + (err && err.message ? err.message : String(err)), ok: false });
     }
     var passed = results.filter(function(r) { return r.ok; }).length;
-    var failedNames = results.filter(function(r) { return !r.ok; }).map(function(r) { return r.name; });
-    var summary = { passed: passed, total: results.length, allPassed: passed === results.length, failed: failedNames, results: results };
+    var summary = { passed: passed, total: results.length, allPassed: passed === results.length, results: results };
     var lbl = document.getElementById("selfTestResultLbl");
     if (lbl) {
       lbl.textContent = summary.allPassed
         ? ("✓ " + passed + "/" + results.length + " checks passed")
-        : ("⚠ " + passed + "/" + results.length + " (" + failedNames[0] + ")");
+        : ("⚠ " + passed + "/" + results.length + " passed");
       lbl.style.color = summary.allPassed ? "var(--green)" : "var(--red)";
     }
     return summary;
@@ -12830,49 +11823,6 @@ body {
     }
   }, { passive: true });
 
-  var dcStockBtn = document.getElementById("dcStockBtn");
-  if (dcStockBtn) dcStockBtn.onclick = function() { switchView("stock"); };
-  var dcCashBtn = document.getElementById("dcCashBtn");
-  if (dcCashBtn) dcCashBtn.onclick = function() { State.histFilter = "credit"; switchView("history"); };
-  var dcBackupBtn = document.getElementById("dcBackupBtn");
-  if (dcBackupBtn) dcBackupBtn.onclick = function() {
-    var dl = document.getElementById("btnDownloadFile");
-    if (dl) dl.click();
-  };
-
-  window._muhexPreviewCsPs = function(rawBuf, inp) {
-    if (!rawBuf || !inp) return "";
-    var pk = 1;
-    if (inp.classList.contains("st-inp-box")) {
-      var pid = inp.getAttribute("data-stock-pid");
-      var prod = State.products.find(function(p) { return String(p.id) === String(pid); });
-      if (prod) pk = Math.max(1, prod.pack || 1);
-    } else if (inp.id === "inpUniQty") {
-      var activeP = State.products.find(function(p) { return p.id === State.activeProdId; });
-      if (activeP) pk = Math.max(1, activeP.pack || 1);
-    } else {
-      return "";
-    }
-    var totalPcs = parseCtnPcToPieces(rawBuf, pk);
-    if (pk <= 1) return totalPcs + " pcs";
-    var ctn = Math.floor(totalPcs / pk);
-    var pcs = totalPcs % pk;
-    if (ctn > 0 && pcs > 0) return ctn + " ctn + " + pcs + " pcs = " + totalPcs + " pcs";
-    if (ctn > 0) return ctn + " ctn = " + totalPcs + " pcs";
-    return pcs + " pcs";
-  };
-
-  if (window.matchMedia) {
-    try {
-      var mqDark = window.matchMedia("(prefers-color-scheme: dark)");
-      var onSysTheme = function() {
-        if (State.settings && State.settings.surfaceTheme === "auto") applyAppTheme(false);
-      };
-      if (mqDark.addEventListener) mqDark.addEventListener("change", onSysTheme);
-      else if (mqDark.addListener) mqDark.addListener(onSysTheme);
-    } catch (e) {}
-  }
-
   loadStorage();
   bindEvents();
   render();
@@ -12885,9 +11835,7 @@ body {
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').then(function(reg) {
-      reg.update().catch(function() {});
-    }).catch(function() {});
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
   });
 }
 </script>
@@ -12992,15 +11940,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   function updateHeaderDisplay() {
     if (!activeInp || !skuLbl) return;
     var meta = getMeta(activeInp);
-    var csPreview = (buf !== '' && typeof window._muhexPreviewCsPs === 'function')
-      ? window._muhexPreviewCsPs(buf, activeInp)
-      : '';
     if (meta.isStock) {
-      skuLbl.textContent = meta.title + (csPreview ? (' • ' + csPreview) : (buf !== '' ? (' • ' + buf) : ''));
+      skuLbl.textContent = meta.title + (buf !== '' ? (' • ' + buf) : '');
     } else if (meta.isPin) {
       skuLbl.textContent = meta.title + (buf ? (' • ' + '•'.repeat(buf.length)) : '');
     } else {
-      skuLbl.textContent = meta.title + (csPreview ? (' • ' + csPreview) : (buf !== '' ? (' • ' + buf) : ''));
+      skuLbl.textContent = meta.title + (buf !== '' ? (' • ' + buf) : '');
     }
   }
 
