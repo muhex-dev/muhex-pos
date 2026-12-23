@@ -1316,7 +1316,6 @@
 
   function renderPosView(totals) {
     var posGrid = document.getElementById("posGrid");
-    posGrid.innerHTML = "";
     var isList = State.posLayout === "list";
     posGrid.classList.toggle("is-list-mode", isList);
     var layBtn = document.getElementById("posLayoutToggle");
@@ -1334,84 +1333,136 @@
       return true;
     });
 
-    if (filteredProducts.length === 0) {
-      posGrid.innerHTML = '<div class="empty-state" style="grid-column: span 2;">Empty</div>';
-    }
-
     var currentTarget = getActiveTarget();
-    var posFrag = document.createDocumentFragment();
+    var listSig = (isList ? "list" : "grid") + "::" + filteredProducts.map(function(p) { return p.id + ":" + p.name; }).join("|");
+    var canPatchInPlace = filteredProducts.length > 0
+      && posGrid.getAttribute("data-pos-sig") === listSig
+      && posGrid.querySelectorAll(".pos-item").length === filteredProducts.length;
 
-    filteredProducts.forEach(function(p) {
-      var u = getUnitRate(p);
-      var pk = Math.max(1, p.pack || 1);
-      var key = getProductCartKey(p);
-      var existingCart = findProductCartItem(p);
-      var inCartPcs = existingCart ? getCartItemPieces(existingCart, p) : 0;
-      var inCartCsPs = inCartPcs > 0 ? piecesToCtnPcInput(inCartPcs, pk) : "0";
+    if (canPatchInPlace) {
+      filteredProducts.forEach(function(p) {
+        var card = posGrid.querySelector('.pos-item[data-pid="' + p.id + '"]');
+        if (!card) return;
+        var u = getUnitRate(p);
+        var pk = Math.max(1, p.pack || 1);
+        var existingCart = findProductCartItem(p);
+        var inCartPcs = existingCart ? getCartItemPieces(existingCart, p) : 0;
+        var inCartCsPs = inCartPcs > 0 ? piecesToCtnPcInput(inCartPcs, pk) : "0";
+        var uMode = p.unit || "ctn";
+        var unitCode = uMode === "pc" ? "PS" : (uMode === "doz" ? "DOZ" : "CS");
+        var isTarget = currentTarget && currentTarget.mode === "product" && currentTarget.prod.id === p.id;
 
-      var uMode = p.unit || "ctn";
-      var unitCode = uMode === "pc" ? "PS" : (uMode === "doz" ? "DOZ" : "CS");
-      var isTarget = currentTarget && currentTarget.mode === "product" && currentTarget.prod.id === p.id;
-      var card = document.createElement("div");
-      card.className = "pos-item" + (inCartPcs > 0 ? " selected" : "") + (isTarget ? " active-target" : "");
+        card.classList.toggle("selected", inCartPcs > 0);
+        card.classList.toggle("active-target", !!isTarget);
 
-      card.onclick = function() {
-        var wasAlreadyTarget = (State.activeProdId === p.id && (!State.activeCartKey || State.activeCartKey.indexOf("cus_") !== 0));
-        State.activeProdId = p.id;
-        State.activeCartKey = key;
-        if (wasAlreadyTarget) {
-          adjustCartItem(p, 1);
-        } else {
-          render();
+        var top = card.querySelector(".pos-top-row");
+        var qBadge = top ? top.querySelector(".pos-qty-badge") : null;
+        if (inCartPcs > 0) {
+          if (!qBadge && top) {
+            qBadge = document.createElement("span");
+            qBadge.className = "pos-qty-badge";
+            top.appendChild(qBadge);
+            qBadge.textContent = inCartCsPs;
+            if (!isReducedMotion()) triggerPulseClass(qBadge, "badge-pop");
+          } else if (qBadge && qBadge.textContent !== inCartCsPs) {
+            qBadge.textContent = inCartCsPs;
+            if (!isReducedMotion()) triggerPulseClass(qBadge, "badge-pop");
+          }
+        } else if (qBadge && qBadge.parentNode) {
+          qBadge.parentNode.removeChild(qBadge);
         }
-      };
 
-      var top = document.createElement("div");
-      top.className = "pos-top-row";
-      var title = document.createElement("div");
-      title.className = "pos-name";
-      title.textContent = p.name;
-      top.appendChild(title);
+        var rateEl = card.querySelector(".pos-rate");
+        var newRateTxt = fmt(u.rate);
+        if (rateEl && rateEl.textContent !== newRateTxt) rateEl.textContent = newRateTxt;
 
-      if (inCartPcs > 0) {
-        var qBadge = document.createElement("span");
-        qBadge.className = "pos-qty-badge";
-        qBadge.textContent = inCartCsPs;
-        top.appendChild(qBadge);
+        var unitLbl = card.querySelector(".unit-cycle-btn span");
+        if (unitLbl && unitLbl.textContent !== unitCode) unitLbl.textContent = unitCode;
+      });
+    } else {
+      posGrid.innerHTML = "";
+      posGrid.setAttribute("data-pos-sig", listSig);
+      if (filteredProducts.length === 0) {
+        posGrid.innerHTML = '<div class="empty-state" style="grid-column: span 2;">Empty</div>';
       }
 
-      var mid = document.createElement("div");
-      mid.className = "pos-mid-row";
+      var posFrag = document.createDocumentFragment();
+      filteredProducts.forEach(function(p) {
+        var u = getUnitRate(p);
+        var pk = Math.max(1, p.pack || 1);
+        var key = getProductCartKey(p);
+        var existingCart = findProductCartItem(p);
+        var inCartPcs = existingCart ? getCartItemPieces(existingCart, p) : 0;
+        var inCartCsPs = inCartPcs > 0 ? piecesToCtnPcInput(inCartPcs, pk) : "0";
 
-      var rate = document.createElement("div");
-      rate.className = "pos-rate";
-      rate.textContent = fmt(u.rate);
+        var uMode = p.unit || "ctn";
+        var unitCode = uMode === "pc" ? "PS" : (uMode === "doz" ? "DOZ" : "CS");
+        var isTarget = currentTarget && currentTarget.mode === "product" && currentTarget.prod.id === p.id;
+        var card = document.createElement("div");
+        card.className = "pos-item" + (inCartPcs > 0 ? " selected" : "") + (isTarget ? " active-target" : "");
+        card.setAttribute("data-pid", String(p.id));
 
-      var unitBtn = document.createElement("button");
-      unitBtn.type = "button";
-      unitBtn.className = "unit-cycle-btn";
-      unitBtn.innerHTML = '<span>' + escHtml(unitCode) + '</span>' + uiIcon("swap", "ui-ico-xs");
-      unitBtn.onclick = function(ev) {
-        ev.stopPropagation();
-        State.activeProdId = p.id;
-        var cur = p.unit || "ctn";
-        p.unit = (cur === "ctn") ? "pc" : (cur === "pc" ? "doz" : "ctn");
-        State.activeCartKey = getProductCartKey(p);
-        saveStorage();
-        render();
-      };
+        card.onclick = function() {
+          var liveProd = State.products.find(function(x) { return x.id === p.id; }) || p;
+          var liveKey = getProductCartKey(liveProd);
+          var wasAlreadyTarget = (State.activeProdId === liveProd.id && (!State.activeCartKey || State.activeCartKey.indexOf("cus_") !== 0));
+          State.activeProdId = liveProd.id;
+          State.activeCartKey = liveKey;
+          if (wasAlreadyTarget) {
+            adjustCartItem(liveProd, 1);
+          } else {
+            render();
+          }
+        };
 
-      var mainCol = document.createElement("div");
-      mainCol.className = "pos-item-main";
-      mainCol.appendChild(top);
+        var top = document.createElement("div");
+        top.className = "pos-top-row";
+        var title = document.createElement("div");
+        title.className = "pos-name";
+        title.textContent = p.name;
+        top.appendChild(title);
 
-      mid.appendChild(rate);
-      mid.appendChild(unitBtn);
-      card.appendChild(mainCol);
-      card.appendChild(mid);
-      posFrag.appendChild(card);
-    });
-    posGrid.appendChild(posFrag);
+        if (inCartPcs > 0) {
+          var qBadge = document.createElement("span");
+          qBadge.className = "pos-qty-badge";
+          qBadge.textContent = inCartCsPs;
+          top.appendChild(qBadge);
+        }
+
+        var mid = document.createElement("div");
+        mid.className = "pos-mid-row";
+
+        var rate = document.createElement("div");
+        rate.className = "pos-rate";
+        rate.textContent = fmt(u.rate);
+
+        var unitBtn = document.createElement("button");
+        unitBtn.type = "button";
+        unitBtn.className = "unit-cycle-btn";
+        unitBtn.innerHTML = '<span>' + escHtml(unitCode) + '</span>' + uiIcon("swap", "ui-ico-xs");
+        unitBtn.onclick = function(ev) {
+          ev.stopPropagation();
+          var liveProd = State.products.find(function(x) { return x.id === p.id; }) || p;
+          State.activeProdId = liveProd.id;
+          var cur = liveProd.unit || "ctn";
+          liveProd.unit = (cur === "ctn") ? "pc" : (cur === "pc" ? "doz" : "ctn");
+          State.activeCartKey = getProductCartKey(liveProd);
+          saveStorage();
+          render();
+        };
+
+        var mainCol = document.createElement("div");
+        mainCol.className = "pos-item-main";
+        mainCol.appendChild(top);
+
+        mid.appendChild(rate);
+        mid.appendChild(unitBtn);
+        card.appendChild(mainCol);
+        card.appendChild(mid);
+        posFrag.appendChild(card);
+      });
+      posGrid.appendChild(posFrag);
+    }
 
     updateUniversalBar();
 

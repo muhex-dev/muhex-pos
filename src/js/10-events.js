@@ -345,11 +345,20 @@
     document.getElementById("categoryChips").onclick = function(e) {
       var chip = e.target.closest(".cat-chip");
       if (!chip) return;
-      document.querySelectorAll(".cat-chip").forEach(function(c) { c.classList.remove("active"); });
-      chip.classList.add("active");
-      State.activeCategory = chip.getAttribute("data-cat");
+      var nextCat = chip.getAttribute("data-cat") || "all";
+      var prevCat = State.activeCategory || "all";
+      document.querySelectorAll("#categoryChips .cat-chip").forEach(function(c) {
+        c.classList.toggle("active", c === chip);
+      });
+      State.activeCategory = nextCat;
+      if (chip.scrollIntoView) {
+        try { chip.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (err) {}
+      }
       setOrderExpanded(false);
       render();
+      if (nextCat.toLowerCase() !== prevCat.toLowerCase() && !isReducedMotion()) {
+        triggerPulseClass(document.getElementById("posGrid"), "pos-filter-in");
+      }
     };
 
     document.getElementById("btnOpenSearch").onclick = function() { setOrderExpanded(false); setCmdMode("search"); };

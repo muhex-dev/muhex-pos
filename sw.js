@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muhex-pos-v5';
+const CACHE_NAME = 'muhex-pos-v6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

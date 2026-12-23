@@ -361,12 +361,19 @@
     TAB_ORDER.forEach(function(v) {
       var el = document.getElementById("view-" + v);
       if (!el) return;
-      el.classList.remove("anim-from-right", "anim-from-left", "anim-from-fab");
+      el.classList.remove("anim-from-right", "anim-from-left", "anim-from-fab", "view-entering");
+      clearTimeout(el._enterTimer);
       var isTarget = (v === tabName);
       el.classList.toggle("active", isTarget);
       if (isTarget && dirCls) {
         void el.offsetWidth;
         el.classList.add(dirCls);
+        if (!isReducedMotion()) {
+          el.classList.add("view-entering");
+          el._enterTimer = setTimeout(function() {
+            el.classList.remove("view-entering");
+          }, 560);
+        }
       }
     });
     document.body.classList.toggle("on-calc-tab", tabName === "calc");
@@ -538,15 +545,19 @@
         State.activeCategory = "all";
         activeLower = "all";
       }
-      var chipSig = catSig + "::" + activeLower;
-      if (chipsContainer.getAttribute("data-sig") !== chipSig) {
+      if (chipsContainer.getAttribute("data-sig") !== catSig) {
         var html = '<span class="cat-chip' + (activeLower === "all" ? " active" : "") + '" data-cat="all">All</span>';
         catKeys.forEach(function(c) {
           var isAct = (activeLower === c.toLowerCase());
           html += '<span class="cat-chip' + (isAct ? " active" : "") + '" data-cat="' + escHtml(c) + '">' + escHtml(c) + "</span>";
         });
         chipsContainer.innerHTML = html;
-        chipsContainer.setAttribute("data-sig", chipSig);
+        chipsContainer.setAttribute("data-sig", catSig);
+      } else {
+        chipsContainer.querySelectorAll(".cat-chip").forEach(function(el) {
+          var elCat = (el.getAttribute("data-cat") || "").toLowerCase();
+          el.classList.toggle("active", elCat === activeLower);
+        });
       }
     }
   }

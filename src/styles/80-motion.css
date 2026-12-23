@@ -43,76 +43,85 @@ body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card,
   animation: viewRisePos 0.36s var(--ease-spring) both;
 }
 
-/* Staggered card & row cascade on view entrance */
+/* Staggered card & row cascade ONLY during initial view entrance */
 @keyframes cardCascadeIn {
   from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.978); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-.view.active > .dash-toolbar,
-.view.active > .hist-toolbar,
-.view.active > .stock-toolbar,
-.view.active > .dash-hero-card,
-.view.active > .stock-hero-card,
-.view.active > .dash-stat-grid,
-.view.active > .dash-section-card,
-.view.active > .box,
-.view.active > .pos-cmd-bar,
-.view.active > .cat-chips-row,
-.view.active > .settings-menu-grid,
-.view.active > .settings-section-card,
-.view.active .dash-stat-grid > .dash-stat-box,
-.view.active .settings-menu-grid > .settings-menu-tile,
-.view.active #histList > .receipt-box:nth-child(-n+8),
-.view.active #stockList > .stock-sku-card:nth-child(-n+8),
-.view.active #posGrid > .pos-item:nth-child(-n+10),
-.view.active #catalogList > .catalog-row:nth-child(-n+8) {
-  animation: cardCascadeIn 0.38s var(--ease-out-expo) both;
+@keyframes posFilterSettle {
+  from { opacity: 0.72; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.view.active > *:nth-child(1) { animation-delay: 0ms; }
-.view.active > *:nth-child(2) { animation-delay: 32ms; }
-.view.active > *:nth-child(3) { animation-delay: 64ms; }
-.view.active > *:nth-child(4) { animation-delay: 96ms; }
-.view.active > *:nth-child(5) { animation-delay: 128ms; }
-.view.active > *:nth-child(6) { animation-delay: 158ms; }
-.view.active > *:nth-child(n+7) { animation-delay: 185ms; }
+#posGrid.pos-filter-in {
+  animation: posFilterSettle 0.18s var(--ease-out-expo) both;
+}
+.pos-qty-badge.badge-pop {
+  animation: microPopSpring 0.3s var(--ease-spring);
+}
+.view.view-entering > .dash-toolbar,
+.view.view-entering > .hist-toolbar,
+.view.view-entering > .stock-toolbar,
+.view.view-entering > .dash-hero-card,
+.view.view-entering > .stock-hero-card,
+.view.view-entering > .dash-stat-grid,
+.view.view-entering > .dash-section-card,
+.view.view-entering > .box,
+.view.view-entering > .pos-cmd-bar,
+.view.view-entering > .settings-menu-grid,
+.view.view-entering > .settings-section-card,
+.view.view-entering .dash-stat-grid > .dash-stat-box,
+.view.view-entering .settings-menu-grid > .settings-menu-tile,
+.view.view-entering #historyList > .receipt-box:nth-child(-n+8),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(-n+8),
+.view.view-entering #posGrid > .pos-item:nth-child(-n+10),
+.view.view-entering #catalogList > .catalog-row:nth-child(-n+8) {
+  animation: cardCascadeIn 0.34s var(--ease-out-expo) both;
+}
+.view.view-entering > *:nth-child(1) { animation-delay: 0ms; }
+.view.view-entering > *:nth-child(2) { animation-delay: 28ms; }
+.view.view-entering > *:nth-child(3) { animation-delay: 56ms; }
+.view.view-entering > *:nth-child(4) { animation-delay: 84ms; }
+.view.view-entering > *:nth-child(5) { animation-delay: 112ms; }
+.view.view-entering > *:nth-child(6) { animation-delay: 138ms; }
+.view.view-entering > *:nth-child(n+7) { animation-delay: 160ms; }
 
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(1),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(1) { animation-delay: 55ms; }
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(2),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(2) { animation-delay: 95ms; }
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(3),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(3) { animation-delay: 135ms; }
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(4),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(4) { animation-delay: 175ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(1),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(1) { animation-delay: 48ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(2),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(2) { animation-delay: 84ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(3),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(3) { animation-delay: 120ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(4),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(4) { animation-delay: 156ms; }
 
-.view.active #histList > .receipt-box:nth-child(1),
-.view.active #stockList > .stock-sku-card:nth-child(1),
-.view.active #posGrid > .pos-item:nth-child(1),
-.view.active #catalogList > .catalog-row:nth-child(1) { animation-delay: 40ms; }
-.view.active #histList > .receipt-box:nth-child(2),
-.view.active #stockList > .stock-sku-card:nth-child(2),
-.view.active #posGrid > .pos-item:nth-child(2),
-.view.active #catalogList > .catalog-row:nth-child(2) { animation-delay: 75ms; }
-.view.active #histList > .receipt-box:nth-child(3),
-.view.active #stockList > .stock-sku-card:nth-child(3),
-.view.active #posGrid > .pos-item:nth-child(3),
-.view.active #catalogList > .catalog-row:nth-child(3) { animation-delay: 110ms; }
-.view.active #histList > .receipt-box:nth-child(4),
-.view.active #stockList > .stock-sku-card:nth-child(4),
-.view.active #posGrid > .pos-item:nth-child(4),
-.view.active #catalogList > .catalog-row:nth-child(4) { animation-delay: 145ms; }
-.view.active #histList > .receipt-box:nth-child(5),
-.view.active #stockList > .stock-sku-card:nth-child(5),
-.view.active #posGrid > .pos-item:nth-child(5),
-.view.active #catalogList > .catalog-row:nth-child(5) { animation-delay: 175ms; }
-.view.active #histList > .receipt-box:nth-child(6),
-.view.active #stockList > .stock-sku-card:nth-child(6),
-.view.active #posGrid > .pos-item:nth-child(6),
-.view.active #catalogList > .catalog-row:nth-child(6) { animation-delay: 200ms; }
-.view.active #histList > .receipt-box:nth-child(n+7),
-.view.active #stockList > .stock-sku-card:nth-child(n+7),
-.view.active #posGrid > .pos-item:nth-child(n+7),
-.view.active #catalogList > .catalog-row:nth-child(n+7) { animation-delay: 220ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(1),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(1),
+.view.view-entering #posGrid > .pos-item:nth-child(1),
+.view.view-entering #catalogList > .catalog-row:nth-child(1) { animation-delay: 32ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(2),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(2),
+.view.view-entering #posGrid > .pos-item:nth-child(2),
+.view.view-entering #catalogList > .catalog-row:nth-child(2) { animation-delay: 60ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(3),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(3),
+.view.view-entering #posGrid > .pos-item:nth-child(3),
+.view.view-entering #catalogList > .catalog-row:nth-child(3) { animation-delay: 88ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(4),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(4),
+.view.view-entering #posGrid > .pos-item:nth-child(4),
+.view.view-entering #catalogList > .catalog-row:nth-child(4) { animation-delay: 116ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(5),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(5),
+.view.view-entering #posGrid > .pos-item:nth-child(5),
+.view.view-entering #catalogList > .catalog-row:nth-child(5) { animation-delay: 140ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(6),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(6),
+.view.view-entering #posGrid > .pos-item:nth-child(6),
+.view.view-entering #catalogList > .catalog-row:nth-child(6) { animation-delay: 162ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(n+7),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(n+7),
+.view.view-entering #posGrid > .pos-item:nth-child(n+7),
+.view.view-entering #catalogList > .catalog-row:nth-child(n+7) { animation-delay: 180ms; }
 
 /* Stretchy spring bottom nav glow bar & active icon lift */
 #navGlowBar {
@@ -310,22 +319,24 @@ body.reduce-motion .tap-ripple {
 }
 @media (prefers-reduced-motion: reduce) {
   .tap-ripple { display: none !important; }
-  .view.active > *,
-  .view.active .dash-stat-grid > *,
-  .view.active .settings-menu-grid > *,
-  .view.active #histList > *,
-  .view.active #stockList > *,
-  .view.active #posGrid > *,
-  .view.active #catalogList > * {
+  .view.view-entering > *,
+  .view.view-entering .dash-stat-grid > *,
+  .view.view-entering .settings-menu-grid > *,
+  .view.view-entering #historyList > *,
+  .view.view-entering #stockSkuList > *,
+  .view.view-entering #posGrid > *,
+  .view.view-entering #catalogList > *,
+  #posGrid.pos-filter-in {
     animation: none !important;
   }
 }
-body.reduce-motion .view.active > *,
-body.reduce-motion .view.active .dash-stat-grid > *,
-body.reduce-motion .view.active .settings-menu-grid > *,
-body.reduce-motion .view.active #histList > *,
-body.reduce-motion .view.active #stockList > *,
-body.reduce-motion .view.active #posGrid > *,
-body.reduce-motion .view.active #catalogList > * {
+body.reduce-motion .view.view-entering > *,
+body.reduce-motion .view.view-entering .dash-stat-grid > *,
+body.reduce-motion .view.view-entering .settings-menu-grid > *,
+body.reduce-motion .view.view-entering #historyList > *,
+body.reduce-motion .view.view-entering #stockSkuList > *,
+body.reduce-motion .view.view-entering #posGrid > *,
+body.reduce-motion .view.view-entering #catalogList > *,
+body.reduce-motion #posGrid.pos-filter-in {
   animation: none !important;
 }

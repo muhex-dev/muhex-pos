@@ -1122,9 +1122,12 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
   align-items: center;
   flex: 1;
+  min-width: 0;
   height: 100%;
+  scroll-padding: 0 8px;
 }
 .category-chips::-webkit-scrollbar { display: none; }
 
@@ -1138,6 +1141,7 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -1146,7 +1150,6 @@ button:active { transform: scale(0.97); opacity: 0.9; }
   background: var(--primary-soft);
   border-color: var(--primary-border);
   color: var(--primary);
-  font-weight: 800;
 }
 
 .cmd-search-view, .cmd-custom-view { display: none; align-items: center; gap: 5px; width: 100%; height: 100%; }
@@ -4874,76 +4877,85 @@ body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card,
   animation: viewRisePos 0.36s var(--ease-spring) both;
 }
 
-/* Staggered card & row cascade on view entrance */
+/* Staggered card & row cascade ONLY during initial view entrance */
 @keyframes cardCascadeIn {
   from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.978); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-.view.active > .dash-toolbar,
-.view.active > .hist-toolbar,
-.view.active > .stock-toolbar,
-.view.active > .dash-hero-card,
-.view.active > .stock-hero-card,
-.view.active > .dash-stat-grid,
-.view.active > .dash-section-card,
-.view.active > .box,
-.view.active > .pos-cmd-bar,
-.view.active > .cat-chips-row,
-.view.active > .settings-menu-grid,
-.view.active > .settings-section-card,
-.view.active .dash-stat-grid > .dash-stat-box,
-.view.active .settings-menu-grid > .settings-menu-tile,
-.view.active #histList > .receipt-box:nth-child(-n+8),
-.view.active #stockList > .stock-sku-card:nth-child(-n+8),
-.view.active #posGrid > .pos-item:nth-child(-n+10),
-.view.active #catalogList > .catalog-row:nth-child(-n+8) {
-  animation: cardCascadeIn 0.38s var(--ease-out-expo) both;
+@keyframes posFilterSettle {
+  from { opacity: 0.72; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.view.active > *:nth-child(1) { animation-delay: 0ms; }
-.view.active > *:nth-child(2) { animation-delay: 32ms; }
-.view.active > *:nth-child(3) { animation-delay: 64ms; }
-.view.active > *:nth-child(4) { animation-delay: 96ms; }
-.view.active > *:nth-child(5) { animation-delay: 128ms; }
-.view.active > *:nth-child(6) { animation-delay: 158ms; }
-.view.active > *:nth-child(n+7) { animation-delay: 185ms; }
+#posGrid.pos-filter-in {
+  animation: posFilterSettle 0.18s var(--ease-out-expo) both;
+}
+.pos-qty-badge.badge-pop {
+  animation: microPopSpring 0.3s var(--ease-spring);
+}
+.view.view-entering > .dash-toolbar,
+.view.view-entering > .hist-toolbar,
+.view.view-entering > .stock-toolbar,
+.view.view-entering > .dash-hero-card,
+.view.view-entering > .stock-hero-card,
+.view.view-entering > .dash-stat-grid,
+.view.view-entering > .dash-section-card,
+.view.view-entering > .box,
+.view.view-entering > .pos-cmd-bar,
+.view.view-entering > .settings-menu-grid,
+.view.view-entering > .settings-section-card,
+.view.view-entering .dash-stat-grid > .dash-stat-box,
+.view.view-entering .settings-menu-grid > .settings-menu-tile,
+.view.view-entering #historyList > .receipt-box:nth-child(-n+8),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(-n+8),
+.view.view-entering #posGrid > .pos-item:nth-child(-n+10),
+.view.view-entering #catalogList > .catalog-row:nth-child(-n+8) {
+  animation: cardCascadeIn 0.34s var(--ease-out-expo) both;
+}
+.view.view-entering > *:nth-child(1) { animation-delay: 0ms; }
+.view.view-entering > *:nth-child(2) { animation-delay: 28ms; }
+.view.view-entering > *:nth-child(3) { animation-delay: 56ms; }
+.view.view-entering > *:nth-child(4) { animation-delay: 84ms; }
+.view.view-entering > *:nth-child(5) { animation-delay: 112ms; }
+.view.view-entering > *:nth-child(6) { animation-delay: 138ms; }
+.view.view-entering > *:nth-child(n+7) { animation-delay: 160ms; }
 
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(1),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(1) { animation-delay: 55ms; }
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(2),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(2) { animation-delay: 95ms; }
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(3),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(3) { animation-delay: 135ms; }
-.view.active .dash-stat-grid > .dash-stat-box:nth-child(4),
-.view.active .settings-menu-grid > .settings-menu-tile:nth-child(4) { animation-delay: 175ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(1),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(1) { animation-delay: 48ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(2),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(2) { animation-delay: 84ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(3),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(3) { animation-delay: 120ms; }
+.view.view-entering .dash-stat-grid > .dash-stat-box:nth-child(4),
+.view.view-entering .settings-menu-grid > .settings-menu-tile:nth-child(4) { animation-delay: 156ms; }
 
-.view.active #histList > .receipt-box:nth-child(1),
-.view.active #stockList > .stock-sku-card:nth-child(1),
-.view.active #posGrid > .pos-item:nth-child(1),
-.view.active #catalogList > .catalog-row:nth-child(1) { animation-delay: 40ms; }
-.view.active #histList > .receipt-box:nth-child(2),
-.view.active #stockList > .stock-sku-card:nth-child(2),
-.view.active #posGrid > .pos-item:nth-child(2),
-.view.active #catalogList > .catalog-row:nth-child(2) { animation-delay: 75ms; }
-.view.active #histList > .receipt-box:nth-child(3),
-.view.active #stockList > .stock-sku-card:nth-child(3),
-.view.active #posGrid > .pos-item:nth-child(3),
-.view.active #catalogList > .catalog-row:nth-child(3) { animation-delay: 110ms; }
-.view.active #histList > .receipt-box:nth-child(4),
-.view.active #stockList > .stock-sku-card:nth-child(4),
-.view.active #posGrid > .pos-item:nth-child(4),
-.view.active #catalogList > .catalog-row:nth-child(4) { animation-delay: 145ms; }
-.view.active #histList > .receipt-box:nth-child(5),
-.view.active #stockList > .stock-sku-card:nth-child(5),
-.view.active #posGrid > .pos-item:nth-child(5),
-.view.active #catalogList > .catalog-row:nth-child(5) { animation-delay: 175ms; }
-.view.active #histList > .receipt-box:nth-child(6),
-.view.active #stockList > .stock-sku-card:nth-child(6),
-.view.active #posGrid > .pos-item:nth-child(6),
-.view.active #catalogList > .catalog-row:nth-child(6) { animation-delay: 200ms; }
-.view.active #histList > .receipt-box:nth-child(n+7),
-.view.active #stockList > .stock-sku-card:nth-child(n+7),
-.view.active #posGrid > .pos-item:nth-child(n+7),
-.view.active #catalogList > .catalog-row:nth-child(n+7) { animation-delay: 220ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(1),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(1),
+.view.view-entering #posGrid > .pos-item:nth-child(1),
+.view.view-entering #catalogList > .catalog-row:nth-child(1) { animation-delay: 32ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(2),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(2),
+.view.view-entering #posGrid > .pos-item:nth-child(2),
+.view.view-entering #catalogList > .catalog-row:nth-child(2) { animation-delay: 60ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(3),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(3),
+.view.view-entering #posGrid > .pos-item:nth-child(3),
+.view.view-entering #catalogList > .catalog-row:nth-child(3) { animation-delay: 88ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(4),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(4),
+.view.view-entering #posGrid > .pos-item:nth-child(4),
+.view.view-entering #catalogList > .catalog-row:nth-child(4) { animation-delay: 116ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(5),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(5),
+.view.view-entering #posGrid > .pos-item:nth-child(5),
+.view.view-entering #catalogList > .catalog-row:nth-child(5) { animation-delay: 140ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(6),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(6),
+.view.view-entering #posGrid > .pos-item:nth-child(6),
+.view.view-entering #catalogList > .catalog-row:nth-child(6) { animation-delay: 162ms; }
+.view.view-entering #historyList > .receipt-box:nth-child(n+7),
+.view.view-entering #stockSkuList > .stock-sku-card:nth-child(n+7),
+.view.view-entering #posGrid > .pos-item:nth-child(n+7),
+.view.view-entering #catalogList > .catalog-row:nth-child(n+7) { animation-delay: 180ms; }
 
 /* Stretchy spring bottom nav glow bar & active icon lift */
 #navGlowBar {
@@ -5141,23 +5153,25 @@ body.reduce-motion .tap-ripple {
 }
 @media (prefers-reduced-motion: reduce) {
   .tap-ripple { display: none !important; }
-  .view.active > *,
-  .view.active .dash-stat-grid > *,
-  .view.active .settings-menu-grid > *,
-  .view.active #histList > *,
-  .view.active #stockList > *,
-  .view.active #posGrid > *,
-  .view.active #catalogList > * {
+  .view.view-entering > *,
+  .view.view-entering .dash-stat-grid > *,
+  .view.view-entering .settings-menu-grid > *,
+  .view.view-entering #historyList > *,
+  .view.view-entering #stockSkuList > *,
+  .view.view-entering #posGrid > *,
+  .view.view-entering #catalogList > *,
+  #posGrid.pos-filter-in {
     animation: none !important;
   }
 }
-body.reduce-motion .view.active > *,
-body.reduce-motion .view.active .dash-stat-grid > *,
-body.reduce-motion .view.active .settings-menu-grid > *,
-body.reduce-motion .view.active #histList > *,
-body.reduce-motion .view.active #stockList > *,
-body.reduce-motion .view.active #posGrid > *,
-body.reduce-motion .view.active #catalogList > * {
+body.reduce-motion .view.view-entering > *,
+body.reduce-motion .view.view-entering .dash-stat-grid > *,
+body.reduce-motion .view.view-entering .settings-menu-grid > *,
+body.reduce-motion .view.view-entering #historyList > *,
+body.reduce-motion .view.view-entering #stockSkuList > *,
+body.reduce-motion .view.view-entering #posGrid > *,
+body.reduce-motion .view.view-entering #catalogList > *,
+body.reduce-motion #posGrid.pos-filter-in {
   animation: none !important;
 }
 </style>
@@ -7960,12 +7974,19 @@ body.reduce-motion .view.active #catalogList > * {
     TAB_ORDER.forEach(function(v) {
       var el = document.getElementById("view-" + v);
       if (!el) return;
-      el.classList.remove("anim-from-right", "anim-from-left", "anim-from-fab");
+      el.classList.remove("anim-from-right", "anim-from-left", "anim-from-fab", "view-entering");
+      clearTimeout(el._enterTimer);
       var isTarget = (v === tabName);
       el.classList.toggle("active", isTarget);
       if (isTarget && dirCls) {
         void el.offsetWidth;
         el.classList.add(dirCls);
+        if (!isReducedMotion()) {
+          el.classList.add("view-entering");
+          el._enterTimer = setTimeout(function() {
+            el.classList.remove("view-entering");
+          }, 560);
+        }
       }
     });
     document.body.classList.toggle("on-calc-tab", tabName === "calc");
@@ -8137,15 +8158,19 @@ body.reduce-motion .view.active #catalogList > * {
         State.activeCategory = "all";
         activeLower = "all";
       }
-      var chipSig = catSig + "::" + activeLower;
-      if (chipsContainer.getAttribute("data-sig") !== chipSig) {
+      if (chipsContainer.getAttribute("data-sig") !== catSig) {
         var html = '<span class="cat-chip' + (activeLower === "all" ? " active" : "") + '" data-cat="all">All</span>';
         catKeys.forEach(function(c) {
           var isAct = (activeLower === c.toLowerCase());
           html += '<span class="cat-chip' + (isAct ? " active" : "") + '" data-cat="' + escHtml(c) + '">' + escHtml(c) + "</span>";
         });
         chipsContainer.innerHTML = html;
-        chipsContainer.setAttribute("data-sig", chipSig);
+        chipsContainer.setAttribute("data-sig", catSig);
+      } else {
+        chipsContainer.querySelectorAll(".cat-chip").forEach(function(el) {
+          var elCat = (el.getAttribute("data-cat") || "").toLowerCase();
+          el.classList.toggle("active", elCat === activeLower);
+        });
       }
     }
   }
@@ -9687,7 +9712,6 @@ body.reduce-motion .view.active #catalogList > * {
 
   function renderPosView(totals) {
     var posGrid = document.getElementById("posGrid");
-    posGrid.innerHTML = "";
     var isList = State.posLayout === "list";
     posGrid.classList.toggle("is-list-mode", isList);
     var layBtn = document.getElementById("posLayoutToggle");
@@ -9705,84 +9729,136 @@ body.reduce-motion .view.active #catalogList > * {
       return true;
     });
 
-    if (filteredProducts.length === 0) {
-      posGrid.innerHTML = '<div class="empty-state" style="grid-column: span 2;">Empty</div>';
-    }
-
     var currentTarget = getActiveTarget();
-    var posFrag = document.createDocumentFragment();
+    var listSig = (isList ? "list" : "grid") + "::" + filteredProducts.map(function(p) { return p.id + ":" + p.name; }).join("|");
+    var canPatchInPlace = filteredProducts.length > 0
+      && posGrid.getAttribute("data-pos-sig") === listSig
+      && posGrid.querySelectorAll(".pos-item").length === filteredProducts.length;
 
-    filteredProducts.forEach(function(p) {
-      var u = getUnitRate(p);
-      var pk = Math.max(1, p.pack || 1);
-      var key = getProductCartKey(p);
-      var existingCart = findProductCartItem(p);
-      var inCartPcs = existingCart ? getCartItemPieces(existingCart, p) : 0;
-      var inCartCsPs = inCartPcs > 0 ? piecesToCtnPcInput(inCartPcs, pk) : "0";
+    if (canPatchInPlace) {
+      filteredProducts.forEach(function(p) {
+        var card = posGrid.querySelector('.pos-item[data-pid="' + p.id + '"]');
+        if (!card) return;
+        var u = getUnitRate(p);
+        var pk = Math.max(1, p.pack || 1);
+        var existingCart = findProductCartItem(p);
+        var inCartPcs = existingCart ? getCartItemPieces(existingCart, p) : 0;
+        var inCartCsPs = inCartPcs > 0 ? piecesToCtnPcInput(inCartPcs, pk) : "0";
+        var uMode = p.unit || "ctn";
+        var unitCode = uMode === "pc" ? "PS" : (uMode === "doz" ? "DOZ" : "CS");
+        var isTarget = currentTarget && currentTarget.mode === "product" && currentTarget.prod.id === p.id;
 
-      var uMode = p.unit || "ctn";
-      var unitCode = uMode === "pc" ? "PS" : (uMode === "doz" ? "DOZ" : "CS");
-      var isTarget = currentTarget && currentTarget.mode === "product" && currentTarget.prod.id === p.id;
-      var card = document.createElement("div");
-      card.className = "pos-item" + (inCartPcs > 0 ? " selected" : "") + (isTarget ? " active-target" : "");
+        card.classList.toggle("selected", inCartPcs > 0);
+        card.classList.toggle("active-target", !!isTarget);
 
-      card.onclick = function() {
-        var wasAlreadyTarget = (State.activeProdId === p.id && (!State.activeCartKey || State.activeCartKey.indexOf("cus_") !== 0));
-        State.activeProdId = p.id;
-        State.activeCartKey = key;
-        if (wasAlreadyTarget) {
-          adjustCartItem(p, 1);
-        } else {
-          render();
+        var top = card.querySelector(".pos-top-row");
+        var qBadge = top ? top.querySelector(".pos-qty-badge") : null;
+        if (inCartPcs > 0) {
+          if (!qBadge && top) {
+            qBadge = document.createElement("span");
+            qBadge.className = "pos-qty-badge";
+            top.appendChild(qBadge);
+            qBadge.textContent = inCartCsPs;
+            if (!isReducedMotion()) triggerPulseClass(qBadge, "badge-pop");
+          } else if (qBadge && qBadge.textContent !== inCartCsPs) {
+            qBadge.textContent = inCartCsPs;
+            if (!isReducedMotion()) triggerPulseClass(qBadge, "badge-pop");
+          }
+        } else if (qBadge && qBadge.parentNode) {
+          qBadge.parentNode.removeChild(qBadge);
         }
-      };
 
-      var top = document.createElement("div");
-      top.className = "pos-top-row";
-      var title = document.createElement("div");
-      title.className = "pos-name";
-      title.textContent = p.name;
-      top.appendChild(title);
+        var rateEl = card.querySelector(".pos-rate");
+        var newRateTxt = fmt(u.rate);
+        if (rateEl && rateEl.textContent !== newRateTxt) rateEl.textContent = newRateTxt;
 
-      if (inCartPcs > 0) {
-        var qBadge = document.createElement("span");
-        qBadge.className = "pos-qty-badge";
-        qBadge.textContent = inCartCsPs;
-        top.appendChild(qBadge);
+        var unitLbl = card.querySelector(".unit-cycle-btn span");
+        if (unitLbl && unitLbl.textContent !== unitCode) unitLbl.textContent = unitCode;
+      });
+    } else {
+      posGrid.innerHTML = "";
+      posGrid.setAttribute("data-pos-sig", listSig);
+      if (filteredProducts.length === 0) {
+        posGrid.innerHTML = '<div class="empty-state" style="grid-column: span 2;">Empty</div>';
       }
 
-      var mid = document.createElement("div");
-      mid.className = "pos-mid-row";
+      var posFrag = document.createDocumentFragment();
+      filteredProducts.forEach(function(p) {
+        var u = getUnitRate(p);
+        var pk = Math.max(1, p.pack || 1);
+        var key = getProductCartKey(p);
+        var existingCart = findProductCartItem(p);
+        var inCartPcs = existingCart ? getCartItemPieces(existingCart, p) : 0;
+        var inCartCsPs = inCartPcs > 0 ? piecesToCtnPcInput(inCartPcs, pk) : "0";
 
-      var rate = document.createElement("div");
-      rate.className = "pos-rate";
-      rate.textContent = fmt(u.rate);
+        var uMode = p.unit || "ctn";
+        var unitCode = uMode === "pc" ? "PS" : (uMode === "doz" ? "DOZ" : "CS");
+        var isTarget = currentTarget && currentTarget.mode === "product" && currentTarget.prod.id === p.id;
+        var card = document.createElement("div");
+        card.className = "pos-item" + (inCartPcs > 0 ? " selected" : "") + (isTarget ? " active-target" : "");
+        card.setAttribute("data-pid", String(p.id));
 
-      var unitBtn = document.createElement("button");
-      unitBtn.type = "button";
-      unitBtn.className = "unit-cycle-btn";
-      unitBtn.innerHTML = '<span>' + escHtml(unitCode) + '</span>' + uiIcon("swap", "ui-ico-xs");
-      unitBtn.onclick = function(ev) {
-        ev.stopPropagation();
-        State.activeProdId = p.id;
-        var cur = p.unit || "ctn";
-        p.unit = (cur === "ctn") ? "pc" : (cur === "pc" ? "doz" : "ctn");
-        State.activeCartKey = getProductCartKey(p);
-        saveStorage();
-        render();
-      };
+        card.onclick = function() {
+          var liveProd = State.products.find(function(x) { return x.id === p.id; }) || p;
+          var liveKey = getProductCartKey(liveProd);
+          var wasAlreadyTarget = (State.activeProdId === liveProd.id && (!State.activeCartKey || State.activeCartKey.indexOf("cus_") !== 0));
+          State.activeProdId = liveProd.id;
+          State.activeCartKey = liveKey;
+          if (wasAlreadyTarget) {
+            adjustCartItem(liveProd, 1);
+          } else {
+            render();
+          }
+        };
 
-      var mainCol = document.createElement("div");
-      mainCol.className = "pos-item-main";
-      mainCol.appendChild(top);
+        var top = document.createElement("div");
+        top.className = "pos-top-row";
+        var title = document.createElement("div");
+        title.className = "pos-name";
+        title.textContent = p.name;
+        top.appendChild(title);
 
-      mid.appendChild(rate);
-      mid.appendChild(unitBtn);
-      card.appendChild(mainCol);
-      card.appendChild(mid);
-      posFrag.appendChild(card);
-    });
-    posGrid.appendChild(posFrag);
+        if (inCartPcs > 0) {
+          var qBadge = document.createElement("span");
+          qBadge.className = "pos-qty-badge";
+          qBadge.textContent = inCartCsPs;
+          top.appendChild(qBadge);
+        }
+
+        var mid = document.createElement("div");
+        mid.className = "pos-mid-row";
+
+        var rate = document.createElement("div");
+        rate.className = "pos-rate";
+        rate.textContent = fmt(u.rate);
+
+        var unitBtn = document.createElement("button");
+        unitBtn.type = "button";
+        unitBtn.className = "unit-cycle-btn";
+        unitBtn.innerHTML = '<span>' + escHtml(unitCode) + '</span>' + uiIcon("swap", "ui-ico-xs");
+        unitBtn.onclick = function(ev) {
+          ev.stopPropagation();
+          var liveProd = State.products.find(function(x) { return x.id === p.id; }) || p;
+          State.activeProdId = liveProd.id;
+          var cur = liveProd.unit || "ctn";
+          liveProd.unit = (cur === "ctn") ? "pc" : (cur === "pc" ? "doz" : "ctn");
+          State.activeCartKey = getProductCartKey(liveProd);
+          saveStorage();
+          render();
+        };
+
+        var mainCol = document.createElement("div");
+        mainCol.className = "pos-item-main";
+        mainCol.appendChild(top);
+
+        mid.appendChild(rate);
+        mid.appendChild(unitBtn);
+        card.appendChild(mainCol);
+        card.appendChild(mid);
+        posFrag.appendChild(card);
+      });
+      posGrid.appendChild(posFrag);
+    }
 
     updateUniversalBar();
 
@@ -11142,11 +11218,20 @@ body.reduce-motion .view.active #catalogList > * {
     document.getElementById("categoryChips").onclick = function(e) {
       var chip = e.target.closest(".cat-chip");
       if (!chip) return;
-      document.querySelectorAll(".cat-chip").forEach(function(c) { c.classList.remove("active"); });
-      chip.classList.add("active");
-      State.activeCategory = chip.getAttribute("data-cat");
+      var nextCat = chip.getAttribute("data-cat") || "all";
+      var prevCat = State.activeCategory || "all";
+      document.querySelectorAll("#categoryChips .cat-chip").forEach(function(c) {
+        c.classList.toggle("active", c === chip);
+      });
+      State.activeCategory = nextCat;
+      if (chip.scrollIntoView) {
+        try { chip.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (err) {}
+      }
       setOrderExpanded(false);
       render();
+      if (nextCat.toLowerCase() !== prevCat.toLowerCase() && !isReducedMotion()) {
+        triggerPulseClass(document.getElementById("posGrid"), "pos-filter-in");
+      }
     };
 
     document.getElementById("btnOpenSearch").onclick = function() { setOrderExpanded(false); setCmdMode("search"); };
