@@ -77,12 +77,6 @@ header {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.header-ctx-pill {
-  letter-spacing: 0.01em;
-  border: 1px solid var(--chrome-border);
-  box-shadow: var(--rim-light);
-}
-
 .bottom-nav-wrap {
   background: var(--chrome-bg);
   backdrop-filter: saturate(180%) blur(18px);

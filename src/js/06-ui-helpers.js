@@ -379,21 +379,6 @@
     document.body.classList.toggle("on-calc-tab", tabName === "calc");
     syncThemeColorMeta();
 
-    var ctxMap = {
-      dashboard: "Dashboard",
-      history: "History",
-      stock: "Stock",
-      pos: "POS",
-      products: "Catalog",
-      calc: "Calculator",
-      settings: "Menu & Settings"
-    };
-    var ctxEl = document.getElementById("headerCtxPill");
-    if (ctxEl && ctxMap[tabName]) {
-      ctxEl.textContent = ctxMap[tabName];
-      triggerPulseClass(ctxEl, "pill-bump");
-    }
-
     document.querySelectorAll("#bottomNav .nav-btn").forEach(function(b) {
       var isMatch = (b.getAttribute("data-tab") === tabName);
       b.classList.toggle("active", isMatch);

@@ -222,16 +222,6 @@ body.dark-mode .pin-brand-mark {
   display: block;
 }
 
-.header-ctx-pill {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
-  padding: 2px 8px;
-  border-radius: var(--r-pill);
-}
-
 .theme-toggle-btn {
   width: 32px;
   height: 32px;

@@ -239,16 +239,6 @@ body.dark-mode .pin-brand-mark {
   display: block;
 }
 
-.header-ctx-pill {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
-  padding: 2px 8px;
-  border-radius: var(--r-pill);
-}
-
 .theme-toggle-btn {
   width: 32px;
   height: 32px;
@@ -3611,7 +3601,7 @@ button:focus-visible, select:focus-visible, .pos-item:focus-visible, .dash-stat-
   from { opacity: 0; transform: translate3d(0, -5px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.pay-bar-total.total-pop, .nav-cart-badge.badge-pop, .header-ctx-pill.pill-bump {
+.pay-bar-total.total-pop, .nav-cart-badge.badge-pop {
   animation: microPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .order-item-card.cart-row-new {
@@ -4988,7 +4978,6 @@ body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card,
 }
 .pay-bar-total.total-pop,
 .nav-cart-badge.badge-pop,
-.header-ctx-pill.pill-bump,
 .note-check-btn.checked,
 .note-pin-btn.pin-pop,
 .note-compose-pin.pin-pop {
@@ -5188,12 +5177,6 @@ header {
   -webkit-backdrop-filter: saturate(180%) blur(18px);
   border-bottom: 1px solid var(--chrome-border);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.header-ctx-pill {
-  letter-spacing: 0.01em;
-  border: 1px solid var(--chrome-border);
-  box-shadow: var(--rim-light);
 }
 
 .bottom-nav-wrap {
@@ -5955,7 +5938,6 @@ body.dark-mode .oled-key {
       </svg>
     </span>
     <span id="brandTitleText">Muhex POS</span>
-    <span class="header-ctx-pill" id="headerCtxPill">Dashboard</span>
   </div>
 </header>
 
@@ -8946,21 +8928,6 @@ body.dark-mode .oled-key {
     });
     document.body.classList.toggle("on-calc-tab", tabName === "calc");
     syncThemeColorMeta();
-
-    var ctxMap = {
-      dashboard: "Dashboard",
-      history: "History",
-      stock: "Stock",
-      pos: "POS",
-      products: "Catalog",
-      calc: "Calculator",
-      settings: "Menu & Settings"
-    };
-    var ctxEl = document.getElementById("headerCtxPill");
-    if (ctxEl && ctxMap[tabName]) {
-      ctxEl.textContent = ctxMap[tabName];
-      triggerPulseClass(ctxEl, "pill-bump");
-    }
 
     document.querySelectorAll("#bottomNav .nav-btn").forEach(function(b) {
       var isMatch = (b.getAttribute("data-tab") === tabName);
