@@ -42,6 +42,12 @@ function buildHtml() {
     .map((f) => fs.readFileSync(path.join(JS_DIR, f), "utf8"))
     .join("");
 
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const swMatch = swSrc.match(/CACHE_NAME\s*=\s*['"][^'"]*-(v\d+)['"]/);
+  const appVersion = String(pkg.version || "1.0.0");
+  const swVersion = swMatch ? swMatch[1] : "v1";
+
   let html = fs.readFileSync(TEMPLATE_PATH, "utf8");
 
   html = html.replace("<!-- @styles -->\n", () => stylesBundle);
@@ -53,12 +59,14 @@ function buildHtml() {
     }
     return fs.readFileSync(absPath, "utf8");
   });
+  html = html.replaceAll("<!-- @app-version -->", appVersion);
+  html = html.replaceAll("<!-- @sw-version -->", swVersion);
 
-  if (/<!-- @(?:styles|app-js|include\b)/.test(html)) {
+  if (/<!-- @(?:styles|app-js|include\b|app-version|sw-version)/.test(html)) {
     throw new Error("Unresolved bundle marker remained in output HTML");
   }
 
-  return { html, cssCount: cssFiles.length, jsCount: appJsFiles.length };
+  return { html, cssCount: cssFiles.length, jsCount: appJsFiles.length, appVersion, swVersion };
 }
 
 const checkOnly = process.argv.includes("--check");

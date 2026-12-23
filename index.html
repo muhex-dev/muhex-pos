@@ -5467,6 +5467,17 @@ body.dark-mode .oled-key {
 .skp-key.k-next {
   box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
+
+.settings-version-footer {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 12px 14px;
+  opacity: 0.85;
+}
 /* ==========================================================================
    DUAL-CALENDAR (ETHIOPIAN + GREGORIAN) DATE PICKER & TOOLBAR STEPPER
    ========================================================================== */
@@ -6935,7 +6946,7 @@ body.dark-mode .oled-key {
   <div class="box">
     <div class="box-head">
       <span>About the App</span>
-      <span class="tag t-bank">v2.0</span>
+      <span class="tag t-bank" id="lblAppVersionTag">v2.1.0</span>
     </div>
     <div style="font-size:12px; font-weight:600; color:var(--text); line-height:1.45;">
       <strong>Muhex POS</strong> is a fast, offline-first mobile point-of-sale and daily van-stock reconciliation workspace designed for field retail sales, unified <strong>cs.ps</strong> tracking, split Cash/Bank/Debt settlements, and instant reporting.
@@ -6979,6 +6990,8 @@ body.dark-mode .oled-key {
       </div>
     </div>
   </div>
+
+  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.1.0 &bull; Offline Cache v11</div>
 </main>
 
 <!-- ==========================================================================
