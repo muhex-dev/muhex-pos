@@ -1,0 +1,256 @@
+/* ==========================================================================
+   ADVANCED SETTINGS, TOGGLES, STORAGE METER, DAILY TARGET & PIN LOCK
+   ========================================================================== */
+.adv-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.adv-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.adv-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--track-bg);
+  border: 1px solid var(--border);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.adv-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--card-elevated);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.adv-switch input:checked + .adv-switch-track {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.adv-switch input:checked + .adv-switch-track::after {
+  transform: translateX(18px);
+  background: #ffffff;
+}
+
+.setting-seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.setting-seg-btn {
+  height: 26px;
+  min-width: 38px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.setting-seg-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.setting-input-sm {
+  width: 132px !important;
+  height: 32px !important;
+  font-size: 12px !important;
+  text-align: right;
+  padding: 0 9px !important;
+}
+.setting-input-xs {
+  width: 78px !important;
+  height: 32px !important;
+  font-size: 12px !important;
+  text-align: center;
+  padding: 0 6px !important;
+}
+.setting-row-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.setting-row-stack:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.storage-meter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+}
+.storage-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.storage-meter-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track-bg);
+  overflow: hidden;
+}
+.storage-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary-grad);
+  transition: width 0.25s ease;
+}
+
+/* Dashboard Daily Target Strip */
+.dash-target-wrap {
+  display: none;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.dash-target-wrap.visible { display: block; }
+.dash-target-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.dash-target-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--track-bg);
+  overflow: hidden;
+}
+.dash-target-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary-grad);
+  transition: width 0.3s ease;
+}
+.dash-target-fill.is-hit {
+  background: var(--green-grad);
+}
+
+/* Reduced Motion Override */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* App PIN Lock Overlay */
+.pin-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--bg);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.pin-overlay.open { display: flex; }
+.pin-card {
+  width: 100%;
+  max-width: 290px;
+  background: var(--card-elevated);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.pin-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text);
+}
+.pin-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 3px;
+  margin-bottom: 14px;
+}
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.pin-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-border);
+  background: transparent;
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+.pin-dot.filled {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+.pin-dot.is-err {
+  background: var(--red);
+  border-color: var(--red);
+}
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pin-key {
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pin-key:active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+

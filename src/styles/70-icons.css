@@ -1,0 +1,65 @@
+/* ==========================================================================
+   UNIFIED MINIMAL OUTLINE ICON SYSTEM (ZERO DEPENDENCIES)
+   ========================================================================== */
+.ui-ico {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ui-ico-xs { width: 11px; height: 11px; stroke-width: 2.2; vertical-align: -0.12em; }
+.ui-ico-sm { width: 13px; height: 13px; stroke-width: 2; vertical-align: -0.16em; }
+.ui-ico-md { width: 15px; height: 15px; stroke-width: 2; vertical-align: -0.18em; }
+.ui-ico-lg { width: 17px; height: 17px; stroke-width: 1.9; vertical-align: -0.2em; }
+.ui-ico-xl { width: 19px; height: 19px; stroke-width: 1.9; vertical-align: -0.2em; }
+
+.btn-toolbar-act,
+.btn-quick-cash,
+.btn-finish-order,
+.pay-toggle-pill,
+.dev-contact-pill,
+.unit-cycle-btn,
+.btn-expand-top-prods,
+.note-compose-pin,
+.note-pin-btn,
+.note-del-btn,
+.note-check-btn,
+.receipt-act-btn,
+.pos-layout-btn,
+.cmd-morph-btn,
+.cmd-close-btn,
+.uni-zero-btn,
+.btn-li-remove,
+.btn-mini,
+.pin-key,
+.skp-tool-btn,
+.skp-key.k-next,
+.skp-key.k-act,
+.drag-handle-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.note-pin-btn,
+.note-compose-pin {
+  filter: none;
+  opacity: 0.58;
+  transition: opacity 0.16s ease, color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.note-pin-btn.pinned,
+.note-compose-pin.active {
+  opacity: 1;
+}
+.note-pin-btn.pinned .ui-ico,
+.note-compose-pin.active .ui-ico {
+  stroke-width: 2.3;
+}
+

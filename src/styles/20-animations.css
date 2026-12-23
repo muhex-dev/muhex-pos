@@ -1,0 +1,283 @@
+/* ==========================================================================
+   LAUNCH POLISH: SMOOTH INTERACTIVE ANIMATIONS & MODERN CONTROLS
+   ========================================================================== */
+body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card, .stock-hero-card, .receipt-box {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.18s ease;
+}
+
+@keyframes viewSlideNext {
+  from { opacity: 0; transform: translate3d(14px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes viewSlidePrev {
+  from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes viewRisePos {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes microPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes rowFadeSlide {
+  from { opacity: 0; transform: translate3d(0, -5px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.view.active.anim-from-right {
+  animation: viewSlideNext 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.view.active.anim-from-left {
+  animation: viewSlidePrev 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.view.active.anim-from-fab {
+  animation: viewRisePos 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pay-bar-total.total-pop, .nav-cart-badge.badge-pop, .header-ctx-pill.pill-bump {
+  animation: microPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.order-item-card.cart-row-new {
+  animation: rowFadeSlide 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nav-fab-btn svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-fab-btn.pos-active svg {
+  transform: rotate(45deg);
+}
+.pos-item:hover, .dash-stat-box:hover, .settings-menu-tile:hover {
+  border-color: var(--border);
+}
+.note-check-btn.checked {
+  animation: microPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Collapsible long receipt toggle */
+.receipt-more-btn {
+  width: 100%;
+  height: 26px;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ==========================================================================
+   PERFORMANCE & TACTILE RESPONSIVENESS (ZERO TAP DELAY + 60FPS CONTAINMENT)
+   ========================================================================== */
+button, .pos-item, .order-item-card, .dash-stat-box, .settings-menu-tile, .cat-chip, .oled-key, .receipt-shop-title {
+  touch-action: manipulation;
+}
+.receipt-box, .stock-sku-card, .pos-item, .dash-section-card {
+  contain: layout style;
+}
+#navGlowBar, .pos-pay-zone.expanded, .confirm-dialog {
+  will-change: transform, opacity;
+}
+
+
+/* ==========================================================================
+   OFFLINE LORDICON-STYLE ANIMATED SVG ICONS (ZERO EXTERNAL DEPENDENCIES)
+   ========================================================================== */
+.nav-btn .ico svg,
+.settings-tile-ico svg,
+.theme-toggle-btn svg,
+.oled-ico-btn svg,
+.date-selector-wrapper svg,
+.hist-search-wrap svg,
+.cmd-morph-btn svg {
+  overflow: visible;
+}
+
+.nav-btn .ico svg *,
+.settings-tile-ico svg *,
+.theme-toggle-btn svg *,
+.oled-ico-btn svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Subtle dual-tone Lordicon accent fill on active nav tabs */
+.nav-btn.active[data-tab="dashboard"] .ico svg rect { fill: var(--primary-soft); }
+.nav-btn.active[data-tab="history"] .ico svg path { fill: var(--primary-soft); }
+.nav-btn.active[data-tab="stock"] .ico svg path { fill: var(--primary-soft); }
+.nav-btn.active[data-tab="products"] .ico svg path:first-child { fill: var(--primary-soft); }
+.nav-btn.active[data-tab="calc"] .ico svg rect { fill: var(--primary-soft); }
+.nav-btn.active[data-tab="settings"] .ico svg circle { fill: var(--primary-soft); }
+
+/* 1. Dashboard: staggered 4-tile spring pop */
+@keyframes liDashTilePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.74) translateY(-1px); }
+  75% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.nav-btn.li-play[data-tab="dashboard"] .ico svg rect:nth-child(1),
+.settings-menu-tile[data-jump-tab="dashboard"]:hover .settings-tile-ico svg rect:nth-child(1) {
+  animation: liDashTilePop 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+.nav-btn.li-play[data-tab="dashboard"] .ico svg rect:nth-child(2),
+.settings-menu-tile[data-jump-tab="dashboard"]:hover .settings-tile-ico svg rect:nth-child(2) {
+  animation: liDashTilePop 0.46s cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+.nav-btn.li-play[data-tab="dashboard"] .ico svg rect:nth-child(3),
+.settings-menu-tile[data-jump-tab="dashboard"]:hover .settings-tile-ico svg rect:nth-child(3) {
+  animation: liDashTilePop 0.46s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+.nav-btn.li-play[data-tab="dashboard"] .ico svg rect:nth-child(4),
+.settings-menu-tile[data-jump-tab="dashboard"]:hover .settings-tile-ico svg rect:nth-child(4) {
+  animation: liDashTilePop 0.46s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+/* 2. History: receipt tilt + ink line draw-in */
+@keyframes liDocTilt {
+  0% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(-9deg) scale(1.06); }
+  65% { transform: rotate(5deg) scale(1.03); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes liLineDraw {
+  0% { stroke-dasharray: 12; stroke-dashoffset: 12; }
+  100% { stroke-dasharray: 12; stroke-dashoffset: 0; }
+}
+.nav-btn.li-play[data-tab="history"] .ico svg {
+  animation: liDocTilt 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nav-btn.li-play[data-tab="history"] .ico svg line:nth-of-type(1) {
+  animation: liLineDraw 0.36s ease-out 80ms both;
+}
+.nav-btn.li-play[data-tab="history"] .ico svg line:nth-of-type(2) {
+  animation: liLineDraw 0.36s ease-out 180ms both;
+}
+
+/* 3. Stock: delivery van drive bounce + wheel spin */
+@keyframes liTruckDrive {
+  0% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-2px) translateY(-1.5px); }
+  55% { transform: translateX(2.5px) translateY(0.5px); }
+  80% { transform: translateX(-0.6px) translateY(-0.5px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+@keyframes liWheelSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.nav-btn.li-play[data-tab="stock"] .ico svg path,
+.settings-menu-tile[data-jump-tab="stock"]:hover .settings-tile-ico svg path {
+  animation: liTruckDrive 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nav-btn.li-play[data-tab="stock"] .ico svg circle,
+.settings-menu-tile[data-jump-tab="stock"]:hover .settings-tile-ico svg circle {
+  animation: liWheelSpin 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4. Catalog: 3D isometric box pop & settle */
+@keyframes liBoxHop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-3px) scale(1.1, 0.94); }
+  68% { transform: translateY(1px) scale(0.96, 1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+.nav-btn.li-play[data-tab="products"] .ico svg,
+.settings-menu-tile[data-jump-tab="products"]:hover .settings-tile-ico svg {
+  animation: liBoxHop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 5. Calculator: frame nudge + twinkling keypad dots */
+@keyframes liCalcNudge {
+  0% { transform: rotate(0deg) scale(1); }
+  35% { transform: rotate(-6deg) scale(1.06); }
+  70% { transform: rotate(4deg) scale(1.02); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes liDotTwinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(2.1); opacity: 0.45; }
+}
+.nav-btn.li-play[data-tab="calc"] .ico svg,
+.settings-menu-tile[data-jump-tab="calc"]:hover .settings-tile-ico svg {
+  animation: liCalcNudge 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nav-btn.li-play[data-tab="calc"] .ico svg circle:nth-of-type(1),
+.settings-menu-tile[data-jump-tab="calc"]:hover .settings-tile-ico svg circle:nth-of-type(1) { animation: liDotTwinkle 0.36s ease 40ms both; }
+.nav-btn.li-play[data-tab="calc"] .ico svg circle:nth-of-type(2),
+.settings-menu-tile[data-jump-tab="calc"]:hover .settings-tile-ico svg circle:nth-of-type(2) { animation: liDotTwinkle 0.36s ease 90ms both; }
+.nav-btn.li-play[data-tab="calc"] .ico svg circle:nth-of-type(3),
+.settings-menu-tile[data-jump-tab="calc"]:hover .settings-tile-ico svg circle:nth-of-type(3) { animation: liDotTwinkle 0.36s ease 140ms both; }
+.nav-btn.li-play[data-tab="calc"] .ico svg circle:nth-of-type(4) { animation: liDotTwinkle 0.36s ease 190ms both; }
+.nav-btn.li-play[data-tab="calc"] .ico svg circle:nth-of-type(5) { animation: liDotTwinkle 0.36s ease 240ms both; }
+.nav-btn.li-play[data-tab="calc"] .ico svg circle:nth-of-type(6) { animation: liDotTwinkle 0.36s ease 290ms both; }
+
+/* 6. Menu / Settings: crisp 90-degree gear rotation */
+@keyframes liGearSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  55% { transform: rotate(102deg) scale(1.1); }
+  100% { transform: rotate(90deg) scale(1); }
+}
+.nav-btn.li-play[data-tab="settings"] .ico svg {
+  animation: liGearSpin 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 7. Center + POS FAB: tactile pop + subtle active pulse ring */
+@keyframes liFabPop {
+  0% { transform: translateY(-12px) scale(1); }
+  40% { transform: translateY(-15px) scale(1.12); }
+  100% { transform: translateY(-12px) scale(1); }
+}
+.nav-fab-btn.li-play {
+  animation: liFabPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 8. Theme toggle, Search, Date & Calc top action icons */
+@keyframes liThemeMorph {
+  0% { transform: rotate(-55deg) scale(0.72); opacity: 0.5; }
+  65% { transform: rotate(12deg) scale(1.12); opacity: 1; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+.theme-toggle-btn.li-play svg,
+#btnCalcThemeToggle.li-play svg {
+  animation: liThemeMorph 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes liClockRewind {
+  0% { transform: rotate(0deg); }
+  55% { transform: rotate(-42deg) scale(1.08); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+#btnOledHistory.li-play svg {
+  animation: liClockRewind 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes liWrenchWiggle {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(-18deg) scale(1.08); }
+  65% { transform: rotate(14deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+#btnOledTools.li-play svg {
+  animation: liWrenchWiggle 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes liSearchPulse {
+  0% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.18) rotate(-10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.hist-search-wrap:focus-within svg,
+.cmd-search-pill:focus-within svg,
+.date-selector-wrapper:focus-within svg {
+  animation: liSearchPulse 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+

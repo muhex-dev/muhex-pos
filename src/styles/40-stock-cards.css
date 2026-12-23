@@ -1,0 +1,161 @@
+/* ==========================================================================
+   STOCK TAB STRUCTURED REFINEMENT (CLEAN CARDS, PENDING STATE & CLARITY)
+   ========================================================================== */
+#view-stock .stock-hero-card {
+  padding: 14px;
+  border-radius: 15px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+#view-stock .stock-kpi-grid {
+  border-radius: 11px;
+  margin-bottom: 10px;
+}
+#view-stock .st-kpi-box {
+  padding: 9px 6px;
+}
+#view-stock .st-kpi-lbl {
+  font-size: 8.5px;
+  letter-spacing: 0.4px;
+}
+#view-stock .st-kpi-val {
+  font-size: 13.5px;
+  font-weight: 900;
+  margin-top: 3px;
+}
+#view-stock .stock-val-strip {
+  padding: 10px 2px;
+}
+#view-stock .st-val-num {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+#view-stock .stock-sku-card {
+  padding: 12px 13px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-subtle) !important;
+  border-left: 3px solid var(--border-subtle) !important;
+  background: var(--card-elevated);
+  box-shadow: var(--shadow-sm);
+}
+#view-stock .stock-sku-card.is-matched {
+  border-left-color: var(--green) !important;
+}
+#view-stock .stock-sku-card.has-diff-short {
+  border-left-color: var(--red) !important;
+  border-color: var(--red-border) !important;
+}
+#view-stock .stock-sku-card.has-diff-over {
+  border-left-color: var(--cyan) !important;
+}
+#view-stock .stock-sku-card.has-neg-sold {
+  border-left-color: var(--warn) !important;
+  border-color: var(--warn-border) !important;
+}
+#view-stock .stock-sku-card.is-pending {
+  border-left-color: var(--primary) !important;
+}
+
+#view-stock .stock-sku-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.st-sku-meta-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+.st-sku-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#view-stock .stock-inputs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#view-stock .st-inp-group {
+  gap: 4px;
+}
+#view-stock .st-inp-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.35px;
+  justify-content: center;
+}
+#view-stock .st-inp-box {
+  height: 36px !important;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  text-align: center;
+}
+#view-stock .st-inp-box.inp-tret-empty {
+  border-style: dashed !important;
+  border-color: var(--primary-border) !important;
+  background: var(--primary-soft) !important;
+}
+#view-stock .st-inp-box.inp-tret-empty::placeholder {
+  color: var(--primary);
+  opacity: 0.65;
+  font-weight: 700;
+}
+
+#view-stock .stock-recon-foot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+}
+#view-stock .st-foot-col {
+  padding: 0 6px;
+  border-right: 1px solid var(--border-subtle);
+  text-align: center;
+  align-items: center;
+}
+#view-stock .st-foot-col:last-child {
+  border-right: none;
+}
+#view-stock .st-foot-lbl {
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.35px;
+}
+#view-stock .st-foot-val {
+  font-size: 11.5px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+#view-stock .st-foot-sub {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.tag-pending {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-border);
+  font-weight: 800;
+}
+
+

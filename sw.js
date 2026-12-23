@@ -1,11 +1,13 @@
-const CACHE_NAME = 'muhex-pos-v4';
+const CACHE_NAME = 'muhex-pos-v5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './icon-monochrome-512.png'
 ];
 
 self.addEventListener('install', (event) => {

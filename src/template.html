@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Muhex POS">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f6f3ee">
+<meta name="description" content="Offline-first mobile retail Point of Sale (POS) and daily van-stock reconciliation PWA.">
+<title>Muhex POS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%2764%27%20y2%3D%2764%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23faf8f5%27%2F%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23f1ece6%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23e4ddd4%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27gd%27%20x1%3D%2714%27%20y1%3D%2712%27%20x2%3D%2752%27%20y2%3D%2752%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f5d061%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23d49b27%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%239a6510%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Crect%20x%3D%271.4%27%20y%3D%271.4%27%20width%3D%2761.2%27%20height%3D%2761.2%27%20rx%3D%2713.6%27%20fill%3D%27none%27%20stroke%3D%27url%28%23gd%29%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M15%2021H23V49.5H15Z%27%20fill%3D%27url%28%23gd%29%27%20fill-opacity%3D%27.88%27%2F%3E%3Cpath%20d%3D%27M41%2028L49%2020V49.5H41Z%27%20fill%3D%27url%28%23gd%29%27%20fill-opacity%3D%27.85%27%2F%3E%3Cpath%20d%3D%27M15%2021H23.5L33%2036.5L28.5%2041.5Z%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3Cpath%20d%3D%27M28.5%2041.5L43.5%2019.5L39%2017L51%2012.5L51.5%2025L47%2022.2L35.5%2041.5Z%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2747.8%27%20r%3D%273.6%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<style>
+<!-- @styles -->
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brand-logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="muhexGoldHdr" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#eab308"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>
+        <path d="M14 21H22.5V49.5H14V21Z" fill="url(#muhexGoldHdr)" fill-opacity="0.9"/>
+        <path d="M41.5 29L49.5 21V47.5C49.5 48.6 48.6 49.5 47.5 49.5H43.5C42.4 49.5 41.5 48.6 41.5 47.5V29Z" fill="url(#muhexGoldHdr)" fill-opacity="0.84"/>
+        <path d="M14 21H23L33 36.5L28 41.5L14 21Z" fill="url(#muhexGoldHdr)"/>
+        <path d="M28 41.5L43.5 19L39 16.5L51.5 12L52 24.5L47.5 21.8L35 41.5H28Z" fill="url(#muhexGoldHdr)"/>
+        <circle cx="32" cy="48" r="3.8" fill="url(#muhexGoldHdr)"/>
+      </svg>
+    </span>
+    <span id="brandTitleText">Muhex POS</span>
+    <span class="header-ctx-pill" id="headerCtxPill">Dashboard</span>
+  </div>
+</header>
+
+<div id="toast">Saved</div>
+
+<div id="appConfirmModal" class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-dialog">
+    <div class="confirm-title" id="confirmTitle">Confirm Action</div>
+    <div class="confirm-msg" id="confirmMsg">Are you sure you want to continue?</div>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-btn-cancel" id="btnConfirmCancel">Cancel</button>
+      <button type="button" class="confirm-btn-ok" id="btnConfirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="pinLockOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-label="App PIN Lock">
+  <div class="pin-card">
+    <div class="pin-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="muhexGoldPin" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#eab308"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>
+        <path d="M14 21H22.5V49.5H14V21Z" fill="url(#muhexGoldPin)" fill-opacity="0.9"/>
+        <path d="M41.5 29L49.5 21V47.5C49.5 48.6 48.6 49.5 47.5 49.5H43.5C42.4 49.5 41.5 48.6 41.5 47.5V29Z" fill="url(#muhexGoldPin)" fill-opacity="0.84"/>
+        <path d="M14 21H23L33 36.5L28 41.5L14 21Z" fill="url(#muhexGoldPin)"/>
+        <path d="M28 41.5L43.5 19L39 16.5L51.5 12L52 24.5L47.5 21.8L35 41.5H28Z" fill="url(#muhexGoldPin)"/>
+        <circle cx="32" cy="48" r="3.8" fill="url(#muhexGoldPin)"/>
+      </svg>
+    </div>
+    <div class="pin-title" id="pinLockTitle">Muhex POS Locked</div>
+    <div class="pin-sub" id="pinLockSub">Enter your 4-digit PIN to unlock</div>
+    <div class="pin-dots" id="pinDotsWrap">
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad" id="pinPadGrid">
+      <button type="button" class="pin-key" data-pk="1">1</button>
+      <button type="button" class="pin-key" data-pk="2">2</button>
+      <button type="button" class="pin-key" data-pk="3">3</button>
+      <button type="button" class="pin-key" data-pk="4">4</button>
+      <button type="button" class="pin-key" data-pk="5">5</button>
+      <button type="button" class="pin-key" data-pk="6">6</button>
+      <button type="button" class="pin-key" data-pk="7">7</button>
+      <button type="button" class="pin-key" data-pk="8">8</button>
+      <button type="button" class="pin-key" data-pk="9">9</button>
+      <button type="button" class="pin-key" data-pk="C" style="font-size:13px; color:var(--muted);">Clear</button>
+      <button type="button" class="pin-key" data-pk="0">0</button>
+      <button type="button" class="pin-key" data-pk="B" style="color:var(--muted);" aria-label="Backspace"><svg class="ui-ico ui-ico-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg></button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     VIEW 1: EXECUTIVE DASHBOARD
+     ========================================================================== -->
+<main id="view-dashboard" class="view active">
+  <div class="dash-toolbar">
+    <div class="date-selector-wrapper">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <select id="dailyReportSelector" aria-label="Filter dashboard by date"></select>
+      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    </div>
+    <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyDailyReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Report</span></button>
+    <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnToggleExpForm"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
+  </div>
+
+  <div id="expenseFormBox" class="exp-drawer-box" style="display:none;">
+    <div class="box-head" style="color:var(--red);">Expense</div>
+    <div class="exp-quick-cats" id="expQuickCats">
+      <button type="button" class="exp-cat-pill active" data-ecat="Transport">Transport</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Food">Food</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Loading">Loading</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Fuel">Fuel</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Other">Other</button>
+    </div>
+    <input type="hidden" id="expCategory" value="Transport">
+    <div class="row">
+      <input id="expAmt" type="number" step="any" min="0" placeholder="0.00" class="f-1">
+      <input id="expDesc" type="text" placeholder="Note" class="f-2">
+      <button type="button" class="btn-main" id="btnAddExp" style="background:var(--red-grad); box-shadow:none; width:auto; padding:0 14px;">Save</button>
+    </div>
+  </div>
+
+  <div class="backup-reminder-banner" id="dashBackupReminder" role="status">
+    <span id="dashBackupReminderText">Backup overdue</span>
+    <div class="backup-reminder-actions">
+      <button type="button" class="btn-mini b-pay" id="btnDashQuickBackup" style="height:24px; padding:0 9px; font-size:10px;">Backup Now</button>
+      <button type="button" class="btn-mini b-del" id="btnDismissBackupReminder" aria-label="Dismiss reminder" style="height:24px; padding:0 7px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+  </div>
+
+  <div class="dash-hero-card">
+    <div class="dash-hero-top">
+      <div class="dash-hero-col">
+        <span class="dash-hero-lbl">Total Revenue</span>
+        <div class="dash-hero-val" id="sumRev" style="color:var(--primary);">0.00</div>
+        <span class="dash-hero-sub" id="sumOrderCountLbl">0 Orders</span>
+      </div>
+      <div class="dash-hero-divider"></div>
+      <div class="dash-hero-col">
+        <span class="dash-hero-lbl">Net Cash</span>
+        <div class="dash-hero-val" id="sumNetCash" style="color:var(--green);">0.00</div>
+        <span class="dash-hero-sub" id="sumNetCashSub">In Hand</span>
+      </div>
+    </div>
+
+    <div class="dash-kpi-strip">
+      <div class="kpi-pill-box">
+        <span class="kpi-pill-lbl">Collected</span>
+        <span class="kpi-pill-val" id="kpiCollected" style="color:var(--green);">0.00</span>
+      </div>
+      <div class="kpi-pill-box">
+        <span class="kpi-pill-lbl">Avg Order</span>
+        <span class="kpi-pill-val" id="kpiAvgOrder">0.00</span>
+      </div>
+      <div class="kpi-pill-box">
+        <span class="kpi-pill-lbl">Volume</span>
+        <span class="kpi-pill-val" id="kpiVolumeMoved" style="color:var(--primary);">0</span>
+      </div>
+      <div class="kpi-pill-box">
+        <span class="kpi-pill-lbl">Sell-Thru</span>
+        <span class="kpi-pill-val" id="kpiSellThrough" style="color:var(--cyan);">—</span>
+      </div>
+    </div>
+
+    <div class="dash-ratio-wrap">
+      <div class="dash-ratio-head">
+        <span>Collection Mix</span>
+        <span id="dashPaidPctLbl" style="color:var(--green);">100%</span>
+      </div>
+      <div class="dash-ratio-track">
+        <div class="dash-ratio-seg seg-cash" id="barSegCash" style="width:100%;"></div>
+        <div class="dash-ratio-seg seg-bank" id="barSegBank" style="width:0%;"></div>
+        <div class="dash-ratio-seg seg-debt" id="barSegDebt" style="width:0%;"></div>
+      </div>
+      <div class="dash-ratio-legend">
+        <span class="dash-leg-item"><span class="dash-leg-dot" style="background:var(--green);"></span><span id="legCashPct">Cash 100%</span></span>
+        <span class="dash-leg-item"><span class="dash-leg-dot" style="background:var(--cyan);"></span><span id="legBankPct">Bank 0%</span></span>
+        <span class="dash-leg-item"><span class="dash-leg-dot" style="background:var(--warn);"></span><span id="legDebtPct">Debt 0%</span></span>
+      </div>
+    </div>
+
+    <div class="dash-target-wrap" id="dashTargetWrap">
+      <div class="dash-target-head">
+        <span id="dashTargetLbl">Daily Target</span>
+        <span id="dashTargetPct" style="color:var(--primary);">0%</span>
+      </div>
+      <div class="dash-target-track">
+        <div class="dash-target-fill" id="dashTargetFill" style="width:0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-matrix-grid">
+    <div class="dash-stat-box st-accent-cash" id="cardStatCash">
+      <div style="min-width:0;">
+        <div class="dash-stat-lbl">Cash</div>
+        <div class="dash-stat-val" id="sumCash" style="color:var(--green);">0.00</div>
+        <div class="dash-stat-sub" id="subStatCash">0 paid</div>
+      </div>
+      <span class="dash-stat-badge t-cash">Cash</span>
+    </div>
+
+    <div class="dash-stat-box st-accent-bank" id="cardStatBank">
+      <div style="min-width:0;">
+        <div class="dash-stat-lbl">Bank</div>
+        <div class="dash-stat-val" id="sumBank" style="color:var(--text);">0.00</div>
+        <div class="dash-stat-sub" id="subStatBank">0 transfers</div>
+      </div>
+      <span class="dash-stat-badge t-bank">Bank</span>
+    </div>
+
+    <div class="dash-stat-box st-accent-debt" id="cardStatDebt">
+      <div style="min-width:0;">
+        <div class="dash-stat-lbl">Debt</div>
+        <div class="dash-stat-val" id="sumCredit" style="color:var(--warn);">0.00</div>
+        <div class="dash-stat-sub" id="subStatDebt">0 unpaid</div>
+      </div>
+      <span class="dash-stat-badge t-cred">Debt</span>
+    </div>
+
+    <div class="dash-stat-box st-accent-exp" id="cardStatExp">
+      <div style="min-width:0;">
+        <div class="dash-stat-lbl">Expenses</div>
+        <div class="dash-stat-val" id="sumExpVal" style="color:var(--red);">0.00</div>
+        <div class="dash-stat-sub" id="subStatExp">0 entries</div>
+      </div>
+      <span class="dash-stat-badge b-del">Exp</span>
+    </div>
+  </div>
+
+  <div class="dash-section-card">
+    <div class="dash-sec-head">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="dash-sec-title">Top Products</span>
+        <span class="dash-sec-badge" id="movedTotalSkuBadge">0</span>
+      </div>
+      <button type="button" class="btn-mini b-edit" id="btnToggleTopProducts" style="display:none; height:21px; padding:0 8px; font-size:10px;"><span>Show All</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+    </div>
+    <div class="dash-rank-list" id="dashTopProductsList"></div>
+  </div>
+
+  <div class="dash-section-card">
+    <div class="dash-sec-head">
+      <span class="dash-sec-title">Unpaid Shops</span>
+      <button type="button" class="btn-mini b-edit" id="btnDashGoCreditHist" style="height:21px; padding:0 7px; font-size:10px;"><span>Settle</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+    </div>
+    <div class="dash-rank-list" id="dashDebtShopsList"></div>
+  </div>
+
+  <div class="dash-section-card">
+    <div class="dash-sec-head">
+      <span class="dash-sec-title">Notes & Reminders</span>
+      <span class="dash-sec-badge" id="dashNotesCountBadge">0</span>
+    </div>
+    <div class="dash-note-form">
+      <input id="inpDailyNote" type="text" placeholder="Write a note or reminder..." class="f-1">
+      <button type="button" class="note-compose-pin" id="btnNotePin" title="Pin across days" aria-label="Pin reminder"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"></path></svg></button>
+      <button type="button" class="note-add-btn" id="btnAddDailyNote">Add</button>
+    </div>
+    <div class="note-filter-bar" id="noteFilterBar">
+      <div class="note-filter-pills" id="noteFilterTabs">
+        <button type="button" class="note-filter-tab active" data-nf="all">All</button>
+        <button type="button" class="note-filter-tab" data-nf="open">Open</button>
+        <button type="button" class="note-filter-tab" data-nf="done">Done</button>
+      </div>
+      <button type="button" class="note-clear-done-btn" id="btnClearDoneNotes" style="display:none;">Clear Done</button>
+    </div>
+    <div class="dash-rank-list" id="dashNotesList"></div>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     VIEW 2: HISTORY LEDGER
+     ========================================================================== -->
+<main id="view-history" class="view">
+  <div class="dash-toolbar">
+    <div class="date-selector-wrapper">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <select id="histDateSelector" aria-label="Filter history by date"></select>
+      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    </div>
+    <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnHistNewExp"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
+  </div>
+
+  <div class="hist-Context-strip">
+    <div class="hist-ctx-pill">
+      <span class="hist-ctx-lbl">Records</span>
+      <span class="hist-ctx-val" id="histSumCount">0</span>
+    </div>
+    <div class="hist-ctx-pill">
+      <span class="hist-ctx-lbl">Sales</span>
+      <span class="hist-ctx-val" id="histSumSales" style="color:var(--primary);">0.00</span>
+    </div>
+    <div class="hist-ctx-pill">
+      <span class="hist-ctx-lbl">Debt</span>
+      <span class="hist-ctx-val" id="histSumDebt" style="color:var(--warn);">0.00</span>
+    </div>
+  </div>
+
+  <div class="dash-filter-controls">
+    <div class="hist-seg-track" id="histFilterBar">
+      <button type="button" class="hist-seg-btn active" data-hf="all">All <span class="seg-cnt" id="cntAll">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="paid">Paid <span class="seg-cnt" id="cntPaid">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="bank">Bank <span class="seg-cnt" id="cntBank">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="credit">Debt <span class="seg-cnt" id="cntCredit">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="expenses">Exp <span class="seg-cnt" id="cntExp">0</span></button>
+    </div>
+
+    <div class="hist-search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="inpHistSearch" type="text" placeholder="Search shop, item, or ref...">
+      <button type="button" class="btn-mini b-del" id="btnClearHistSearch" aria-label="Clear history search" style="display:none; height:21px; padding:0 6px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+  </div>
+
+  <div id="historyList"></div>
+
+  <div style="text-align:center; margin-top:16px; margin-bottom:10px;">
+    <button type="button" class="hist-reset-btn" id="btnWipeHistory">Reset Logs</button>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     VIEW 3: DAILY STOCK & RECONCILIATION
+     ========================================================================== -->
+<main id="view-stock" class="view">
+  <div class="dash-toolbar">
+    <div class="date-selector-wrapper">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <select id="stockDateSelector" aria-label="Select stock reconciliation date"></select>
+      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    </div>
+    <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnPullYesterdayRet"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg><span>Y.Ret</span></button>
+    <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyStockReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy</span></button>
+  </div>
+
+  <div class="stock-hero-card">
+    <div class="stock-kpi-grid">
+      <div class="st-kpi-box" style="border-color:var(--primary-border);">
+        <span class="st-kpi-lbl">Y. Return</span>
+        <span class="st-kpi-val" id="stSumYRet" style="color:var(--primary);">0</span>
+      </div>
+      <div class="st-kpi-box" style="border-color:var(--cyan-border);">
+        <span class="st-kpi-lbl">T. Issue</span>
+        <span class="st-kpi-val" id="stSumTIss" style="color:var(--cyan);">0</span>
+      </div>
+      <div class="st-kpi-box" style="background:var(--primary-soft); border-color:var(--primary-border);">
+        <span class="st-kpi-lbl" style="color:var(--primary);">Beginning</span>
+        <span class="st-kpi-val" id="stSumOpen">0</span>
+      </div>
+      <div class="st-kpi-box" style="border-color:var(--warn-border);">
+        <span class="st-kpi-lbl">T. Return</span>
+        <span class="st-kpi-val" id="stSumTRet" style="color:var(--warn);">0</span>
+      </div>
+    </div>
+
+    <div class="stock-val-strip">
+      <div class="st-val-item">
+        <span class="st-val-lbl">Stock Sold</span>
+        <span class="st-val-num" id="stValExpected" style="color:var(--primary);">0.00</span>
+      </div>
+      <div class="st-val-item">
+        <span class="st-val-lbl">POS Sold</span>
+        <span class="st-val-num" id="stValPosSold" style="color:var(--green);">0.00</span>
+      </div>
+      <div class="st-val-item">
+        <span class="st-val-lbl">Diff</span>
+        <span class="st-val-num" id="stValVariance">0.00</span>
+      </div>
+    </div>
+
+    <div class="dash-ratio-wrap" style="padding-top:10px;">
+      <div class="dash-ratio-head" style="margin-bottom:6px;">
+        <span id="stMatchSummaryLbl">0 / 0 Matched</span>
+        <span id="stSoldOutQtySummary" style="color:var(--primary);">Sold: 0</span>
+      </div>
+      <div class="dash-ratio-track">
+        <div class="dash-ratio-seg seg-cash" id="stBarMatched" style="width:100%;"></div>
+        <div class="dash-ratio-seg seg-debt" id="stBarDiff" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+      <button type="button" class="btn-mini b-pay" id="btnAddShortsToCart" style="height:26px; padding:0 10px; display:none;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Short</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span>Cart</span></button>
+      <div class="row-auto" style="margin-left:auto;">
+        <button type="button" class="btn-mini b-pay" id="btnExportStockExcel" style="height:26px; padding:0 10px;"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Excel</span></button>
+        <button type="button" class="btn-mini b-edit" id="btnAutoFillTodayRet" style="height:26px; padding:0 10px;">Auto T.Ret</button>
+        <button type="button" class="btn-mini b-del" id="btnResetDayStock" style="height:26px; padding:0 10px;">Reset Day</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stock-quick-jump">
+    <button type="button" class="btn-jump-col" data-jump-field="yRet">Y. Return</button>
+    <button type="button" class="btn-jump-col" data-jump-field="tIss">T. Issue</button>
+    <button type="button" class="btn-jump-col" data-jump-field="tRet">T. Return</button>
+  </div>
+
+  <div class="stock-filter-bar" id="stockFilterBar">
+    <button type="button" class="hist-seg-btn active" data-sf="all">All <span class="seg-cnt" id="stCntAll">0</span></button>
+    <button type="button" class="hist-seg-btn" data-sf="active">Active <span class="seg-cnt" id="stCntActive">0</span></button>
+    <button type="button" class="hist-seg-btn" data-sf="diff">Diff <span class="seg-cnt" id="stCntDiff">0</span></button>
+    <button type="button" class="hist-seg-btn" data-sf="matched">OK <span class="seg-cnt" id="stCntOk">0</span></button>
+  </div>
+
+  <div class="hist-search-wrap" style="margin-bottom:10px; height:36px;">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input id="inpStockSearch" type="text" placeholder="Filter stock...">
+    <button type="button" class="btn-mini b-del" id="btnClearStockSearch" aria-label="Clear stock search" style="display:none; height:22px; padding:0 7px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+  </div>
+
+  <div id="stockSkuList"></div>
+</main>
+
+<!-- ==========================================================================
+     VIEW 4: POS REGISTER
+     ========================================================================== -->
+<main id="view-pos" class="view">
+  <div class="pos-cmd-bar" id="posCmdBar">
+    <div class="cmd-default-view" id="cmdDefaultView">
+      <button type="button" class="cmd-morph-btn cmd-btn-search" id="btnOpenSearch" aria-label="Search Products">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <div class="category-chips" id="categoryChips">
+        <span class="cat-chip active" data-cat="all">All</span>
+      </div>
+      <button type="button" class="pos-layout-btn" id="posLayoutToggle" title="Switch Cards / List" aria-label="Switch Cards or List view"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
+      <button type="button" class="cmd-morph-btn cmd-btn-custom" id="btnOpenCustom" aria-label="Add custom item"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+    </div>
+
+    <div class="cmd-search-view" id="cmdSearchView">
+      <div class="cmd-search-pill">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="inpFilter" type="text" placeholder="Filter...">
+      </div>
+      <button type="button" class="cmd-close-btn" id="btnCloseSearch" aria-label="Close search"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+
+    <div class="cmd-custom-view" id="cmdCustomView">
+      <input id="cusName" type="text" placeholder="Item" style="flex: 2 1 0%; min-width: 0;">
+      <input id="cusPrice" type="number" step="any" min="0" placeholder="Price" style="flex: 1.2 1 0%; min-width: 0;">
+      <input id="cusQty" type="number" step="any" min="0.01" value="1" placeholder="Qty" style="width: 44px; flex: 0 0 44px; text-align: center;">
+      <button type="button" class="cmd-custom-add-btn" id="btnAddCustom">Add</button>
+      <button type="button" class="cmd-close-btn" id="btnCloseCustom" aria-label="Close custom item"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+  </div>
+
+  <div class="pos-scroll-wrap">
+    <div id="posGrid" class="pos-grid"></div>
+  </div>
+
+  <div class="uni-stepper-bar" id="uniStepperBar">
+    <div class="uni-head-row">
+      <div class="uni-target-name" id="uniTargetName">Select Item</div>
+      <span class="uni-target-total" id="uniTargetTotal"></span>
+      <div class="uni-unit-seg" id="uniUnitSeg" role="group" aria-label="Unit">
+        <button type="button" class="uni-seg-btn active" data-unit="ctn">CS</button>
+        <button type="button" class="uni-seg-btn" data-unit="pc">PS</button>
+        <button type="button" class="uni-seg-btn" data-unit="doz">DOZ</button>
+      </div>
+      <button type="button" class="uni-unit-btn" id="btnUniUnitCycle" style="display:none;">CS</button>
+    </div>
+    <div class="uni-thumb-row">
+      <div class="uni-qty-box">
+        <span class="uni-qty-lbl" id="uniQtyLbl">cs.ps</span>
+        <input type="text" inputmode="decimal" class="uni-qty-input" id="inpUniQty" value="0" placeholder="0" aria-label="Quantity in cs.ps">
+        <button type="button" class="uni-zero-btn" id="btnUniZero" aria-label="Clear quantity"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="uni-right-cluster">
+        <button type="button" class="uni-step-btn b-m5" id="btnUniM5">−5</button>
+        <button type="button" class="uni-step-btn b-m1" id="btnUniMinus">−</button>
+        <button type="button" class="uni-step-btn b-p5" id="btnUniP5">+5</button>
+        <button type="button" class="uni-step-btn b-p1" id="btnUniPlus">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-container">
+    <div class="edit-mode-banner" id="editModeBanner">
+      <span id="editModeBannerText" style="display:inline-flex; align-items:center; gap:5px;"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg><span>Editing</span></span>
+      <button type="button" class="btn-mini b-del" id="btnCancelEditOrder" style="height:20px; padding:0 6px; font-size:9.5px;">Cancel</button>
+    </div>
+    <div class="order-head-bar">
+      <div class="order-title-group">
+        <span class="order-title-txt">Cart</span>
+        <div class="order-unit-pills" id="orderUnitPills"></div>
+      </div>
+      <div class="row-auto">
+        <button type="button" class="btn-expand-order" id="btnToggleExpandOrder" aria-label="Expand Cart">
+          <svg id="icoExpandOrder" viewBox="0 0 24 24">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+        <button type="button" class="btn-mini b-del" id="btnClearOrder">Clear</button>
+      </div>
+    </div>
+    <div id="receiptList" class="order-scroll-area"></div>
+  </div>
+
+  <div id="payBackdrop"></div>
+
+  <div id="paySection" class="pos-pay-zone">
+    <div class="pay-summary-bar" id="btnTogglePayDrawer">
+      <div class="pay-total-block">
+        <div class="pay-icon-badge" id="posCurrencyBadge">ETB</div>
+        <div style="display:flex; flex-direction:column;">
+          <span class="pay-bar-total" id="outGrand">0.00</span>
+          <span class="pay-bar-sub" id="lblCollapsedPaySub">Ready</span>
+        </div>
+      </div>
+      <div class="row-auto">
+        <button type="button" class="btn-quick-cash" id="btnQuickCashSave"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Cash</span></button>
+        <div class="pay-toggle-pill" id="lblPayToggleBtn"><span>Split / Debt</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></div>
+      </div>
+    </div>
+
+    <div class="pay-Drawer-body">
+      <div class="pay-input-capsule">
+        <input id="payAmountInput" type="number" step="any" min="0" placeholder="0.00" class="f-1">
+        <button type="button" class="btn-split-pay b-pay" id="btnAddCashPay">+ Cash</button>
+        <button type="button" class="btn-split-pay b-edit" id="btnAddTransPay">+ Bank</button>
+      </div>
+
+      <div id="paymentEntriesList" style="display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:7px;"></div>
+
+      <div id="bankNameRow" style="display:none; margin-bottom:7px; background:var(--card-elevated); padding:7px; border-radius:var(--r-sm); border:1px solid var(--border-subtle);">
+        <div style="display:flex; gap:4px; margin-bottom:5px; flex-wrap:wrap;" id="bankQuickChips">
+          <span class="cat-chip" data-bk="Telebirr" style="height:24px; padding:0 8px; font-size:10.5px; border-color:var(--border-subtle);">Telebirr</span>
+          <span class="cat-chip" data-bk="CBE" style="height:24px; padding:0 8px; font-size:10.5px; border-color:var(--border-subtle);">CBE</span>
+          <span class="cat-chip" data-bk="Awash" style="height:24px; padding:0 8px; font-size:10.5px; border-color:var(--border-subtle);">Awash</span>
+          <span class="cat-chip" data-bk="BOA" style="height:24px; padding:0 8px; font-size:10.5px; border-color:var(--border-subtle);">BOA</span>
+        </div>
+        <input id="inpBankRef" type="text" placeholder="Ref">
+      </div>
+
+      <div class="pay-prog-track" aria-hidden="true">
+        <div class="pay-prog-seg seg-cash" id="payProgCash" style="width:0%;"></div>
+        <div class="pay-prog-seg seg-bank" id="payProgBank" style="width:0%;"></div>
+      </div>
+
+      <div id="creditBanner" style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; border-radius:var(--r-sm); font-size:11px; font-weight:800; margin-bottom:7px; background:var(--card-elevated); border:1px solid var(--border-subtle);">
+        <span id="lblCreditStatus">Balance</span>
+        <span id="outCredit">0.00</span>
+      </div>
+
+      <input type="hidden" id="editOrderId" value="">
+      <datalist id="shopListSuggestions"></datalist>
+      <div id="shopSuggestBar" class="shop-suggest-bar" aria-label="Previous shops"></div>
+      <div class="pay-save-bar">
+        <input id="inpShop" type="text" autocomplete="off" placeholder="Shop" class="f-1">
+        <button type="button" class="btn-finish-order" id="btnSaveOrder"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Save</span></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     VIEW 5: CATALOG & BACKUP
+     ========================================================================== -->
+<main id="view-products" class="view">
+  <div class="box" id="skuFormBox">
+    <div class="box-head">
+      <span id="lblSkuForm">Product</span>
+      <button type="button" class="btn-mini b-del" id="btnCancelSkuEdit" style="display:none; height:21px; padding:0 7px; font-size:9.5px;">Cancel</button>
+    </div>
+    <input type="hidden" id="editSkuId" value="">
+    <datalist id="catListSuggestions"></datalist>
+    <div class="row" style="margin-bottom:7px;">
+      <div class="f-2"><input id="skuName" type="text" placeholder="Name"></div>
+      <div class="f-1"><input id="skuCategory" list="catListSuggestions" type="text" placeholder="Category"></div>
+    </div>
+    <div class="row">
+      <div class="f-2"><input id="skuPrice" type="number" step="any" min="0" placeholder="Pc Price"></div>
+      <div class="f-1"><input id="skuPack" type="number" step="1" min="1" value="24" placeholder="Pack"></div>
+      <button type="button" class="btn-main" id="btnSaveSku" style="width:auto; padding:0 15px;">Save</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>Catalog</span>
+      <span id="catalogCountBadge" style="color:var(--primary);">0</span>
+    </div>
+    <div class="hist-search-wrap" style="margin-bottom:7px; background:var(--card-bg);">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="inpCatalogSearch" type="text" placeholder="Filter...">
+      <button type="button" class="btn-mini b-del" id="btnClearCatalogSearch" aria-label="Clear catalog search" style="display:none; height:21px; padding:0 6px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+    <div id="catalogList" style="max-height: 44vh; overflow-y: auto;"></div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>Backup</span>
+      <span id="backupHealthLbl" style="color:var(--green); display:inline-flex; align-items:center; gap:4px;"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Protected</span></span>
+    </div>
+    <div class="safety-status-bar" id="safetyStatusBar">
+      <span id="lblLastSavedInfo">Active</span>
+      <button type="button" class="btn-mini b-pay" id="btnUndoRecovery" style="display:none; height:21px; padding:0 7px; font-size:9.5px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg><span>Undo</span></button>
+    </div>
+    <div class="row" style="margin-bottom:7px;">
+      <button type="button" class="btn-main f-1" id="btnDownloadFile">Download</button>
+      <button type="button" class="btn-main f-1" id="btnOpenFile" style="background:var(--text); box-shadow:none;">Restore</button>
+      <input type="file" id="inpBackupFile" accept=".json,application/json,.txt" style="display:none;">
+    </div>
+    <div class="row">
+      <button type="button" class="btn-mini b-edit f-1" id="btnExportText" style="height:30px;">Copy JSON</button>
+      <button type="button" class="btn-mini b-pay f-1" id="btnImportText" style="height:30px;">Paste JSON</button>
+    </div>
+    <div class="self-test-row">
+      <span class="self-test-lbl" id="selfTestResultLbl">Integrity checks ready</span>
+      <button type="button" class="btn-mini b-edit" id="btnRunSelfTest" style="height:24px; padding:0 9px; font-size:10px;">Run Self-Test</button>
+    </div>
+
+    <div id="exportTextBox" style="display:none; margin-top:8px;">
+      <textarea id="outBackupText" readonly onclick="this.focus();this.select();" aria-label="Exported JSON backup text"></textarea>
+    </div>
+    <div id="importTextBox" style="display:none; margin-top:8px;">
+      <div style="display:flex; gap:6px; margin-bottom:6px;">
+        <button type="button" class="btn-mini b-edit f-1" id="btnRestoreModeMerge" style="height:26px;">Merge</button>
+        <button type="button" class="btn-mini b-del f-1" id="btnRestoreModeReplace" style="height:26px;">Replace</button>
+      </div>
+      <textarea id="inpRestoreText" placeholder="JSON..."></textarea>
+    </div>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     VIEW 6: CALCULATOR
+     ========================================================================== -->
+<main id="view-calc" class="view">
+  <div class="oled-calc-shell">
+    <div class="oled-top-icons">
+      <div class="oled-left-icons">
+        <button type="button" class="oled-ico-btn" id="btnOledHistory" aria-label="Calculator History">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+            <polyline points="3 3 3 8 8 8"></polyline>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="oled-ico-btn" id="btnOledUndo" aria-label="Undo Edit" title="Undo" disabled>
+          <svg viewBox="0 0 24 24">
+            <path d="M9 14 4 9l5-5"></path>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="oled-drawer" id="oledHistDrawer">
+      <div class="oled-drawer-head">
+        <span>Tape</span>
+        <button type="button" class="btn-mini b-del" id="btnClearTape" style="height:21px; padding:0 7px; font-size:9.5px;">Clear</button>
+      </div>
+      <div class="oled-tape-list" id="calcTapeStrip"></div>
+    </div>
+
+    <div class="oled-display-area" id="oledDisplayArea">
+      <div id="calcMain" class="oled-expr-text">0</div>
+      <div id="calcSub" class="oled-preview-text"></div>
+    </div>
+
+    <div class="oled-keypad" id="padKeys">
+      <button type="button" class="oled-key" data-k="C">C</button>
+      <button type="button" class="oled-key" data-k="BKS" aria-label="Backspace">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+          <line x1="18" y1="9" x2="12" y2="15"></line>
+          <line x1="12" y1="9" x2="18" y2="15"></line>
+        </svg>
+      </button>
+      <button type="button" class="oled-key" data-k="%">%</button>
+      <button type="button" class="oled-key op-light" data-k="/">÷</button>
+
+      <button type="button" class="oled-key" data-k="7">7</button>
+      <button type="button" class="oled-key" data-k="8">8</button>
+      <button type="button" class="oled-key" data-k="9">9</button>
+      <button type="button" class="oled-key op-light" data-k="*">×</button>
+
+      <button type="button" class="oled-key" data-k="4">4</button>
+      <button type="button" class="oled-key" data-k="5">5</button>
+      <button type="button" class="oled-key" data-k="6">6</button>
+      <button type="button" class="oled-key op-light" data-k="-">−</button>
+
+      <button type="button" class="oled-key" data-k="1">1</button>
+      <button type="button" class="oled-key" data-k="2">2</button>
+      <button type="button" class="oled-key" data-k="3">3</button>
+      <button type="button" class="oled-key op-light" data-k="+">+</button>
+
+      <button type="button" class="oled-key" data-k="()">()</button>
+      <button type="button" class="oled-key" data-k="0">0</button>
+      <button type="button" class="oled-key" data-k=".">.</button>
+      <button type="button" class="oled-key eq-charcoal" data-k="=">=</button>
+    </div>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     VIEW 7: SETTINGS, MENU & ABOUT
+     ========================================================================== -->
+<main id="view-settings" class="view">
+  <div class="settings-menu-grid">
+    <button type="button" class="settings-menu-tile" data-jump-tab="dashboard">
+      <span class="settings-tile-ico" style="background:var(--primary-soft); color:var(--primary);">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+      </span>
+      <div>
+        <div class="settings-tile-title">Dashboard</div>
+        <div class="settings-tile-sub">Summary & Notes</div>
+      </div>
+    </button>
+
+    <button type="button" class="settings-menu-tile" data-jump-tab="stock">
+      <span class="settings-tile-ico" style="background:var(--cyan-soft); color:var(--cyan);">
+        <svg viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 13v5a2 2 0 0 1-2 2h-1"></path><circle cx="6.5" cy="18.5" r="2.5"></circle><circle cx="16.5" cy="18.5" r="2.5"></circle></svg>
+      </span>
+      <div>
+        <div class="settings-tile-title">Daily Stock</div>
+        <div class="settings-tile-sub">cs.ps Reconciliation</div>
+      </div>
+    </button>
+
+    <button type="button" class="settings-menu-tile" data-jump-tab="products">
+      <span class="settings-tile-ico" style="background:var(--green-soft); color:var(--green);">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5"></path><path d="M12 12v9"></path><path d="M12 12L4 7.5"></path></svg>
+      </span>
+      <div>
+        <div class="settings-tile-title">Catalog</div>
+        <div class="settings-tile-sub">Products & Backup</div>
+      </div>
+    </button>
+
+    <button type="button" class="settings-menu-tile" data-jump-tab="calc">
+      <span class="settings-tile-ico" style="background:var(--warn-soft); color:var(--warn);">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"></rect><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"></line><circle cx="9" cy="12" r="0.8" fill="currentColor"></circle><circle cx="12" cy="12" r="0.8" fill="currentColor"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor"></circle></svg>
+      </span>
+      <div>
+        <div class="settings-tile-title">Calculator</div>
+        <div class="settings-tile-sub">Tape &amp; Inline Edit</div>
+      </div>
+    </button>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>Business &amp; Identity</span>
+      <span class="tag t-bank">Profile</span>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Business Name</span>
+        <span class="setting-row-sub">Shown in header &amp; reports</span>
+      </div>
+      <input id="inpSettingStoreName" type="text" value="Muhex POS" placeholder="Muhex POS" class="setting-input-sm">
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Salesperson Name</span>
+        <span class="setting-row-sub">Included on daily reports &amp; Excel</span>
+      </div>
+      <input id="inpSettingRepName" type="text" value="" placeholder="Optional" class="setting-input-sm">
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Currency</span>
+        <span class="setting-row-sub">Default currency label</span>
+      </div>
+      <input id="inpSettingCurrency" type="text" value="ETB" placeholder="ETB" maxlength="6" class="setting-input-xs" style="text-transform:uppercase;">
+    </div>
+
+    <div class="setting-row-stack">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Receipt Footer Note</span>
+        <span class="setting-row-sub">Appended when copying customer receipts</span>
+      </div>
+      <input id="inpSettingReceiptFooter" type="text" value="" placeholder="e.g. Thank you for your business!" style="height:32px; font-size:12px;">
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>POS &amp; Stock Rules</span>
+      <span class="tag t-cash">Workflow</span>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Default New-Item Unit</span>
+        <span class="setting-row-sub">Starting unit for newly added SKUs</span>
+      </div>
+      <div class="setting-seg" id="segDefaultUnit" role="group" aria-label="Default unit">
+        <button type="button" class="setting-seg-btn active" data-du="ctn">CS</button>
+        <button type="button" class="setting-seg-btn" data-du="pc">PS</button>
+        <button type="button" class="setting-seg-btn" data-du="doz">DOZ</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Default POS Layout</span>
+        <span class="setting-row-sub">Product grid or compact list</span>
+      </div>
+      <div class="setting-seg" id="segDefaultLayout" role="group" aria-label="Default POS layout">
+        <button type="button" class="setting-seg-btn active" data-dl="grid">Cards</button>
+        <button type="button" class="setting-seg-btn" data-dl="list">List</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Daily Sales Target</span>
+        <span class="setting-row-sub">Shows progress bar on Dashboard (0 = off)</span>
+      </div>
+      <input id="inpSettingDailyTarget" type="number" step="any" min="0" value="0" placeholder="0" class="setting-input-sm">
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Require Shop for Debt</span>
+        <span class="setting-row-sub">Block credit orders without a shop name</span>
+      </div>
+      <label class="adv-switch">
+        <input type="checkbox" id="chkRequireShopDebt" checked aria-label="Require shop name for debt orders">
+        <span class="adv-switch-track"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Auto-Pull Yesterday Return</span>
+        <span class="setting-row-sub">Pre-fill Y. Return on new Stock days</span>
+      </div>
+      <label class="adv-switch">
+        <input type="checkbox" id="chkAutoPullYRet" checked aria-label="Auto-pull yesterday's return">
+        <span class="adv-switch-track"></span>
+      </label>
+    </div>
+
+    <div class="setting-row-stack">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Quick Bank Chips</span>
+        <span class="setting-row-sub">Comma-separated banks shown in Split / Debt</span>
+      </div>
+      <input id="inpSettingBankChips" type="text" value="Telebirr, CBE, Awash, BOA" placeholder="Telebirr, CBE, Awash, BOA" style="height:32px; font-size:12px;">
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>Display, Feel &amp; Security</span>
+      <span class="tag t-cred">Device</span>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Appearance</span>
+        <span class="setting-row-sub" id="lblThemeModeStatus">Light Mode</span>
+      </div>
+      <button type="button" class="btn-mini b-edit" id="btnSettingsThemeToggle" style="height:30px; padding:0 12px;">Switch Theme</button>
+    </div>
+
+    <div class="setting-row-stack">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">App Theme Mode</span>
+        <span class="setting-row-sub">Choose daylight, warm paper, dark, or battery-saving AMOLED</span>
+      </div>
+      <div class="theme-surface-grid" id="themeSurfaceGrid" role="group" aria-label="App surface theme">
+        <button type="button" class="theme-surface-btn active" data-surface="light"><span class="theme-surf-dot" style="background:#f3f5f9;"></span>Light</button>
+        <button type="button" class="theme-surface-btn" data-surface="warm"><span class="theme-surf-dot" style="background:#f5f1e8;"></span>Warm</button>
+        <button type="button" class="theme-surface-btn" data-surface="dark"><span class="theme-surf-dot" style="background:#0f172a;"></span>Dark</button>
+        <button type="button" class="theme-surface-btn" data-surface="amoled"><span class="theme-surf-dot" style="background:#000000;"></span>AMOLED</button>
+      </div>
+    </div>
+
+    <div class="setting-row-stack">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Accent Color</span>
+        <span class="setting-row-sub">Applies across buttons, tabs, POS, and calculator</span>
+      </div>
+      <div class="theme-accent-grid" id="themeAccentGrid" role="group" aria-label="App accent color">
+        <button type="button" class="theme-accent-btn active" data-accent="blue"><span class="theme-acc-dot" style="background:#0066ff;"></span>Blue</button>
+        <button type="button" class="theme-accent-btn" data-accent="emerald"><span class="theme-acc-dot" style="background:#059669;"></span>Emerald</button>
+        <button type="button" class="theme-accent-btn" data-accent="violet"><span class="theme-acc-dot" style="background:#7c3aed;"></span>Violet</button>
+        <button type="button" class="theme-accent-btn" data-accent="amber"><span class="theme-acc-dot" style="background:#d97706;"></span>Amber</button>
+        <button type="button" class="theme-accent-btn" data-accent="rose"><span class="theme-acc-dot" style="background:#e11d48;"></span>Rose</button>
+        <button type="button" class="theme-accent-btn" data-accent="slate"><span class="theme-acc-dot" style="background:#334155;"></span>Slate</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Haptic Feedback</span>
+        <span class="setting-row-sub">Subtle vibration on taps &amp; saves</span>
+      </div>
+      <label class="adv-switch">
+        <input type="checkbox" id="chkSettingHaptics" checked aria-label="Enable haptic feedback">
+        <span class="adv-switch-track"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Reduce Animations</span>
+        <span class="setting-row-sub">Instant transitions for older phones</span>
+      </div>
+      <label class="adv-switch">
+        <input type="checkbox" id="chkSettingReduceMotion" aria-label="Reduce animations">
+        <span class="adv-switch-track"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">4-Digit App PIN Lock</span>
+        <span class="setting-row-sub" id="lblPinStatus">Not set</span>
+      </div>
+      <div class="row-auto">
+        <input id="inpSettingPin" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:74px; height:30px; text-align:center; font-size:12px; padding:0 6px;">
+        <button type="button" class="btn-mini b-edit" id="btnSavePin" style="height:30px; padding:0 9px;">Set</button>
+        <button type="button" class="btn-mini b-pay" id="btnLockNow" style="height:30px; padding:0 9px; display:none;">Lock</button>
+        <button type="button" class="btn-mini b-del" id="btnClearPin" style="height:30px; padding:0 8px; display:none;">Off</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>Data Vault &amp; Maintenance</span>
+      <span id="lblSettingsStorageKb" style="color:var(--primary);">0 KB</span>
+    </div>
+
+    <div class="storage-meter-wrap">
+      <div class="storage-meter-head">
+        <span id="lblSettingsDataSummary">0 SKUs • 0 Orders</span>
+        <span id="lblSettingsStoragePct" style="color:var(--green);">0% used</span>
+      </div>
+      <div class="storage-meter-track">
+        <div class="storage-meter-fill" id="settingsStorageFill" style="width:2%;"></div>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Quick Backup &amp; Restore</span>
+        <span class="setting-row-sub">Export or load a .json backup file</span>
+      </div>
+      <div class="row-auto">
+        <button type="button" class="btn-mini b-pay" id="btnSettingsDownloadBackup" style="height:30px; padding:0 9px;">Download</button>
+        <button type="button" class="btn-mini b-edit" id="btnSettingsCopyBackup" style="height:30px; padding:0 9px;">Copy</button>
+        <button type="button" class="btn-mini b-edit" id="btnSettingsRestoreBackup" style="height:30px; padding:0 9px;">Restore</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-row-lbl">
+        <span class="setting-row-title">Reset Preferences</span>
+        <span class="setting-row-sub">Restore default settings (keeps all data)</span>
+      </div>
+      <button type="button" class="btn-mini b-del" id="btnResetSettings" style="height:30px; padding:0 10px;">Reset</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>About the App</span>
+      <span class="tag t-bank">v2.0</span>
+    </div>
+    <div style="font-size:12px; font-weight:600; color:var(--text); line-height:1.45;">
+      <strong>Muhex POS</strong> is a fast, offline-first mobile point-of-sale and daily van-stock reconciliation workspace designed for field retail sales, unified <strong>cs.ps</strong> tracking, split Cash/Bank/Debt settlements, and instant reporting.
+    </div>
+    <div class="about-meta-grid">
+      <div class="about-meta-pill">
+        <div class="about-meta-val" style="color:var(--green);">Offline</div>
+        <div class="about-meta-lbl">Local First</div>
+      </div>
+      <div class="about-meta-pill">
+        <div class="about-meta-val" style="color:var(--primary);">cs.ps</div>
+        <div class="about-meta-lbl">Stock Engine</div>
+      </div>
+      <div class="about-meta-pill">
+        <div class="about-meta-val" style="color:var(--cyan);">Dual Vault</div>
+        <div class="about-meta-lbl">Data Safety</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span>About the Developer</span>
+      <span class="tag t-cash">Creator</span>
+    </div>
+    <div class="dev-card">
+      <div class="dev-header">
+        <div class="dev-avatar">MO</div>
+        <div>
+          <div class="dev-name">Muhammed Osman Kasa</div>
+          <div class="dev-role">Retail Sales & App Developer</div>
+          <div class="dev-loc">Addis Ababa, Ethiopia</div>
+        </div>
+      </div>
+      <div style="font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.45;">
+        Built from real daily field-sales workflows to make carton/piece tracking, shop credit management, and end-of-day stock reconciliation fast, reliable, and comfortable on mobile.
+      </div>
+      <div class="dev-contact-row">
+        <button type="button" class="dev-contact-pill" id="btnCopyDevEmail"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Muhex07@gmail.com</span></button>
+        <button type="button" class="dev-contact-pill" id="btnCopyDevPhone"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>+251 90 956 5685</span></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     BOTTOM NAVIGATION
+     ========================================================================== -->
+<div class="bottom-nav-wrap">
+  <nav class="bottom-nav" id="bottomNav">
+    <span id="navGlowBar" aria-hidden="true"></span>
+    <button type="button" class="nav-btn active" data-tab="dashboard">
+      <span class="ico">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+        </svg>
+      </span>
+      <span class="nav-lbl">Dash</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="history">
+      <span class="ico">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+      </span>
+      <span class="nav-lbl">History</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="stock">
+      <span class="ico">
+        <svg viewBox="0 0 24 24">
+          <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 13v5a2 2 0 0 1-2 2h-1"></path>
+          <circle cx="6.5" cy="18.5" r="2.5"></circle>
+          <circle cx="16.5" cy="18.5" r="2.5"></circle>
+        </svg>
+      </span>
+      <span class="nav-lbl">Stock</span>
+    </button>
+
+    <div class="nav-center-slot">
+      <div class="nav-fab-wrap">
+        <span class="nav-cart-badge" id="navCartBadge">0</span>
+        <button type="button" class="nav-fab-btn" id="btnCenterAction" aria-label="Open POS">
+          <svg viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <span class="nav-fab-lbl">POS</span>
+      </div>
+    </div>
+
+    <button type="button" class="nav-btn" data-tab="products">
+      <span class="ico">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+          <path d="M12 12l8-4.5"></path>
+          <path d="M12 12v9"></path>
+          <path d="M12 12L4 7.5"></path>
+        </svg>
+      </span>
+      <span class="nav-lbl">Catalog</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="calc">
+      <span class="ico">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="3" width="14" height="18" rx="3"></rect>
+          <line x1="8.5" y1="7.5" x2="15.5" y2="7.5"></line>
+          <circle cx="9" cy="12" r="0.8" fill="currentColor"></circle>
+          <circle cx="12" cy="12" r="0.8" fill="currentColor"></circle>
+          <circle cx="15" cy="12" r="0.8" fill="currentColor"></circle>
+          <circle cx="9" cy="16" r="0.8" fill="currentColor"></circle>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor"></circle>
+          <circle cx="15" cy="16" r="0.8" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span class="nav-lbl">Calc</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="settings">
+      <span class="ico">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </span>
+      <span class="nav-lbl">Menu</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+<!-- @app-js -->
+})();
+</script>
+<script>
+<!-- @include src/js/sw-register.js -->
+</script>
+
+<div id="stockKeypadSheet" role="region" aria-label="Stock Numpad">
+  <div class="skp-inner">
+    <div class="skp-bar">
+      <div class="skp-meta">
+        <span class="skp-pill" id="skpFieldPill">T. Return</span>
+        <span class="skp-sku" id="skpSkuName">Select SKU</span>
+      </div>
+      <div class="skp-tools">
+        <button type="button" class="skp-tool-btn" id="skpBtnPrev" aria-label="Previous SKU"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+        <button type="button" class="skp-tool-btn" id="skpBtnSysKb" title="Use phone keyboard" aria-label="Use phone keyboard"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg></button>
+        <button type="button" class="skp-tool-btn done-btn" id="skpBtnDone">Done</button>
+      </div>
+    </div>
+    <div class="skp-grid" id="skpGrid">
+      <button type="button" class="skp-key" data-sk="7">7</button>
+      <button type="button" class="skp-key" data-sk="8">8</button>
+      <button type="button" class="skp-key" data-sk="9">9</button>
+      <button type="button" class="skp-key k-plus" data-sk="+1">+1</button>
+
+      <button type="button" class="skp-key" data-sk="4">4</button>
+      <button type="button" class="skp-key" data-sk="5">5</button>
+      <button type="button" class="skp-key" data-sk="6">6</button>
+      <button type="button" class="skp-key k-clr" data-sk="CLR">Clear</button>
+
+      <button type="button" class="skp-key" data-sk="1">1</button>
+      <button type="button" class="skp-key" data-sk="2">2</button>
+      <button type="button" class="skp-key" data-sk="3">3</button>
+      <button type="button" class="skp-key k-next" data-sk="NEXT"><span>Next</span><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></button>
+
+      <button type="button" class="skp-key" data-sk=".">.</button>
+      <button type="button" class="skp-key" data-sk="0">0</button>
+      <button type="button" class="skp-key k-act" data-sk="BKSP" aria-label="Backspace"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+<!-- @include src/js/keypad.js -->
+</script>
+
+</body>
+</html>

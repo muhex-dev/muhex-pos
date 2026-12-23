@@ -1,0 +1,331 @@
+/* ==========================================================================
+   ELEVATED MOTION SYSTEM (SPRING PHYSICS, STAGGER, RIPPLE & MICRO-DELIGHT)
+   100% GPU-composited (transform/opacity) + Reduced-Motion Safe
+   ========================================================================== */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth theme surface & accent color crossfade */
+body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card,
+.stock-hero-card, .receipt-box, .stock-sku-card, .pos-item, .settings-menu-tile,
+.setting-row, .cat-chip, .btn-toolbar-act, .btn-mini {
+  transition:
+    background-color 0.26s ease,
+    border-color 0.26s ease,
+    color 0.22s ease,
+    box-shadow 0.24s ease,
+    transform 0.22s var(--ease-spring);
+}
+
+/* Expressive directional view transitions */
+@keyframes viewSlideNext {
+  from { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes viewSlidePrev {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes viewRisePos {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.968); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.view.active.anim-from-right {
+  animation: viewSlideNext 0.34s var(--ease-out-expo) both;
+}
+.view.active.anim-from-left {
+  animation: viewSlidePrev 0.34s var(--ease-out-expo) both;
+}
+.view.active.anim-from-fab {
+  animation: viewRisePos 0.36s var(--ease-spring) both;
+}
+
+/* Staggered card & row cascade on view entrance */
+@keyframes cardCascadeIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.978); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.view.active > .dash-toolbar,
+.view.active > .hist-toolbar,
+.view.active > .stock-toolbar,
+.view.active > .dash-hero-card,
+.view.active > .stock-hero-card,
+.view.active > .dash-stat-grid,
+.view.active > .dash-section-card,
+.view.active > .box,
+.view.active > .pos-cmd-bar,
+.view.active > .cat-chips-row,
+.view.active > .settings-menu-grid,
+.view.active > .settings-section-card,
+.view.active .dash-stat-grid > .dash-stat-box,
+.view.active .settings-menu-grid > .settings-menu-tile,
+.view.active #histList > .receipt-box:nth-child(-n+8),
+.view.active #stockList > .stock-sku-card:nth-child(-n+8),
+.view.active #posGrid > .pos-item:nth-child(-n+10),
+.view.active #catalogList > .catalog-row:nth-child(-n+8) {
+  animation: cardCascadeIn 0.38s var(--ease-out-expo) both;
+}
+.view.active > *:nth-child(1) { animation-delay: 0ms; }
+.view.active > *:nth-child(2) { animation-delay: 32ms; }
+.view.active > *:nth-child(3) { animation-delay: 64ms; }
+.view.active > *:nth-child(4) { animation-delay: 96ms; }
+.view.active > *:nth-child(5) { animation-delay: 128ms; }
+.view.active > *:nth-child(6) { animation-delay: 158ms; }
+.view.active > *:nth-child(n+7) { animation-delay: 185ms; }
+
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(1),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(1) { animation-delay: 55ms; }
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(2),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(2) { animation-delay: 95ms; }
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(3),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(3) { animation-delay: 135ms; }
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(4),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(4) { animation-delay: 175ms; }
+
+.view.active #histList > .receipt-box:nth-child(1),
+.view.active #stockList > .stock-sku-card:nth-child(1),
+.view.active #posGrid > .pos-item:nth-child(1),
+.view.active #catalogList > .catalog-row:nth-child(1) { animation-delay: 40ms; }
+.view.active #histList > .receipt-box:nth-child(2),
+.view.active #stockList > .stock-sku-card:nth-child(2),
+.view.active #posGrid > .pos-item:nth-child(2),
+.view.active #catalogList > .catalog-row:nth-child(2) { animation-delay: 75ms; }
+.view.active #histList > .receipt-box:nth-child(3),
+.view.active #stockList > .stock-sku-card:nth-child(3),
+.view.active #posGrid > .pos-item:nth-child(3),
+.view.active #catalogList > .catalog-row:nth-child(3) { animation-delay: 110ms; }
+.view.active #histList > .receipt-box:nth-child(4),
+.view.active #stockList > .stock-sku-card:nth-child(4),
+.view.active #posGrid > .pos-item:nth-child(4),
+.view.active #catalogList > .catalog-row:nth-child(4) { animation-delay: 145ms; }
+.view.active #histList > .receipt-box:nth-child(5),
+.view.active #stockList > .stock-sku-card:nth-child(5),
+.view.active #posGrid > .pos-item:nth-child(5),
+.view.active #catalogList > .catalog-row:nth-child(5) { animation-delay: 175ms; }
+.view.active #histList > .receipt-box:nth-child(6),
+.view.active #stockList > .stock-sku-card:nth-child(6),
+.view.active #posGrid > .pos-item:nth-child(6),
+.view.active #catalogList > .catalog-row:nth-child(6) { animation-delay: 200ms; }
+.view.active #histList > .receipt-box:nth-child(n+7),
+.view.active #stockList > .stock-sku-card:nth-child(n+7),
+.view.active #posGrid > .pos-item:nth-child(n+7),
+.view.active #catalogList > .catalog-row:nth-child(n+7) { animation-delay: 220ms; }
+
+/* Stretchy spring bottom nav glow bar & active icon lift */
+#navGlowBar {
+  transition: transform 0.38s var(--ease-spring), width 0.32s var(--ease-out-expo), opacity 0.2s ease;
+}
+.nav-btn .ico {
+  transition: transform 0.3s var(--ease-spring), color 0.2s ease;
+}
+.nav-btn.active .ico {
+  transform: translateY(-3px) scale(1.16);
+}
+.nav-btn:active .ico {
+  transform: scale(0.88);
+}
+
+/* Tactile spring press feedback on interactive surfaces */
+.btn-main:active,
+.btn-quick-cash:active,
+.btn-finish-order:active,
+.btn-toolbar-act:active,
+.btn-mini:active,
+.pos-item:active,
+.dash-stat-box:active,
+.settings-menu-tile:active,
+.cat-chip:active,
+.hist-seg-btn:active,
+.oled-key:active,
+.skp-key:active,
+.skp-tool-btn:active,
+.pin-key:active,
+.receipt-act-btn:active,
+.dev-contact-pill:active,
+.note-check-btn:active,
+.note-pin-btn:active,
+.note-compose-pin:active {
+  transform: scale(0.95);
+  transition-duration: 0.08s;
+}
+.nav-fab-btn:active {
+  transform: translateY(-10px) scale(0.92);
+  transition-duration: 0.08s;
+}
+
+/* Subtle lift on hover for desktop pointers */
+@media (hover: hover) {
+  .pos-item:hover,
+  .dash-stat-box:hover,
+  .settings-menu-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-quick-cash:hover,
+  .btn-finish-order:hover,
+  .btn-main:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Crisp tap ripple effect (GPU-only) */
+.has-ripple {
+  position: relative;
+  overflow: hidden;
+}
+@keyframes tapRippleWave {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.3; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.tap-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  z-index: 2;
+  animation: tapRippleWave 0.52s var(--ease-out-expo) forwards;
+}
+
+/* Enhanced celebratory pops & cart row entrance */
+@keyframes microPopSpring {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16); }
+  72% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@keyframes kpiValuePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes cartRowEnterRich {
+  0% { opacity: 0; transform: translate3d(-14px, 0, 0) scale(0.96); }
+  65% { opacity: 1; transform: translate3d(2px, 0, 0) scale(1.01); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.pay-bar-total.total-pop,
+.nav-cart-badge.badge-pop,
+.header-ctx-pill.pill-bump,
+.note-check-btn.checked,
+.note-pin-btn.pin-pop,
+.note-compose-pin.pin-pop {
+  animation: microPopSpring 0.36s var(--ease-spring);
+}
+.kpi-roll-pop {
+  animation: kpiValuePop 0.38s var(--ease-spring);
+}
+.order-item-card.cart-row-new {
+  animation: cartRowEnterRich 0.34s var(--ease-spring) both;
+}
+
+/* Smooth animated progress & reconciliation bars */
+.rank-bar-fill,
+.target-bar-fill,
+.st-bar-matched,
+.st-bar-diff,
+.mix-seg,
+#stBarMatched,
+#stBarDiff {
+  transition: width 0.65s var(--ease-out-expo);
+}
+
+/* Celebratory checkout success pill + expanding emerald ring */
+@keyframes savedRingPulse {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.65; }
+  100% { transform: translate(-50%, -50%) scale(1.45, 2.05); opacity: 0; }
+}
+.saved-confirm-pill {
+  animation: smoothSavedPill 0.92s var(--ease-spring) forwards;
+}
+.saved-confirm-pill::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  border: 2px solid #34d399;
+  pointer-events: none;
+  animation: savedRingPulse 0.68s var(--ease-out-expo) 0.06s forwards;
+}
+
+/* Spring modal & keypad entrance */
+.confirm-overlay {
+  transition: opacity 0.22s ease, backdrop-filter 0.22s ease;
+}
+.confirm-overlay.open .confirm-dialog {
+  animation: modalSpringIn 0.3s var(--ease-spring) both;
+}
+@keyframes modalSpringIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+#stockKeypadSheet {
+  transition: transform 0.32s var(--ease-out-expo), opacity 0.24s ease;
+}
+
+/* Toast spring drop */
+#toast {
+  animation: toastSpringDrop 0.38s var(--ease-spring) both;
+}
+
+/* Calculator evaluation pop */
+@keyframes calcEvalPop {
+  0% { opacity: 0.35; transform: translate3d(0, 10px, 0) scale(0.92); }
+  65% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.04); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.oled-preview-text.is-final {
+  animation: calcEvalPop 0.3s var(--ease-spring) both;
+}
+.oled-expr-text {
+  transition: transform 0.24s var(--ease-out-expo), opacity 0.2s ease, color 0.2s ease;
+}
+
+/* PIN wrong-entry horizontal shake */
+@keyframes pinShakeX {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+.pin-dots.pin-shake {
+  animation: pinShakeX 0.42s ease;
+}
+
+/* Backup reminder smooth slide */
+.dash-backup-reminder.show {
+  animation: rowFadeSlide 0.32s var(--ease-spring) both;
+}
+
+/* Strict reduced-motion override for everything above */
+body.reduce-motion .tap-ripple {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-ripple { display: none !important; }
+  .view.active > *,
+  .view.active .dash-stat-grid > *,
+  .view.active .settings-menu-grid > *,
+  .view.active #histList > *,
+  .view.active #stockList > *,
+  .view.active #posGrid > *,
+  .view.active #catalogList > * {
+    animation: none !important;
+  }
+}
+body.reduce-motion .view.active > *,
+body.reduce-motion .view.active .dash-stat-grid > *,
+body.reduce-motion .view.active .settings-menu-grid > *,
+body.reduce-motion .view.active #histList > *,
+body.reduce-motion .view.active #stockList > *,
+body.reduce-motion .view.active #posGrid > *,
+body.reduce-motion .view.active #catalogList > * {
+  animation: none !important;
+}

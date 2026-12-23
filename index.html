@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Muhex POS">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#f6f3ee">
+<meta name="description" content="Offline-first mobile retail Point of Sale (POS) and daily van-stock reconciliation PWA.">
 <title>Muhex POS</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%2764%27%20y2%3D%2764%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23faf8f5%27%2F%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23f1ece6%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23e4ddd4%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27gd%27%20x1%3D%2714%27%20y1%3D%2712%27%20x2%3D%2752%27%20y2%3D%2752%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f5d061%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23d49b27%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%239a6510%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Crect%20x%3D%271.4%27%20y%3D%271.4%27%20width%3D%2761.2%27%20height%3D%2761.2%27%20rx%3D%2713.6%27%20fill%3D%27none%27%20stroke%3D%27url%28%23gd%29%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M15%2021H23V49.5H15Z%27%20fill%3D%27url%28%23gd%29%27%20fill-opacity%3D%27.88%27%2F%3E%3Cpath%20d%3D%27M41%2028L49%2020V49.5H41Z%27%20fill%3D%27url%28%23gd%29%27%20fill-opacity%3D%27.85%27%2F%3E%3Cpath%20d%3D%27M15%2021H23.5L33%2036.5L28.5%2041.5Z%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3Cpath%20d%3D%27M28.5%2041.5L43.5%2019.5L39%2017L51%2012.5L51.5%2025L47%2022.2L35.5%2041.5Z%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2747.8%27%20r%3D%273.6%27%20fill%3D%27url%28%23gd%29%27%2F%3E%3C%2Fsvg%3E">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -4762,6 +4763,403 @@ body.dark-mode #stockKeypadSheet {
   transform: scale(0.97);
 }
 
+
+/* ==========================================================================
+   UNIFIED MINIMAL OUTLINE ICON SYSTEM (ZERO DEPENDENCIES)
+   ========================================================================== */
+.ui-ico {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ui-ico-xs { width: 11px; height: 11px; stroke-width: 2.2; vertical-align: -0.12em; }
+.ui-ico-sm { width: 13px; height: 13px; stroke-width: 2; vertical-align: -0.16em; }
+.ui-ico-md { width: 15px; height: 15px; stroke-width: 2; vertical-align: -0.18em; }
+.ui-ico-lg { width: 17px; height: 17px; stroke-width: 1.9; vertical-align: -0.2em; }
+.ui-ico-xl { width: 19px; height: 19px; stroke-width: 1.9; vertical-align: -0.2em; }
+
+.btn-toolbar-act,
+.btn-quick-cash,
+.btn-finish-order,
+.pay-toggle-pill,
+.dev-contact-pill,
+.unit-cycle-btn,
+.btn-expand-top-prods,
+.note-compose-pin,
+.note-pin-btn,
+.note-del-btn,
+.note-check-btn,
+.receipt-act-btn,
+.pos-layout-btn,
+.cmd-morph-btn,
+.cmd-close-btn,
+.uni-zero-btn,
+.btn-li-remove,
+.btn-mini,
+.pin-key,
+.skp-tool-btn,
+.skp-key.k-next,
+.skp-key.k-act,
+.drag-handle-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.note-pin-btn,
+.note-compose-pin {
+  filter: none;
+  opacity: 0.58;
+  transition: opacity 0.16s ease, color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.note-pin-btn.pinned,
+.note-compose-pin.active {
+  opacity: 1;
+}
+.note-pin-btn.pinned .ui-ico,
+.note-compose-pin.active .ui-ico {
+  stroke-width: 2.3;
+}
+
+/* ==========================================================================
+   ELEVATED MOTION SYSTEM (SPRING PHYSICS, STAGGER, RIPPLE & MICRO-DELIGHT)
+   100% GPU-composited (transform/opacity) + Reduced-Motion Safe
+   ========================================================================== */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth theme surface & accent color crossfade */
+body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card,
+.stock-hero-card, .receipt-box, .stock-sku-card, .pos-item, .settings-menu-tile,
+.setting-row, .cat-chip, .btn-toolbar-act, .btn-mini {
+  transition:
+    background-color 0.26s ease,
+    border-color 0.26s ease,
+    color 0.22s ease,
+    box-shadow 0.24s ease,
+    transform 0.22s var(--ease-spring);
+}
+
+/* Expressive directional view transitions */
+@keyframes viewSlideNext {
+  from { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes viewSlidePrev {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes viewRisePos {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.968); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.view.active.anim-from-right {
+  animation: viewSlideNext 0.34s var(--ease-out-expo) both;
+}
+.view.active.anim-from-left {
+  animation: viewSlidePrev 0.34s var(--ease-out-expo) both;
+}
+.view.active.anim-from-fab {
+  animation: viewRisePos 0.36s var(--ease-spring) both;
+}
+
+/* Staggered card & row cascade on view entrance */
+@keyframes cardCascadeIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.978); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.view.active > .dash-toolbar,
+.view.active > .hist-toolbar,
+.view.active > .stock-toolbar,
+.view.active > .dash-hero-card,
+.view.active > .stock-hero-card,
+.view.active > .dash-stat-grid,
+.view.active > .dash-section-card,
+.view.active > .box,
+.view.active > .pos-cmd-bar,
+.view.active > .cat-chips-row,
+.view.active > .settings-menu-grid,
+.view.active > .settings-section-card,
+.view.active .dash-stat-grid > .dash-stat-box,
+.view.active .settings-menu-grid > .settings-menu-tile,
+.view.active #histList > .receipt-box:nth-child(-n+8),
+.view.active #stockList > .stock-sku-card:nth-child(-n+8),
+.view.active #posGrid > .pos-item:nth-child(-n+10),
+.view.active #catalogList > .catalog-row:nth-child(-n+8) {
+  animation: cardCascadeIn 0.38s var(--ease-out-expo) both;
+}
+.view.active > *:nth-child(1) { animation-delay: 0ms; }
+.view.active > *:nth-child(2) { animation-delay: 32ms; }
+.view.active > *:nth-child(3) { animation-delay: 64ms; }
+.view.active > *:nth-child(4) { animation-delay: 96ms; }
+.view.active > *:nth-child(5) { animation-delay: 128ms; }
+.view.active > *:nth-child(6) { animation-delay: 158ms; }
+.view.active > *:nth-child(n+7) { animation-delay: 185ms; }
+
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(1),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(1) { animation-delay: 55ms; }
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(2),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(2) { animation-delay: 95ms; }
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(3),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(3) { animation-delay: 135ms; }
+.view.active .dash-stat-grid > .dash-stat-box:nth-child(4),
+.view.active .settings-menu-grid > .settings-menu-tile:nth-child(4) { animation-delay: 175ms; }
+
+.view.active #histList > .receipt-box:nth-child(1),
+.view.active #stockList > .stock-sku-card:nth-child(1),
+.view.active #posGrid > .pos-item:nth-child(1),
+.view.active #catalogList > .catalog-row:nth-child(1) { animation-delay: 40ms; }
+.view.active #histList > .receipt-box:nth-child(2),
+.view.active #stockList > .stock-sku-card:nth-child(2),
+.view.active #posGrid > .pos-item:nth-child(2),
+.view.active #catalogList > .catalog-row:nth-child(2) { animation-delay: 75ms; }
+.view.active #histList > .receipt-box:nth-child(3),
+.view.active #stockList > .stock-sku-card:nth-child(3),
+.view.active #posGrid > .pos-item:nth-child(3),
+.view.active #catalogList > .catalog-row:nth-child(3) { animation-delay: 110ms; }
+.view.active #histList > .receipt-box:nth-child(4),
+.view.active #stockList > .stock-sku-card:nth-child(4),
+.view.active #posGrid > .pos-item:nth-child(4),
+.view.active #catalogList > .catalog-row:nth-child(4) { animation-delay: 145ms; }
+.view.active #histList > .receipt-box:nth-child(5),
+.view.active #stockList > .stock-sku-card:nth-child(5),
+.view.active #posGrid > .pos-item:nth-child(5),
+.view.active #catalogList > .catalog-row:nth-child(5) { animation-delay: 175ms; }
+.view.active #histList > .receipt-box:nth-child(6),
+.view.active #stockList > .stock-sku-card:nth-child(6),
+.view.active #posGrid > .pos-item:nth-child(6),
+.view.active #catalogList > .catalog-row:nth-child(6) { animation-delay: 200ms; }
+.view.active #histList > .receipt-box:nth-child(n+7),
+.view.active #stockList > .stock-sku-card:nth-child(n+7),
+.view.active #posGrid > .pos-item:nth-child(n+7),
+.view.active #catalogList > .catalog-row:nth-child(n+7) { animation-delay: 220ms; }
+
+/* Stretchy spring bottom nav glow bar & active icon lift */
+#navGlowBar {
+  transition: transform 0.38s var(--ease-spring), width 0.32s var(--ease-out-expo), opacity 0.2s ease;
+}
+.nav-btn .ico {
+  transition: transform 0.3s var(--ease-spring), color 0.2s ease;
+}
+.nav-btn.active .ico {
+  transform: translateY(-3px) scale(1.16);
+}
+.nav-btn:active .ico {
+  transform: scale(0.88);
+}
+
+/* Tactile spring press feedback on interactive surfaces */
+.btn-main:active,
+.btn-quick-cash:active,
+.btn-finish-order:active,
+.btn-toolbar-act:active,
+.btn-mini:active,
+.pos-item:active,
+.dash-stat-box:active,
+.settings-menu-tile:active,
+.cat-chip:active,
+.hist-seg-btn:active,
+.oled-key:active,
+.skp-key:active,
+.skp-tool-btn:active,
+.pin-key:active,
+.receipt-act-btn:active,
+.dev-contact-pill:active,
+.note-check-btn:active,
+.note-pin-btn:active,
+.note-compose-pin:active {
+  transform: scale(0.95);
+  transition-duration: 0.08s;
+}
+.nav-fab-btn:active {
+  transform: translateY(-10px) scale(0.92);
+  transition-duration: 0.08s;
+}
+
+/* Subtle lift on hover for desktop pointers */
+@media (hover: hover) {
+  .pos-item:hover,
+  .dash-stat-box:hover,
+  .settings-menu-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-quick-cash:hover,
+  .btn-finish-order:hover,
+  .btn-main:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Crisp tap ripple effect (GPU-only) */
+.has-ripple {
+  position: relative;
+  overflow: hidden;
+}
+@keyframes tapRippleWave {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.3; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.tap-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  z-index: 2;
+  animation: tapRippleWave 0.52s var(--ease-out-expo) forwards;
+}
+
+/* Enhanced celebratory pops & cart row entrance */
+@keyframes microPopSpring {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16); }
+  72% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@keyframes kpiValuePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes cartRowEnterRich {
+  0% { opacity: 0; transform: translate3d(-14px, 0, 0) scale(0.96); }
+  65% { opacity: 1; transform: translate3d(2px, 0, 0) scale(1.01); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.pay-bar-total.total-pop,
+.nav-cart-badge.badge-pop,
+.header-ctx-pill.pill-bump,
+.note-check-btn.checked,
+.note-pin-btn.pin-pop,
+.note-compose-pin.pin-pop {
+  animation: microPopSpring 0.36s var(--ease-spring);
+}
+.kpi-roll-pop {
+  animation: kpiValuePop 0.38s var(--ease-spring);
+}
+.order-item-card.cart-row-new {
+  animation: cartRowEnterRich 0.34s var(--ease-spring) both;
+}
+
+/* Smooth animated progress & reconciliation bars */
+.rank-bar-fill,
+.target-bar-fill,
+.st-bar-matched,
+.st-bar-diff,
+.mix-seg,
+#stBarMatched,
+#stBarDiff {
+  transition: width 0.65s var(--ease-out-expo);
+}
+
+/* Celebratory checkout success pill + expanding emerald ring */
+@keyframes savedRingPulse {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.65; }
+  100% { transform: translate(-50%, -50%) scale(1.45, 2.05); opacity: 0; }
+}
+.saved-confirm-pill {
+  animation: smoothSavedPill 0.92s var(--ease-spring) forwards;
+}
+.saved-confirm-pill::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  border: 2px solid #34d399;
+  pointer-events: none;
+  animation: savedRingPulse 0.68s var(--ease-out-expo) 0.06s forwards;
+}
+
+/* Spring modal & keypad entrance */
+.confirm-overlay {
+  transition: opacity 0.22s ease, backdrop-filter 0.22s ease;
+}
+.confirm-overlay.open .confirm-dialog {
+  animation: modalSpringIn 0.3s var(--ease-spring) both;
+}
+@keyframes modalSpringIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+#stockKeypadSheet {
+  transition: transform 0.32s var(--ease-out-expo), opacity 0.24s ease;
+}
+
+/* Toast spring drop */
+#toast {
+  animation: toastSpringDrop 0.38s var(--ease-spring) both;
+}
+
+/* Calculator evaluation pop */
+@keyframes calcEvalPop {
+  0% { opacity: 0.35; transform: translate3d(0, 10px, 0) scale(0.92); }
+  65% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.04); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.oled-preview-text.is-final {
+  animation: calcEvalPop 0.3s var(--ease-spring) both;
+}
+.oled-expr-text {
+  transition: transform 0.24s var(--ease-out-expo), opacity 0.2s ease, color 0.2s ease;
+}
+
+/* PIN wrong-entry horizontal shake */
+@keyframes pinShakeX {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+.pin-dots.pin-shake {
+  animation: pinShakeX 0.42s ease;
+}
+
+/* Backup reminder smooth slide */
+.dash-backup-reminder.show {
+  animation: rowFadeSlide 0.32s var(--ease-spring) both;
+}
+
+/* Strict reduced-motion override for everything above */
+body.reduce-motion .tap-ripple {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-ripple { display: none !important; }
+  .view.active > *,
+  .view.active .dash-stat-grid > *,
+  .view.active .settings-menu-grid > *,
+  .view.active #histList > *,
+  .view.active #stockList > *,
+  .view.active #posGrid > *,
+  .view.active #catalogList > * {
+    animation: none !important;
+  }
+}
+body.reduce-motion .view.active > *,
+body.reduce-motion .view.active .dash-stat-grid > *,
+body.reduce-motion .view.active .settings-menu-grid > *,
+body.reduce-motion .view.active #histList > *,
+body.reduce-motion .view.active #stockList > *,
+body.reduce-motion .view.active #posGrid > *,
+body.reduce-motion .view.active #catalogList > * {
+  animation: none !important;
+}
 </style>
 </head>
 <body>
@@ -4827,7 +5225,7 @@ body.dark-mode #stockKeypadSheet {
       <button type="button" class="pin-key" data-pk="9">9</button>
       <button type="button" class="pin-key" data-pk="C" style="font-size:13px; color:var(--muted);">Clear</button>
       <button type="button" class="pin-key" data-pk="0">0</button>
-      <button type="button" class="pin-key" data-pk="B" style="font-size:14px; color:var(--muted);">⌫</button>
+      <button type="button" class="pin-key" data-pk="B" style="color:var(--muted);" aria-label="Backspace"><svg class="ui-ico ui-ico-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg></button>
     </div>
   </div>
 </div>
@@ -4840,27 +5238,27 @@ body.dark-mode #stockKeypadSheet {
   <div class="dash-toolbar">
     <div class="date-selector-wrapper">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="dailyReportSelector"></select>
-      <span style="font-size: 9px; color: var(--muted);">▼</span>
+      <select id="dailyReportSelector" aria-label="Filter dashboard by date"></select>
+      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
     </div>
-    <button class="btn-toolbar-act btn-report-trigger" id="btnCopyDailyReport">⎘ Report</button>
-    <button class="btn-toolbar-act btn-exp-trigger" id="btnToggleExpForm">＋ Expense</button>
+    <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyDailyReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Report</span></button>
+    <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnToggleExpForm"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
   </div>
 
   <div id="expenseFormBox" class="exp-drawer-box" style="display:none;">
     <div class="box-head" style="color:var(--red);">Expense</div>
     <div class="exp-quick-cats" id="expQuickCats">
-      <button class="exp-cat-pill active" data-ecat="Transport">Transport</button>
-      <button class="exp-cat-pill" data-ecat="Food">Food</button>
-      <button class="exp-cat-pill" data-ecat="Loading">Loading</button>
-      <button class="exp-cat-pill" data-ecat="Fuel">Fuel</button>
-      <button class="exp-cat-pill" data-ecat="Other">Other</button>
+      <button type="button" class="exp-cat-pill active" data-ecat="Transport">Transport</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Food">Food</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Loading">Loading</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Fuel">Fuel</button>
+      <button type="button" class="exp-cat-pill" data-ecat="Other">Other</button>
     </div>
     <input type="hidden" id="expCategory" value="Transport">
     <div class="row">
       <input id="expAmt" type="number" step="any" min="0" placeholder="0.00" class="f-1">
       <input id="expDesc" type="text" placeholder="Note" class="f-2">
-      <button class="btn-main" id="btnAddExp" style="background:var(--red-grad); box-shadow:none; width:auto; padding:0 14px;">Save</button>
+      <button type="button" class="btn-main" id="btnAddExp" style="background:var(--red-grad); box-shadow:none; width:auto; padding:0 14px;">Save</button>
     </div>
   </div>
 
@@ -4868,7 +5266,7 @@ body.dark-mode #stockKeypadSheet {
     <span id="dashBackupReminderText">Backup overdue</span>
     <div class="backup-reminder-actions">
       <button type="button" class="btn-mini b-pay" id="btnDashQuickBackup" style="height:24px; padding:0 9px; font-size:10px;">Backup Now</button>
-      <button type="button" class="btn-mini b-del" id="btnDismissBackupReminder" aria-label="Dismiss reminder" style="height:24px; padding:0 7px; font-size:10px;">✕</button>
+      <button type="button" class="btn-mini b-del" id="btnDismissBackupReminder" aria-label="Dismiss reminder" style="height:24px; padding:0 7px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
     </div>
   </div>
 
@@ -4978,7 +5376,7 @@ body.dark-mode #stockKeypadSheet {
         <span class="dash-sec-title">Top Products</span>
         <span class="dash-sec-badge" id="movedTotalSkuBadge">0</span>
       </div>
-      <button class="btn-mini b-edit" id="btnToggleTopProducts" style="display:none; height:21px; padding:0 8px; font-size:10px;">Show All ▼</button>
+      <button type="button" class="btn-mini b-edit" id="btnToggleTopProducts" style="display:none; height:21px; padding:0 8px; font-size:10px;"><span>Show All</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
     </div>
     <div class="dash-rank-list" id="dashTopProductsList"></div>
   </div>
@@ -4986,7 +5384,7 @@ body.dark-mode #stockKeypadSheet {
   <div class="dash-section-card">
     <div class="dash-sec-head">
       <span class="dash-sec-title">Unpaid Shops</span>
-      <button class="btn-mini b-edit" id="btnDashGoCreditHist" style="height:21px; padding:0 7px; font-size:10px;">Settle →</button>
+      <button type="button" class="btn-mini b-edit" id="btnDashGoCreditHist" style="height:21px; padding:0 7px; font-size:10px;"><span>Settle</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
     </div>
     <div class="dash-rank-list" id="dashDebtShopsList"></div>
   </div>
@@ -4998,7 +5396,7 @@ body.dark-mode #stockKeypadSheet {
     </div>
     <div class="dash-note-form">
       <input id="inpDailyNote" type="text" placeholder="Write a note or reminder..." class="f-1">
-      <button type="button" class="note-compose-pin" id="btnNotePin" title="Pin across days" aria-label="Pin reminder">📌</button>
+      <button type="button" class="note-compose-pin" id="btnNotePin" title="Pin across days" aria-label="Pin reminder"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"></path></svg></button>
       <button type="button" class="note-add-btn" id="btnAddDailyNote">Add</button>
     </div>
     <div class="note-filter-bar" id="noteFilterBar">
@@ -5020,10 +5418,10 @@ body.dark-mode #stockKeypadSheet {
   <div class="dash-toolbar">
     <div class="date-selector-wrapper">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="histDateSelector"></select>
-      <span style="font-size: 9px; color: var(--muted);">▼</span>
+      <select id="histDateSelector" aria-label="Filter history by date"></select>
+      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
     </div>
-    <button class="btn-toolbar-act btn-exp-trigger" id="btnHistNewExp">＋ Expense</button>
+    <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnHistNewExp"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
   </div>
 
   <div class="hist-Context-strip">
@@ -5043,17 +5441,17 @@ body.dark-mode #stockKeypadSheet {
 
   <div class="dash-filter-controls">
     <div class="hist-seg-track" id="histFilterBar">
-      <button class="hist-seg-btn active" data-hf="all">All <span class="seg-cnt" id="cntAll">0</span></button>
-      <button class="hist-seg-btn" data-hf="paid">Paid <span class="seg-cnt" id="cntPaid">0</span></button>
-      <button class="hist-seg-btn" data-hf="bank">Bank <span class="seg-cnt" id="cntBank">0</span></button>
-      <button class="hist-seg-btn" data-hf="credit">Debt <span class="seg-cnt" id="cntCredit">0</span></button>
-      <button class="hist-seg-btn" data-hf="expenses">Exp <span class="seg-cnt" id="cntExp">0</span></button>
+      <button type="button" class="hist-seg-btn active" data-hf="all">All <span class="seg-cnt" id="cntAll">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="paid">Paid <span class="seg-cnt" id="cntPaid">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="bank">Bank <span class="seg-cnt" id="cntBank">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="credit">Debt <span class="seg-cnt" id="cntCredit">0</span></button>
+      <button type="button" class="hist-seg-btn" data-hf="expenses">Exp <span class="seg-cnt" id="cntExp">0</span></button>
     </div>
 
     <div class="hist-search-wrap">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <input id="inpHistSearch" type="text" placeholder="Search shop, item, or ref...">
-      <button class="btn-mini b-del" id="btnClearHistSearch" style="display:none; height:21px; padding:0 6px;">✕</button>
+      <button type="button" class="btn-mini b-del" id="btnClearHistSearch" aria-label="Clear history search" style="display:none; height:21px; padding:0 6px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
     </div>
   </div>
 
@@ -5071,11 +5469,11 @@ body.dark-mode #stockKeypadSheet {
   <div class="dash-toolbar">
     <div class="date-selector-wrapper">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="stockDateSelector"></select>
-      <span style="font-size: 9px; color: var(--muted);">▼</span>
+      <select id="stockDateSelector" aria-label="Select stock reconciliation date"></select>
+      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
     </div>
-    <button class="btn-toolbar-act btn-report-trigger" id="btnPullYesterdayRet">↺ Y.Ret</button>
-    <button class="btn-toolbar-act btn-report-trigger" id="btnCopyStockReport">⎘ Copy</button>
+    <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnPullYesterdayRet"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg><span>Y.Ret</span></button>
+    <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyStockReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy</span></button>
   </div>
 
   <div class="stock-hero-card">
@@ -5125,11 +5523,11 @@ body.dark-mode #stockKeypadSheet {
     </div>
 
     <div class="row" style="margin-top:10px; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-      <button class="btn-mini b-pay" id="btnAddShortsToCart" style="height:26px; padding:0 10px; display:none;">＋ Short → Cart</button>
+      <button type="button" class="btn-mini b-pay" id="btnAddShortsToCart" style="height:26px; padding:0 10px; display:none;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Short</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span>Cart</span></button>
       <div class="row-auto" style="margin-left:auto;">
-        <button class="btn-mini b-pay" id="btnExportStockExcel" style="height:26px; padding:0 10px;">⇩ Excel</button>
-        <button class="btn-mini b-edit" id="btnAutoFillTodayRet" style="height:26px; padding:0 10px;">Auto T.Ret</button>
-        <button class="btn-mini b-del" id="btnResetDayStock" style="height:26px; padding:0 10px;">Reset Day</button>
+        <button type="button" class="btn-mini b-pay" id="btnExportStockExcel" style="height:26px; padding:0 10px;"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Excel</span></button>
+        <button type="button" class="btn-mini b-edit" id="btnAutoFillTodayRet" style="height:26px; padding:0 10px;">Auto T.Ret</button>
+        <button type="button" class="btn-mini b-del" id="btnResetDayStock" style="height:26px; padding:0 10px;">Reset Day</button>
       </div>
     </div>
   </div>
@@ -5141,16 +5539,16 @@ body.dark-mode #stockKeypadSheet {
   </div>
 
   <div class="stock-filter-bar" id="stockFilterBar">
-    <button class="hist-seg-btn active" data-sf="all">All <span class="seg-cnt" id="stCntAll">0</span></button>
-    <button class="hist-seg-btn" data-sf="active">Active <span class="seg-cnt" id="stCntActive">0</span></button>
-    <button class="hist-seg-btn" data-sf="diff">Diff <span class="seg-cnt" id="stCntDiff">0</span></button>
-    <button class="hist-seg-btn" data-sf="matched">OK <span class="seg-cnt" id="stCntOk">0</span></button>
+    <button type="button" class="hist-seg-btn active" data-sf="all">All <span class="seg-cnt" id="stCntAll">0</span></button>
+    <button type="button" class="hist-seg-btn" data-sf="active">Active <span class="seg-cnt" id="stCntActive">0</span></button>
+    <button type="button" class="hist-seg-btn" data-sf="diff">Diff <span class="seg-cnt" id="stCntDiff">0</span></button>
+    <button type="button" class="hist-seg-btn" data-sf="matched">OK <span class="seg-cnt" id="stCntOk">0</span></button>
   </div>
 
   <div class="hist-search-wrap" style="margin-bottom:10px; height:36px;">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
     <input id="inpStockSearch" type="text" placeholder="Filter stock...">
-    <button class="btn-mini b-del" id="btnClearStockSearch" style="display:none; height:22px; padding:0 7px;">✕</button>
+    <button type="button" class="btn-mini b-del" id="btnClearStockSearch" aria-label="Clear stock search" style="display:none; height:22px; padding:0 7px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
   </div>
 
   <div id="stockSkuList"></div>
@@ -5162,14 +5560,14 @@ body.dark-mode #stockKeypadSheet {
 <main id="view-pos" class="view">
   <div class="pos-cmd-bar" id="posCmdBar">
     <div class="cmd-default-view" id="cmdDefaultView">
-      <button class="cmd-morph-btn cmd-btn-search" id="btnOpenSearch" aria-label="Search Products">
+      <button type="button" class="cmd-morph-btn cmd-btn-search" id="btnOpenSearch" aria-label="Search Products">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       </button>
       <div class="category-chips" id="categoryChips">
         <span class="cat-chip active" data-cat="all">All</span>
       </div>
-      <button type="button" class="pos-layout-btn" id="posLayoutToggle" title="Switch Cards / List" aria-label="Switch Cards or List view">☰</button>
-      <button class="cmd-morph-btn cmd-btn-custom" id="btnOpenCustom">＋</button>
+      <button type="button" class="pos-layout-btn" id="posLayoutToggle" title="Switch Cards / List" aria-label="Switch Cards or List view"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
+      <button type="button" class="cmd-morph-btn cmd-btn-custom" id="btnOpenCustom" aria-label="Add custom item"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
     </div>
 
     <div class="cmd-search-view" id="cmdSearchView">
@@ -5177,15 +5575,15 @@ body.dark-mode #stockKeypadSheet {
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         <input id="inpFilter" type="text" placeholder="Filter...">
       </div>
-      <button class="cmd-close-btn" id="btnCloseSearch">✕</button>
+      <button type="button" class="cmd-close-btn" id="btnCloseSearch" aria-label="Close search"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
     </div>
 
     <div class="cmd-custom-view" id="cmdCustomView">
       <input id="cusName" type="text" placeholder="Item" style="flex: 2 1 0%; min-width: 0;">
       <input id="cusPrice" type="number" step="any" min="0" placeholder="Price" style="flex: 1.2 1 0%; min-width: 0;">
       <input id="cusQty" type="number" step="any" min="0.01" value="1" placeholder="Qty" style="width: 44px; flex: 0 0 44px; text-align: center;">
-      <button class="cmd-custom-add-btn" id="btnAddCustom">Add</button>
-      <button class="cmd-close-btn" id="btnCloseCustom">✕</button>
+      <button type="button" class="cmd-custom-add-btn" id="btnAddCustom">Add</button>
+      <button type="button" class="cmd-close-btn" id="btnCloseCustom" aria-label="Close custom item"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
     </div>
   </div>
 
@@ -5202,27 +5600,27 @@ body.dark-mode #stockKeypadSheet {
         <button type="button" class="uni-seg-btn" data-unit="pc">PS</button>
         <button type="button" class="uni-seg-btn" data-unit="doz">DOZ</button>
       </div>
-      <button class="uni-unit-btn" id="btnUniUnitCycle" style="display:none;">CS</button>
+      <button type="button" class="uni-unit-btn" id="btnUniUnitCycle" style="display:none;">CS</button>
     </div>
     <div class="uni-thumb-row">
       <div class="uni-qty-box">
         <span class="uni-qty-lbl" id="uniQtyLbl">cs.ps</span>
         <input type="text" inputmode="decimal" class="uni-qty-input" id="inpUniQty" value="0" placeholder="0" aria-label="Quantity in cs.ps">
-        <button type="button" class="uni-zero-btn" id="btnUniZero" aria-label="Clear quantity">✕</button>
+        <button type="button" class="uni-zero-btn" id="btnUniZero" aria-label="Clear quantity"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <div class="uni-right-cluster">
-        <button class="uni-step-btn b-m5" id="btnUniM5">−5</button>
-        <button class="uni-step-btn b-m1" id="btnUniMinus">−</button>
-        <button class="uni-step-btn b-p5" id="btnUniP5">+5</button>
-        <button class="uni-step-btn b-p1" id="btnUniPlus">+</button>
+        <button type="button" class="uni-step-btn b-m5" id="btnUniM5">−5</button>
+        <button type="button" class="uni-step-btn b-m1" id="btnUniMinus">−</button>
+        <button type="button" class="uni-step-btn b-p5" id="btnUniP5">+5</button>
+        <button type="button" class="uni-step-btn b-p1" id="btnUniPlus">+</button>
       </div>
     </div>
   </div>
 
   <div class="order-container">
     <div class="edit-mode-banner" id="editModeBanner">
-      <span id="editModeBannerText">✎ Editing</span>
-      <button class="btn-mini b-del" id="btnCancelEditOrder" style="height:20px; padding:0 6px; font-size:9.5px;">Cancel</button>
+      <span id="editModeBannerText" style="display:inline-flex; align-items:center; gap:5px;"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg><span>Editing</span></span>
+      <button type="button" class="btn-mini b-del" id="btnCancelEditOrder" style="height:20px; padding:0 6px; font-size:9.5px;">Cancel</button>
     </div>
     <div class="order-head-bar">
       <div class="order-title-group">
@@ -5230,7 +5628,7 @@ body.dark-mode #stockKeypadSheet {
         <div class="order-unit-pills" id="orderUnitPills"></div>
       </div>
       <div class="row-auto">
-        <button class="btn-expand-order" id="btnToggleExpandOrder" aria-label="Expand Cart">
+        <button type="button" class="btn-expand-order" id="btnToggleExpandOrder" aria-label="Expand Cart">
           <svg id="icoExpandOrder" viewBox="0 0 24 24">
             <polyline points="15 3 21 3 21 9"></polyline>
             <polyline points="9 21 3 21 3 15"></polyline>
@@ -5238,7 +5636,7 @@ body.dark-mode #stockKeypadSheet {
             <line x1="3" y1="21" x2="10" y2="14"></line>
           </svg>
         </button>
-        <button class="btn-mini b-del" id="btnClearOrder">Clear</button>
+        <button type="button" class="btn-mini b-del" id="btnClearOrder">Clear</button>
       </div>
     </div>
     <div id="receiptList" class="order-scroll-area"></div>
@@ -5256,16 +5654,16 @@ body.dark-mode #stockKeypadSheet {
         </div>
       </div>
       <div class="row-auto">
-        <button class="btn-quick-cash" id="btnQuickCashSave">✓ Cash</button>
-        <div class="pay-toggle-pill" id="lblPayToggleBtn">Split / Debt ▲</div>
+        <button type="button" class="btn-quick-cash" id="btnQuickCashSave"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Cash</span></button>
+        <div class="pay-toggle-pill" id="lblPayToggleBtn"><span>Split / Debt</span><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></div>
       </div>
     </div>
 
     <div class="pay-Drawer-body">
       <div class="pay-input-capsule">
         <input id="payAmountInput" type="number" step="any" min="0" placeholder="0.00" class="f-1">
-        <button class="btn-split-pay b-pay" id="btnAddCashPay">+ Cash</button>
-        <button class="btn-split-pay b-edit" id="btnAddTransPay">+ Bank</button>
+        <button type="button" class="btn-split-pay b-pay" id="btnAddCashPay">+ Cash</button>
+        <button type="button" class="btn-split-pay b-edit" id="btnAddTransPay">+ Bank</button>
       </div>
 
       <div id="paymentEntriesList" style="display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:7px;"></div>
@@ -5295,7 +5693,7 @@ body.dark-mode #stockKeypadSheet {
       <div id="shopSuggestBar" class="shop-suggest-bar" aria-label="Previous shops"></div>
       <div class="pay-save-bar">
         <input id="inpShop" type="text" autocomplete="off" placeholder="Shop" class="f-1">
-        <button class="btn-finish-order" id="btnSaveOrder">✓ Save</button>
+        <button type="button" class="btn-finish-order" id="btnSaveOrder"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Save</span></button>
       </div>
     </div>
   </div>
@@ -5308,7 +5706,7 @@ body.dark-mode #stockKeypadSheet {
   <div class="box" id="skuFormBox">
     <div class="box-head">
       <span id="lblSkuForm">Product</span>
-      <button class="btn-mini b-del" id="btnCancelSkuEdit" style="display:none; height:21px; padding:0 7px; font-size:9.5px;">Cancel</button>
+      <button type="button" class="btn-mini b-del" id="btnCancelSkuEdit" style="display:none; height:21px; padding:0 7px; font-size:9.5px;">Cancel</button>
     </div>
     <input type="hidden" id="editSkuId" value="">
     <datalist id="catListSuggestions"></datalist>
@@ -5319,7 +5717,7 @@ body.dark-mode #stockKeypadSheet {
     <div class="row">
       <div class="f-2"><input id="skuPrice" type="number" step="any" min="0" placeholder="Pc Price"></div>
       <div class="f-1"><input id="skuPack" type="number" step="1" min="1" value="24" placeholder="Pack"></div>
-      <button class="btn-main" id="btnSaveSku" style="width:auto; padding:0 15px;">Save</button>
+      <button type="button" class="btn-main" id="btnSaveSku" style="width:auto; padding:0 15px;">Save</button>
     </div>
   </div>
 
@@ -5331,7 +5729,7 @@ body.dark-mode #stockKeypadSheet {
     <div class="hist-search-wrap" style="margin-bottom:7px; background:var(--card-bg);">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <input id="inpCatalogSearch" type="text" placeholder="Filter...">
-      <button class="btn-mini b-del" id="btnClearCatalogSearch" style="display:none; height:21px; padding:0 6px;">✕</button>
+      <button type="button" class="btn-mini b-del" id="btnClearCatalogSearch" aria-label="Clear catalog search" style="display:none; height:21px; padding:0 6px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
     </div>
     <div id="catalogList" style="max-height: 44vh; overflow-y: auto;"></div>
   </div>
@@ -5339,20 +5737,20 @@ body.dark-mode #stockKeypadSheet {
   <div class="box">
     <div class="box-head">
       <span>Backup</span>
-      <span id="backupHealthLbl" style="color:var(--green);">✓ Protected</span>
+      <span id="backupHealthLbl" style="color:var(--green); display:inline-flex; align-items:center; gap:4px;"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Protected</span></span>
     </div>
     <div class="safety-status-bar" id="safetyStatusBar">
       <span id="lblLastSavedInfo">Active</span>
-      <button class="btn-mini b-pay" id="btnUndoRecovery" style="display:none; height:21px; padding:0 7px; font-size:9.5px;">↺ Undo</button>
+      <button type="button" class="btn-mini b-pay" id="btnUndoRecovery" style="display:none; height:21px; padding:0 7px; font-size:9.5px;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg><span>Undo</span></button>
     </div>
     <div class="row" style="margin-bottom:7px;">
-      <button class="btn-main f-1" id="btnDownloadFile">Download</button>
-      <button class="btn-main f-1" id="btnOpenFile" style="background:var(--text); box-shadow:none;">Restore</button>
+      <button type="button" class="btn-main f-1" id="btnDownloadFile">Download</button>
+      <button type="button" class="btn-main f-1" id="btnOpenFile" style="background:var(--text); box-shadow:none;">Restore</button>
       <input type="file" id="inpBackupFile" accept=".json,application/json,.txt" style="display:none;">
     </div>
     <div class="row">
-      <button class="btn-mini b-edit f-1" id="btnExportText" style="height:30px;">Copy JSON</button>
-      <button class="btn-mini b-pay f-1" id="btnImportText" style="height:30px;">Paste JSON</button>
+      <button type="button" class="btn-mini b-edit f-1" id="btnExportText" style="height:30px;">Copy JSON</button>
+      <button type="button" class="btn-mini b-pay f-1" id="btnImportText" style="height:30px;">Paste JSON</button>
     </div>
     <div class="self-test-row">
       <span class="self-test-lbl" id="selfTestResultLbl">Integrity checks ready</span>
@@ -5360,12 +5758,12 @@ body.dark-mode #stockKeypadSheet {
     </div>
 
     <div id="exportTextBox" style="display:none; margin-top:8px;">
-      <textarea id="outBackupText" readonly onclick="this.focus();this.select();"></textarea>
+      <textarea id="outBackupText" readonly onclick="this.focus();this.select();" aria-label="Exported JSON backup text"></textarea>
     </div>
     <div id="importTextBox" style="display:none; margin-top:8px;">
       <div style="display:flex; gap:6px; margin-bottom:6px;">
-        <button class="btn-mini b-edit f-1" id="btnRestoreModeMerge" style="height:26px;">Merge</button>
-        <button class="btn-mini b-del f-1" id="btnRestoreModeReplace" style="height:26px;">Replace</button>
+        <button type="button" class="btn-mini b-edit f-1" id="btnRestoreModeMerge" style="height:26px;">Merge</button>
+        <button type="button" class="btn-mini b-del f-1" id="btnRestoreModeReplace" style="height:26px;">Replace</button>
       </div>
       <textarea id="inpRestoreText" placeholder="JSON..."></textarea>
     </div>
@@ -5379,7 +5777,7 @@ body.dark-mode #stockKeypadSheet {
   <div class="oled-calc-shell">
     <div class="oled-top-icons">
       <div class="oled-left-icons">
-        <button class="oled-ico-btn" id="btnOledHistory" aria-label="Calculator History">
+        <button type="button" class="oled-ico-btn" id="btnOledHistory" aria-label="Calculator History">
           <svg viewBox="0 0 24 24">
             <path d="M3 12a9 9 0 1 0 3-6.7"></path>
             <polyline points="3 3 3 8 8 8"></polyline>
@@ -5387,7 +5785,7 @@ body.dark-mode #stockKeypadSheet {
           </svg>
         </button>
 
-        <button class="oled-ico-btn" id="btnOledUndo" aria-label="Undo Edit" title="Undo" disabled>
+        <button type="button" class="oled-ico-btn" id="btnOledUndo" aria-label="Undo Edit" title="Undo" disabled>
           <svg viewBox="0 0 24 24">
             <path d="M9 14 4 9l5-5"></path>
             <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
@@ -5400,7 +5798,7 @@ body.dark-mode #stockKeypadSheet {
     <div class="oled-drawer" id="oledHistDrawer">
       <div class="oled-drawer-head">
         <span>Tape</span>
-        <button class="btn-mini b-del" id="btnClearTape" style="height:21px; padding:0 7px; font-size:9.5px;">Clear</button>
+        <button type="button" class="btn-mini b-del" id="btnClearTape" style="height:21px; padding:0 7px; font-size:9.5px;">Clear</button>
       </div>
       <div class="oled-tape-list" id="calcTapeStrip"></div>
     </div>
@@ -5411,36 +5809,36 @@ body.dark-mode #stockKeypadSheet {
     </div>
 
     <div class="oled-keypad" id="padKeys">
-      <button class="oled-key" data-k="C">C</button>
-      <button class="oled-key" data-k="BKS" aria-label="Backspace">
+      <button type="button" class="oled-key" data-k="C">C</button>
+      <button type="button" class="oled-key" data-k="BKS" aria-label="Backspace">
         <svg viewBox="0 0 24 24">
           <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
           <line x1="18" y1="9" x2="12" y2="15"></line>
           <line x1="12" y1="9" x2="18" y2="15"></line>
         </svg>
       </button>
-      <button class="oled-key" data-k="%">%</button>
-      <button class="oled-key op-light" data-k="/">÷</button>
+      <button type="button" class="oled-key" data-k="%">%</button>
+      <button type="button" class="oled-key op-light" data-k="/">÷</button>
 
-      <button class="oled-key" data-k="7">7</button>
-      <button class="oled-key" data-k="8">8</button>
-      <button class="oled-key" data-k="9">9</button>
-      <button class="oled-key op-light" data-k="*">×</button>
+      <button type="button" class="oled-key" data-k="7">7</button>
+      <button type="button" class="oled-key" data-k="8">8</button>
+      <button type="button" class="oled-key" data-k="9">9</button>
+      <button type="button" class="oled-key op-light" data-k="*">×</button>
 
-      <button class="oled-key" data-k="4">4</button>
-      <button class="oled-key" data-k="5">5</button>
-      <button class="oled-key" data-k="6">6</button>
-      <button class="oled-key op-light" data-k="-">−</button>
+      <button type="button" class="oled-key" data-k="4">4</button>
+      <button type="button" class="oled-key" data-k="5">5</button>
+      <button type="button" class="oled-key" data-k="6">6</button>
+      <button type="button" class="oled-key op-light" data-k="-">−</button>
 
-      <button class="oled-key" data-k="1">1</button>
-      <button class="oled-key" data-k="2">2</button>
-      <button class="oled-key" data-k="3">3</button>
-      <button class="oled-key op-light" data-k="+">+</button>
+      <button type="button" class="oled-key" data-k="1">1</button>
+      <button type="button" class="oled-key" data-k="2">2</button>
+      <button type="button" class="oled-key" data-k="3">3</button>
+      <button type="button" class="oled-key op-light" data-k="+">+</button>
 
-      <button class="oled-key" data-k="()">()</button>
-      <button class="oled-key" data-k="0">0</button>
-      <button class="oled-key" data-k=".">.</button>
-      <button class="oled-key eq-charcoal" data-k="=">=</button>
+      <button type="button" class="oled-key" data-k="()">()</button>
+      <button type="button" class="oled-key" data-k="0">0</button>
+      <button type="button" class="oled-key" data-k=".">.</button>
+      <button type="button" class="oled-key eq-charcoal" data-k="=">=</button>
     </div>
   </div>
 </main>
@@ -5573,7 +5971,7 @@ body.dark-mode #stockKeypadSheet {
         <span class="setting-row-sub">Block credit orders without a shop name</span>
       </div>
       <label class="adv-switch">
-        <input type="checkbox" id="chkRequireShopDebt" checked>
+        <input type="checkbox" id="chkRequireShopDebt" checked aria-label="Require shop name for debt orders">
         <span class="adv-switch-track"></span>
       </label>
     </div>
@@ -5584,7 +5982,7 @@ body.dark-mode #stockKeypadSheet {
         <span class="setting-row-sub">Pre-fill Y. Return on new Stock days</span>
       </div>
       <label class="adv-switch">
-        <input type="checkbox" id="chkAutoPullYRet" checked>
+        <input type="checkbox" id="chkAutoPullYRet" checked aria-label="Auto-pull yesterday's return">
         <span class="adv-switch-track"></span>
       </label>
     </div>
@@ -5646,7 +6044,7 @@ body.dark-mode #stockKeypadSheet {
         <span class="setting-row-sub">Subtle vibration on taps &amp; saves</span>
       </div>
       <label class="adv-switch">
-        <input type="checkbox" id="chkSettingHaptics" checked>
+        <input type="checkbox" id="chkSettingHaptics" checked aria-label="Enable haptic feedback">
         <span class="adv-switch-track"></span>
       </label>
     </div>
@@ -5657,7 +6055,7 @@ body.dark-mode #stockKeypadSheet {
         <span class="setting-row-sub">Instant transitions for older phones</span>
       </div>
       <label class="adv-switch">
-        <input type="checkbox" id="chkSettingReduceMotion">
+        <input type="checkbox" id="chkSettingReduceMotion" aria-label="Reduce animations">
         <span class="adv-switch-track"></span>
       </label>
     </div>
@@ -5755,8 +6153,8 @@ body.dark-mode #stockKeypadSheet {
         Built from real daily field-sales workflows to make carton/piece tracking, shop credit management, and end-of-day stock reconciliation fast, reliable, and comfortable on mobile.
       </div>
       <div class="dev-contact-row">
-        <button type="button" class="dev-contact-pill" id="btnCopyDevEmail">✉ Muhex07@gmail.com</button>
-        <button type="button" class="dev-contact-pill" id="btnCopyDevPhone">☎ +251 90 956 5685</button>
+        <button type="button" class="dev-contact-pill" id="btnCopyDevEmail"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Muhex07@gmail.com</span></button>
+        <button type="button" class="dev-contact-pill" id="btnCopyDevPhone"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>+251 90 956 5685</span></button>
       </div>
     </div>
   </div>
@@ -5768,7 +6166,7 @@ body.dark-mode #stockKeypadSheet {
 <div class="bottom-nav-wrap">
   <nav class="bottom-nav" id="bottomNav">
     <span id="navGlowBar" aria-hidden="true"></span>
-    <button class="nav-btn active" data-tab="dashboard">
+    <button type="button" class="nav-btn active" data-tab="dashboard">
       <span class="ico">
         <svg viewBox="0 0 24 24">
           <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
@@ -5780,7 +6178,7 @@ body.dark-mode #stockKeypadSheet {
       <span class="nav-lbl">Dash</span>
     </button>
 
-    <button class="nav-btn" data-tab="history">
+    <button type="button" class="nav-btn" data-tab="history">
       <span class="ico">
         <svg viewBox="0 0 24 24">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -5792,7 +6190,7 @@ body.dark-mode #stockKeypadSheet {
       <span class="nav-lbl">History</span>
     </button>
 
-    <button class="nav-btn" data-tab="stock">
+    <button type="button" class="nav-btn" data-tab="stock">
       <span class="ico">
         <svg viewBox="0 0 24 24">
           <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 13v5a2 2 0 0 1-2 2h-1"></path>
@@ -5806,7 +6204,7 @@ body.dark-mode #stockKeypadSheet {
     <div class="nav-center-slot">
       <div class="nav-fab-wrap">
         <span class="nav-cart-badge" id="navCartBadge">0</span>
-        <button class="nav-fab-btn" id="btnCenterAction" aria-label="Open POS">
+        <button type="button" class="nav-fab-btn" id="btnCenterAction" aria-label="Open POS">
           <svg viewBox="0 0 24 24">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -5816,7 +6214,7 @@ body.dark-mode #stockKeypadSheet {
       </div>
     </div>
 
-    <button class="nav-btn" data-tab="products">
+    <button type="button" class="nav-btn" data-tab="products">
       <span class="ico">
         <svg viewBox="0 0 24 24">
           <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
@@ -5828,7 +6226,7 @@ body.dark-mode #stockKeypadSheet {
       <span class="nav-lbl">Catalog</span>
     </button>
 
-    <button class="nav-btn" data-tab="calc">
+    <button type="button" class="nav-btn" data-tab="calc">
       <span class="ico">
         <svg viewBox="0 0 24 24">
           <rect x="5" y="3" width="14" height="18" rx="3"></rect>
@@ -5844,7 +6242,7 @@ body.dark-mode #stockKeypadSheet {
       <span class="nav-lbl">Calc</span>
     </button>
 
-    <button class="nav-btn" data-tab="settings">
+    <button type="button" class="nav-btn" data-tab="settings">
       <span class="ico">
         <svg viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="3"></circle>
@@ -6019,17 +6417,52 @@ body.dark-mode #stockKeypadSheet {
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  var PHONE_CALL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
+  var UI_ICONS = {
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>',
+    plus: '<line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>',
+    x: '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>',
+    check: '<polyline points="20 6 9 17 4 12"></polyline>',
+    alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>',
+    undo: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>',
+    chevDown: '<polyline points="6 9 12 15 18 9"></polyline>',
+    chevUp: '<polyline points="18 15 12 9 6 15"></polyline>',
+    arrowRight: '<line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>',
+    arrowUp: '<line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline>',
+    arrowDown: '<line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline>',
+    pin: '<path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"></path>',
+    edit: '<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>',
+    backspace: '<path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line>',
+    keyboard: '<rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>',
+    list: '<line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
+    swap: '<polyline points="17 2 21 6 17 10"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 22 3 18 7 14"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>',
+    grip: '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>'
+  };
+  function uiIcon(name, cls) {
+    var body = UI_ICONS[name] || "";
+    return '<svg class="ui-ico' + (cls ? (" " + cls) : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + body + '</svg>';
+  }
+  var PHONE_CALL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' + UI_ICONS.phone + '</svg>';
 
   function extractPhoneFromShop(shopName) {
     var str = String(shopName || "");
-    var m = str.match(/(?:\+)?\d(?:(?:[\s\-]|\s*\(\s*|\s*\)\s*)?\d){6,14}/);
-    if (!m) return null;
-    var raw = m[0].trim();
-    var hasPlus = raw.charAt(0) === "+";
-    var digits = raw.replace(/\D/g, "");
-    if (digits.length < 7 || digits.length > 15) return null;
-    return (hasPlus ? "+" : "") + digits;
+    var re = /(?:\+)?\d(?:(?:[\s\-]|\s*\(\s*|\s*\)\s*)?\d){6,14}/g;
+    var m;
+    while ((m = re.exec(str)) !== null) {
+      var raw = m[0].trim();
+      var start = m.index;
+      var before = str.slice(Math.max(0, start - 10), start);
+      if (/(?:\b(?:tin|inv|id|ref|acc|acct|vat|no)\s*[:#\-]?\s*|#)$/i.test(before)) continue;
+      if (start > 0 && /[a-zA-Z0-9]/.test(str.charAt(start - 1))) continue;
+      var hasPlus = raw.charAt(0) === "+";
+      var digits = raw.replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 15) continue;
+      return (hasPlus ? "+" : "") + digits;
+    }
+    return null;
   }
 
   function formatCategoryLabel(raw) {
@@ -6063,12 +6496,10 @@ body.dark-mode #stockKeypadSheet {
 
   function calcOrderTotals() {
     var grandCents = 0;
-    var units = 0;
     State.cart.forEach(function(c) {
       grandCents += Math.round(round2(c.total) * 100);
-      units += round4(c.qty);
     });
-    return { grand: round2(grandCents / 100), units: round4(units) };
+    return { grand: round2(grandCents / 100) };
   }
 
   function normalizeCartItems(rawItems) {
@@ -6207,45 +6638,52 @@ body.dark-mode #stockKeypadSheet {
         creditCents += Math.round(round2(rec.credit) * 100);
         orderCount++;
         if (round2(rec.credit) <= 0.009) paidCount++;
-        if (round2(rec.transfer) > 0.009) bankCount++;
+        if (recBankCents > 0) bankCount++;
         if (round2(rec.credit) > 0.009) {
           creditCount++;
           var sName = rec.shop || "Walk-in";
-          if (!shopDebts[sName]) shopDebts[sName] = { shop: sName, debt: 0, count: 0 };
-          shopDebts[sName].debt = round2(shopDebts[sName].debt + round2(rec.credit));
+          if (!shopDebts[sName]) shopDebts[sName] = { shop: sName, debtCents: 0, count: 0 };
+          shopDebts[sName].debtCents += Math.round(round2(rec.credit) * 100);
           shopDebts[sName].count++;
         }
         if (Array.isArray(rec.items)) {
           rec.items.forEach(function(ln) {
             var kStr = String(ln.key || "");
             var isCus = kStr.indexOf("cus_") === 0;
-            var baseName = isCus ? ln.name : String(ln.name).replace(/\s*\[(Ctn|Pc|Doz|cs\.ps)\]$/i, "").trim();
+            var baseName = isCus ? String(ln.name) : String(ln.name).replace(/\s*\[(Ctn|Pc|Doz|cs\.ps)\]$/i, "").trim();
             var matchedProd = !isCus ? State.products.find(function(x) { return String(x.id) === kStr.split("_")[0] || x.name.toLowerCase() === baseName.toLowerCase(); }) : null;
             var itemPack = (ln.pack && parseInt(ln.pack, 10) > 0) ? parseInt(ln.pack, 10) : (matchedProd ? Math.max(1, matchedProd.pack || 1) : 1);
-            if (!skuMap[baseName]) skuMap[baseName] = { name: baseName, prodId: matchedProd ? matchedProd.id : null, qty: 0, pcs: 0, pack: itemPack, isCus: isCus, rev: 0 };
+            var mapKey = matchedProd ? ("prod:" + matchedProd.id) : ((isCus ? "cus:" : "del:") + baseName.toLowerCase());
+            var displayName = matchedProd ? matchedProd.name : baseName;
+            if (!skuMap[mapKey]) skuMap[mapKey] = { name: displayName, prodId: matchedProd ? matchedProd.id : null, qty: 0, pcs: 0, pack: itemPack, isCus: isCus, revCents: 0 };
             if (isCus) {
-              skuMap[baseName].qty = round4(skuMap[baseName].qty + round4(ln.qty));
+              skuMap[mapKey].qty = round4(skuMap[mapKey].qty + round4(ln.qty));
               unitTotals.Cus = round4((unitTotals.Cus || 0) + round4(ln.qty));
             } else {
               var pcs = getCartItemPieces(ln, matchedProd);
-              skuMap[baseName].pcs += pcs;
-              skuMap[baseName].qty = parseFloat(piecesToCtnPcInput(skuMap[baseName].pcs, skuMap[baseName].pack)) || 0;
-              var pk = skuMap[baseName].pack;
+              skuMap[mapKey].pcs += pcs;
+              skuMap[mapKey].qty = parseFloat(piecesToCtnPcInput(skuMap[mapKey].pcs, skuMap[mapKey].pack)) || 0;
+              var pk = skuMap[mapKey].pack;
               unitTotals.Ctn = (unitTotals.Ctn || 0) + Math.floor(pcs / pk);
               unitTotals.Pc = (unitTotals.Pc || 0) + (pcs % pk);
             }
-            skuMap[baseName].rev = round2(skuMap[baseName].rev + round2(ln.total));
+            skuMap[mapKey].revCents += Math.round(round2(ln.total) * 100);
           });
         }
         feed.push({ type: "order", time: rec.id, data: rec });
       } else if (activeDate !== "all" && Array.isArray(rec.payments)) {
+        var settledBankOnDay = false;
         rec.payments.forEach(function(pm) {
           if (pm && pm.settledDateKey === activeDate) {
             var pCents = Math.round(round2(pm.amount) * 100);
             if (pm.type === "Cash") cashCents += pCents;
-            else if (pm.type === "Transfer") bankCents += pCents;
+            else if (pm.type === "Transfer") {
+              bankCents += pCents;
+              if (pCents > 0) settledBankOnDay = true;
+            }
           }
         });
+        if (settledBankOnDay) bankCount++;
       }
     });
 
@@ -6266,8 +6704,14 @@ body.dark-mode #stockKeypadSheet {
       dayCredit: round2(creditCents / 100),
       dayExp: round2(expCents / 100),
       unitTotals: unitTotals,
-      skuList: Object.keys(skuMap).map(function(k) { return skuMap[k]; }).sort(function(a, b) { return b.rev - a.rev; }),
-      debtList: Object.keys(shopDebts).map(function(k) { return shopDebts[k]; }).sort(function(a, b) { return b.debt - a.debt; }),
+      skuList: Object.keys(skuMap).map(function(k) {
+        var s = skuMap[k];
+        return { name: s.name, prodId: s.prodId, qty: s.qty, pcs: s.pcs, pack: s.pack, isCus: s.isCus, rev: round2(s.revCents / 100) };
+      }).sort(function(a, b) { return b.rev - a.rev; }),
+      debtList: Object.keys(shopDebts).map(function(k) {
+        var d = shopDebts[k];
+        return { shop: d.shop, debt: round2(d.debtCents / 100), count: d.count };
+      }).sort(function(a, b) { return b.debt - a.debt; }),
       feed: feed,
       orderCount: orderCount,
       paidCount: paidCount,
@@ -6510,8 +6954,9 @@ body.dark-mode #stockKeypadSheet {
         var keyStr = String(ln.key || ("cus_" + generateUid()));
         var hasPcs = (typeof ln.pieces === "number" && isFinite(ln.pieces) && ln.pieces > 0);
         if (hasPcs || keyStr.indexOf("_csps") !== -1) {
-          var pcs = hasPcs ? Math.max(1, Math.round(ln.pieces)) : Math.max(1, Math.round(q));
+          var itemPack = (ln.pack && parseInt(ln.pack, 10) > 0) ? parseInt(ln.pack, 10) : 1;
           var cspsStr = ln.csps !== undefined ? String(ln.csps) : String(q);
+          var pcs = hasPcs ? Math.max(1, Math.round(ln.pieces)) : Math.max(1, parseCtnPcToPieces(cspsStr, itemPack));
           var tot = (ln.total !== undefined && sanitizePositiveNumber(ln.total, 2) > 0) ? sanitizePositiveNumber(ln.total, 2) : round2(pcs * p);
           var itemObj = {
             id: Number(ln.id) || generateUid(),
@@ -6667,6 +7112,21 @@ body.dark-mode #stockKeypadSheet {
     return candidates[0] || null;
   }
 
+  function getAutoYRetForProduct(p, prevDateKey) {
+    var pk = Math.max(1, (p && p.pack) || 1);
+    if (State.settings && State.settings.autoPullYRet !== false && prevDateKey && State.dailyStock[prevDateKey] && State.dailyStock[prevDateKey][p.id]) {
+      var prevPcs = parseCtnPcToPieces(State.dailyStock[prevDateKey][p.id].tRet, pk);
+      return piecesToCtnPcInput(prevPcs, pk);
+    }
+    return "0";
+  }
+
+  function getEffectiveStockEntry(stockDate, p, prevDateKey) {
+    var existingDay = State.dailyStock[stockDate];
+    if (existingDay && existingDay[p.id]) return existingDay[p.id];
+    return { yRet: getAutoYRetForProduct(p, prevDateKey), tIss: "0", tRet: "" };
+  }
+
   function saveSafetySnapshot(reason) {
     var stack = safeStorageGet("ul_pos_safety_stack_v11", []);
     if (!Array.isArray(stack)) stack = [];
@@ -6771,7 +7231,22 @@ body.dark-mode #stockKeypadSheet {
 
     if (d && typeof d === "object") {
       if (Array.isArray(d.cart)) State.cart = normalizeCartItems(d.cart);
-      if (Array.isArray(d.payments)) State.currentPayments = d.payments;
+      if (Array.isArray(d.payments)) {
+        State.currentPayments = d.payments.filter(function(pm) {
+          return pm && typeof pm === "object" && sanitizePositiveNumber(pm.amount, 2) > 0;
+        }).map(function(pm) {
+          var cleanPm = {
+            id: Number(pm.id) || generateUid(),
+            type: pm.type === "Transfer" ? "Transfer" : "Cash",
+            amount: sanitizePositiveNumber(pm.amount, 2)
+          };
+          if (pm.settledAt) cleanPm.settledAt = String(pm.settledAt);
+          if (pm.settledDateKey && /^\d{4}-\d{2}-\d{2}$/.test(String(pm.settledDateKey))) {
+            cleanPm.settledDateKey = String(pm.settledDateKey);
+          }
+          return cleanPm;
+        });
+      }
       if (d.shop) document.getElementById("inpShop").value = d.shop;
       if (d.bankRef) document.getElementById("inpBankRef").value = d.bankRef;
       if (d.editOrderId) document.getElementById("editOrderId").value = d.editOrderId;
@@ -6814,7 +7289,7 @@ body.dark-mode #stockKeypadSheet {
         || (Array.isArray(mirror.expenses) && mirror.expenses.length > 0);
       var localEmpty = State.history.length === 0 && State.expenses.length === 0;
       var idbIsNewer = mirrorTs > localLastSaveTs + 500 && hasMirrorData;
-      if ((localEmpty && hasMirrorData) || idbIsNewer) {
+      if ((localEmpty && hasMirrorData && localLastSaveTs === 0) || idbIsNewer) {
         if (Array.isArray(mirror.products) && mirror.products.length > 0) State.products = sanitizeProducts(mirror.products);
         if (Array.isArray(mirror.history)) State.history = sanitizeHistory(mirror.history);
         if (Array.isArray(mirror.expenses)) State.expenses = sanitizeExpenses(mirror.expenses);
@@ -6858,58 +7333,94 @@ body.dark-mode #stockKeypadSheet {
   }
 
   function evaluateCalcString(expr) {
+    if (State && State.calc) State.calc.lastError = "";
     if (!expr) return null;
     try {
-      var safeStr = expr.replace(/[\+\-\*\/\.\(]+$/, "");
-      safeStr = safeStr.replace(/√\(([^)]+)\)/g, "Math.sqrt($1)");
-      safeStr = safeStr.replace(/√(\d+\.?\d*)/g, "Math.sqrt($1)");
-      safeStr = safeStr.replace(/(\d+\.?\d*)\s*([\+\-])\s*(\d+\.?\d*)%/g, function(_, base, op, pct) {
-        return "(" + base + op + "(" + base + "*" + pct + "/100))";
-      });
-      safeStr = safeStr.replace(/%/g, "/100");
+      var safeStr = String(expr).replace(/[\+\-\*\/\.\(]+$/, "").trim();
       if (!safeStr) return null;
+      if (!/^[0-9+\-*/().%√\s]+$/.test(safeStr)) return null;
       var open = (safeStr.match(/\(/g) || []).length;
       var close = (safeStr.match(/\)/g) || []).length;
+      if (close > open) return null;
       for (var i = 0; i < open - close; i++) safeStr += ")";
-      var checkSafe = safeStr.replace(/Math\.sqrt/g, "");
-      if (!/^[0-9+\-*/().\s]+$/.test(checkSafe)) return null;
-      var tokens = safeStr.match(/Math\.sqrt|\d*\.?\d+|[+\-*/()]/g);
+      var tokens = safeStr.match(/\d*\.?\d+|[+\-*/()%√]/g);
       if (!tokens || tokens.length === 0) return null;
+      if (tokens.join("") !== safeStr.replace(/\s+/g, "")) return null;
       var pos = 0;
+      var sawDivZero = false;
+      function resolvePct(node) {
+        return node.isPct ? (node.val / 100) : node.val;
+      }
       function parseExpr() {
-        var left = parseTerm();
+        var leftNode = parseTerm();
+        var left = resolvePct(leftNode);
         while (pos < tokens.length && (tokens[pos] === "+" || tokens[pos] === "-")) {
           var op = tokens[pos++];
-          var right = parseTerm();
+          var rightNode = parseTerm();
+          var right = rightNode.isPct ? (left * rightNode.val / 100) : rightNode.val;
           left = op === "+" ? left + right : left - right;
         }
         return left;
       }
       function parseTerm() {
-        var left = parseUnary();
-        while (pos < tokens.length && (tokens[pos] === "*" || tokens[pos] === "/")) {
-          var op = tokens[pos++];
-          var right = parseUnary();
-          left = op === "*" ? left * right : left / right;
+        var leftNode = parseUnary();
+        var hadMulDiv = false;
+        var left = leftNode.val;
+        while (pos < tokens.length) {
+          var tok = tokens[pos];
+          if (tok === "*" || tok === "/") {
+            if (!hadMulDiv) {
+              left = resolvePct(leftNode);
+              hadMulDiv = true;
+            }
+            pos++;
+            var rightNode = parseUnary();
+            var right = resolvePct(rightNode);
+            if (tok === "/" && right === 0) sawDivZero = true;
+            left = tok === "*" ? left * right : left / right;
+          } else if (tok === "(" || tok === "√") {
+            if (!hadMulDiv) {
+              left = resolvePct(leftNode);
+              hadMulDiv = true;
+            }
+            var impRight = parseUnary();
+            left = left * resolvePct(impRight);
+          } else {
+            break;
+          }
         }
-        return left;
+        return hadMulDiv ? { val: left, isPct: false } : leftNode;
       }
       function parseUnary() {
         if (tokens[pos] === "+") { pos++; return parseUnary(); }
-        if (tokens[pos] === "-") { pos++; return -parseUnary(); }
-        return parsePrimary();
+        if (tokens[pos] === "-") {
+          pos++;
+          var innerU = parseUnary();
+          return { val: -innerU.val, isPct: innerU.isPct };
+        }
+        return parsePostfix();
+      }
+      function parsePostfix() {
+        var val = parsePrimary();
+        var isPct = false;
+        while (pos < tokens.length && tokens[pos] === "%") {
+          pos++;
+          if (isPct) val = val / 100;
+          else isPct = true;
+        }
+        return { val: val, isPct: isPct };
       }
       function parsePrimary() {
         var tok = tokens[pos];
-        if (tok === "Math.sqrt") {
+        if (tok === "√") {
           pos++;
           if (tokens[pos] === "(") {
             pos++;
-            var inner = parseExpr();
+            var innerRoot = parseExpr();
             if (tokens[pos] === ")") pos++;
-            return Math.sqrt(inner);
+            return Math.sqrt(innerRoot);
           }
-          return Math.sqrt(parseUnary());
+          return Math.sqrt(resolvePct(parseUnary()));
         }
         if (tok === "(") {
           pos++;
@@ -6917,13 +7428,18 @@ body.dark-mode #stockKeypadSheet {
           if (tokens[pos] === ")") pos++;
           return val;
         }
+        if (!tok || !/^\d*\.?\d+$/.test(tok) || tok === ".") return NaN;
         pos++;
         var num = parseFloat(tok);
         return isNaN(num) ? NaN : num;
       }
       var res = parseExpr();
       if (pos !== tokens.length) return null;
-      if (res !== undefined && !isNaN(res) && isFinite(res)) {
+      if (sawDivZero || !isFinite(res)) {
+        if (sawDivZero && State && State.calc) State.calc.lastError = "div0";
+        return null;
+      }
+      if (res !== undefined && !isNaN(res)) {
         return parseFloat(Number(res).toFixed(8));
       }
     } catch (e) {}
@@ -7274,19 +7790,19 @@ body.dark-mode #stockKeypadSheet {
     }
     if (barEl && healthEl) {
       if (kb > 3500) {
-        healthEl.textContent = "⚠ Storage High";
+        healthEl.innerHTML = uiIcon("alert", "ui-ico-xs") + "<span>Storage High</span>";
         healthEl.style.color = "var(--warn)";
         barEl.style.background = "var(--warn-soft)";
         barEl.style.borderColor = "var(--warn-border)";
         barEl.style.color = "var(--warn)";
       } else if (isOverdue) {
-        healthEl.textContent = overdueDays >= 999 ? "⚠ Not Backed Up" : ("⚠ " + overdueDays + "d Since Backup");
+        healthEl.innerHTML = uiIcon("alert", "ui-ico-xs") + "<span>" + (overdueDays >= 999 ? "Not Backed Up" : (overdueDays + "d Since Backup")) + "</span>";
         healthEl.style.color = "var(--warn)";
         barEl.style.background = "var(--warn-soft)";
         barEl.style.borderColor = "var(--warn-border)";
         barEl.style.color = "var(--warn)";
       } else {
-        healthEl.textContent = "✓ Protected";
+        healthEl.innerHTML = uiIcon("check", "ui-ico-xs") + "<span>Protected</span>";
         healthEl.style.color = "var(--green)";
         barEl.style.background = "var(--green-soft)";
         barEl.style.borderColor = "var(--green-border)";
@@ -7360,8 +7876,33 @@ body.dark-mode #stockKeypadSheet {
   function animateNumericRoll(el, targetVal) {
     if (!el) return;
     var target = round2(targetVal);
-    el.textContent = fmt(target);
+    var prev = (typeof el._lastRollVal === "number" && isFinite(el._lastRollVal)) ? el._lastRollVal : 0;
+    if (el._rollRafId) {
+      cancelAnimationFrame(el._rollRafId);
+      el._rollRafId = null;
+    }
     el._lastRollVal = target;
+    if (isReducedMotion() || typeof requestAnimationFrame !== "function" || Math.abs(target - prev) < 0.01) {
+      el.textContent = fmt(target);
+      return;
+    }
+    triggerPulseClass(el, "kpi-roll-pop");
+    var startTs = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    var duration = 460;
+    var delta = target - prev;
+    function tick(now) {
+      var tNow = (typeof now === "number") ? now : Date.now();
+      var p = Math.min(1, Math.max(0, (tNow - startTs) / duration));
+      var eased = 1 - Math.pow(1 - p, 4);
+      if (p < 1) {
+        el.textContent = fmt(prev + delta * eased);
+        el._rollRafId = requestAnimationFrame(tick);
+      } else {
+        el.textContent = fmt(target);
+        el._rollRafId = null;
+      }
+    }
+    el._rollRafId = requestAnimationFrame(tick);
   }
 
   function fireSuccessBurst(label) {
@@ -7455,6 +7996,12 @@ body.dark-mode #stockKeypadSheet {
     }
     setTimeout(syncNavGlowBar, 10);
     haptic(6);
+    if (tabName === "dashboard" && prevTab !== "dashboard" && !isReducedMotion()) {
+      ["sumRev", "sumCash", "sumBank", "sumCredit", "sumExpVal", "sumNetCash"].forEach(function(id) {
+        var kEl = document.getElementById(id);
+        if (kEl) kEl._lastRollVal = 0;
+      });
+    }
     if (tabName === "calc") {
       closeOledDrawers();
       updateCalcUI();
@@ -7470,7 +8017,7 @@ body.dark-mode #stockKeypadSheet {
     var btn = document.getElementById("lblPayToggleBtn");
     sec.classList.toggle("expanded", State.payExpanded);
     if (bkd) bkd.classList.toggle("open", State.payExpanded);
-    btn.innerHTML = State.payExpanded ? "Close ▼" : "Split / Debt ▲";
+    btn.innerHTML = State.payExpanded ? ('<span>Close</span>' + uiIcon("chevDown", "ui-ico-xs")) : ('<span>Split / Debt</span>' + uiIcon("chevUp", "ui-ico-xs"));
     if (!State.payExpanded) {
       var sb = document.getElementById("shopSuggestBar");
       if (sb) sb.classList.remove("open");
@@ -7770,7 +8317,7 @@ body.dark-mode #stockKeypadSheet {
       chip.style.cssText = "padding:4px 8px; border-radius:var(--r-sm); border:1px solid " + (p.type === "Cash" ? "var(--green-border)" : "var(--primary-border)") + "; display:flex; justify-content:space-between; align-items:center; background:" + (p.type === "Cash" ? "var(--green-soft)" : "var(--primary-soft)");
       chip.innerHTML = "<div style='font-weight:800; font-size:10.5px; color:" + (p.type === "Cash" ? "var(--green)" : "var(--primary)") + "'>" + (p.type === "Cash" ? "Cash" : "Bank") + ": <strong style='font-size:11.5px; color:var(--text);'>" + fmt(p.amount) + "</strong></div>";
       var dBtn = document.createElement("button");
-      dBtn.innerHTML = "✕";
+      dBtn.innerHTML = uiIcon("x", "ui-ico-xs");
       dBtn.className = "btn-mini b-del";
       dBtn.style.cssText = "height:19px; padding:0 5px;";
       dBtn.onclick = function() {
@@ -7921,7 +8468,7 @@ body.dark-mode #stockKeypadSheet {
         var tFill = document.getElementById("dashTargetFill");
         if (tLbl) tLbl.textContent = "Target: " + fmt(m.dayRev) + " / " + fmt(targetVal);
         if (tPctEl) {
-          tPctEl.textContent = tPct + "%" + (m.dayRev >= targetVal ? " ✓" : "");
+          tPctEl.innerHTML = tPct + "%" + (m.dayRev >= targetVal ? (" " + uiIcon("check", "ui-ico-xs")) : "");
           tPctEl.style.color = m.dayRev >= targetVal ? "var(--green)" : "var(--primary)";
         }
         if (tFill) {
@@ -7940,7 +8487,7 @@ body.dark-mode #stockKeypadSheet {
     if (toggleTopBtn) {
       if (m.skuList.length > 5) {
         toggleTopBtn.style.display = "inline-flex";
-        toggleTopBtn.textContent = State.dashShowAllProducts ? "Collapse ▲" : ("Show All (" + m.skuList.length + ") ▼");
+        toggleTopBtn.innerHTML = State.dashShowAllProducts ? ('<span>Collapse</span>' + uiIcon("chevUp", "ui-ico-xs")) : ('<span>Show All (' + m.skuList.length + ')</span>' + uiIcon("chevDown", "ui-ico-xs"));
       } else {
         toggleTopBtn.style.display = "none";
       }
@@ -7986,7 +8533,7 @@ body.dark-mode #stockKeypadSheet {
         if (m.skuList.length > 5) {
           var remCount = m.skuList.length - 5;
           listHtml += '<button type="button" class="btn-expand-top-prods" id="btnInlineExpandTopProds">'
-            + (State.dashShowAllProducts ? "Show Top 5 Only ▲" : ("View All " + m.skuList.length + " Products (+" + remCount + " more) ▼"))
+            + (State.dashShowAllProducts ? ('<span>Show Top 5 Only</span>' + uiIcon("chevUp", "ui-ico-xs")) : ('<span>View All ' + m.skuList.length + ' Products (+' + remCount + ' more)</span>' + uiIcon("chevDown", "ui-ico-xs")))
             + "</button>";
         }
         topProdEl.innerHTML = listHtml;
@@ -8003,7 +8550,7 @@ body.dark-mode #stockKeypadSheet {
     var debtShopsEl = document.getElementById("dashDebtShopsList");
     if (debtShopsEl) {
       if (m.debtList.length === 0) {
-        debtShopsEl.innerHTML = '<div class="empty-state" style="padding:10px; color:var(--green);">✓ Settled</div>';
+        debtShopsEl.innerHTML = '<div class="empty-state" style="padding:10px; color:var(--green); display:flex; align-items:center; justify-content:center; gap:5px;">' + uiIcon("check", "ui-ico-sm") + '<span>Settled</span></div>';
       } else {
         debtShopsEl.innerHTML = m.debtList.map(function(d) {
           var phone = extractPhoneFromShop(d.shop);
@@ -8096,7 +8643,7 @@ body.dark-mode #stockKeypadSheet {
           chk.type = "button";
           chk.className = "note-check-btn" + (n.done ? " checked" : "");
           chk.setAttribute("aria-label", n.done ? "Mark open" : "Mark done");
-          chk.textContent = n.done ? "✓" : "";
+          chk.innerHTML = n.done ? uiIcon("check", "ui-ico-xs") : "";
           chk.onclick = function() {
             n.done = !n.done;
             saveStorage();
@@ -8151,18 +8698,19 @@ body.dark-mode #stockKeypadSheet {
           pinBtn.className = "note-pin-btn" + (n.pinned ? " pinned" : "");
           pinBtn.title = n.pinned ? "Unpin" : "Pin reminder";
           pinBtn.setAttribute("aria-label", n.pinned ? "Unpin note" : "Pin note");
-          pinBtn.textContent = "📌";
+          pinBtn.innerHTML = uiIcon("pin", "ui-ico-sm");
           pinBtn.onclick = function() {
             n.pinned = !n.pinned;
             saveStorage();
             render();
+            haptic(8);
           };
 
           var delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "note-del-btn";
           delBtn.setAttribute("aria-label", "Delete note");
-          delBtn.textContent = "✕";
+          delBtn.innerHTML = uiIcon("x", "ui-ico-xs");
           delBtn.onclick = function() {
             var removeIt = function() {
               State.dailyNotes[dk] = (State.dailyNotes[dk] || []).filter(function(x) { return x.id !== n.id; });
@@ -8271,7 +8819,7 @@ body.dark-mode #stockKeypadSheet {
         delBtn.type = "button";
         delBtn.className = "receipt-act-btn is-rm";
         delBtn.setAttribute("aria-label", "Delete expense");
-        delBtn.textContent = "✕";
+        delBtn.innerHTML = uiIcon("x", "ui-ico-xs");
         delBtn.onclick = function() {
           requireConfirmation(this, "Del?", function() {
             saveSafetySnapshot("Delete Expense");
@@ -8313,7 +8861,7 @@ body.dark-mode #stockKeypadSheet {
         btnCopyRec.type = "button";
         btnCopyRec.className = "receipt-act-btn";
         btnCopyRec.setAttribute("aria-label", "Copy receipt");
-        btnCopyRec.textContent = "⎘";
+        btnCopyRec.innerHTML = uiIcon("copy", "ui-ico-sm");
         btnCopyRec.onclick = function() {
           var lines = [rec.shop + " (" + prettyTime + ")"];
           (rec.items || []).forEach(function(ln) {
@@ -8361,7 +8909,7 @@ body.dark-mode #stockKeypadSheet {
         btnRm.type = "button";
         btnRm.className = "receipt-act-btn is-rm";
         btnRm.setAttribute("aria-label", "Delete order");
-        btnRm.textContent = "✕";
+        btnRm.innerHTML = uiIcon("x", "ui-ico-xs");
         btnRm.onclick = function() {
           requireConfirmation(this, "Del?", function() {
             saveSafetySnapshot("Delete Order");
@@ -8703,25 +9251,14 @@ body.dark-mode #stockKeypadSheet {
     var prevDateKey = findPreviousStockDateKey(stockDate);
     var stockProducts = State.products.filter(function(p) { return !p.hidden; });
 
-    function getAutoYRetForProduct(p) {
-      var pk = Math.max(1, p.pack || 1);
-      if (State.settings.autoPullYRet !== false && prevDateKey && State.dailyStock[prevDateKey] && State.dailyStock[prevDateKey][p.id]) {
-        var prevPcs = parseCtnPcToPieces(State.dailyStock[prevDateKey][p.id].tRet, pk);
-        return piecesToCtnPcInput(prevPcs, pk);
-      }
-      return "0";
-    }
-
     function readStockEntry(p) {
-      var existingDay = State.dailyStock[stockDate];
-      if (existingDay && existingDay[p.id]) return existingDay[p.id];
-      return { yRet: getAutoYRetForProduct(p), tIss: "0", tRet: "" };
+      return getEffectiveStockEntry(stockDate, p, prevDateKey);
     }
 
     function ensureWritableStockEntry(p) {
       if (!State.dailyStock[stockDate]) State.dailyStock[stockDate] = {};
       if (!State.dailyStock[stockDate][p.id]) {
-        State.dailyStock[stockDate][p.id] = { yRet: getAutoYRetForProduct(p), tIss: "0", tRet: "" };
+        State.dailyStock[stockDate][p.id] = { yRet: getAutoYRetForProduct(p, prevDateKey), tIss: "0", tRet: "" };
       }
       return State.dailyStock[stockDate][p.id];
     }
@@ -8817,7 +9354,7 @@ body.dark-mode #stockKeypadSheet {
         varEl.textContent = "Pending";
         varEl.style.color = "var(--muted)";
       } else if (Math.abs(totalValDiff) <= 0.05 && cntDiff === 0 && cntPending === 0) {
-        varEl.textContent = "✓ 0.00";
+        varEl.innerHTML = uiIcon("check", "ui-ico-xs") + " 0.00";
         varEl.style.color = "var(--green)";
       } else if (totalValDiff < 0) {
         varEl.textContent = fmt(totalValDiff);
@@ -8832,10 +9369,10 @@ body.dark-mode #stockKeypadSheet {
       var barMatched = document.getElementById("stBarMatched");
       var barDiff = document.getElementById("stBarDiff");
       if (matchLbl) {
-        matchLbl.textContent = cntOk + " / " + cntAll + " Matched"
+        matchLbl.innerHTML = cntOk + " / " + cntAll + " Matched"
           + (cntPending > 0 ? (" • " + cntPending + " Pending") : "")
           + (cntNeg > 0 ? (" • " + cntNeg + " Check T.Iss") : "")
-          + (cntDiff > 0 ? (" • " + cntDiff + " Diff") : (cntPending === 0 ? " ✓" : ""));
+          + (cntDiff > 0 ? (" • " + cntDiff + " Diff") : (cntPending === 0 ? (" " + uiIcon("check", "ui-ico-xs")) : ""));
       }
       if (soldSummaryLbl) {
         soldSummaryLbl.textContent = "Stock Sold: " + fmtSummaryCtnPc(sumSoldCtn, sumSoldPc);
@@ -8858,7 +9395,7 @@ body.dark-mode #stockKeypadSheet {
       if (addShortsBtn) {
         if (cntShort > 0) {
           addShortsBtn.style.display = "inline-flex";
-          addShortsBtn.textContent = "＋ Short (" + cntShort + ") → Cart";
+          addShortsBtn.innerHTML = uiIcon("plus", "ui-ico-xs") + "<span>Short (" + cntShort + ")</span>" + uiIcon("arrowRight", "ui-ico-xs") + "<span>Cart</span>";
         } else {
           addShortsBtn.style.display = "none";
         }
@@ -8998,7 +9535,7 @@ body.dark-mode #stockKeypadSheet {
         } else if (cur.isActive) {
           card.classList.add("is-matched");
           statusTag.className = "tag t-cash";
-          statusTag.textContent = "✓ OK";
+          statusTag.innerHTML = uiIcon("check", "ui-ico-xs") + " OK";
         } else {
           statusTag.className = "tag";
           statusTag.style.cssText = "background:var(--card-bg); color:var(--muted); border-color:var(--border-subtle);";
@@ -9012,8 +9549,10 @@ body.dark-mode #stockKeypadSheet {
         var diffHtml = "";
         if (!cur.hasTRet) {
           diffHtml = '<span class="st-foot-val" style="color:var(--muted);">—</span><span class="st-foot-sub">Pending</span>';
+        } else if (cur.stockSoldPcs < 0) {
+          diffHtml = '<span class="st-foot-val" style="color:var(--warn);">Check</span><span class="st-foot-sub" style="color:var(--warn);">T.Iss &lt; T.Ret</span>';
         } else if (cur.diffPcs === 0) {
-          diffHtml = '<span class="st-foot-val" style="color:var(--green);">✓ 0</span><span class="st-foot-sub">Matched</span>';
+          diffHtml = '<span class="st-foot-val" style="color:var(--green); display:inline-flex; align-items:center; justify-content:center; gap:3px;">' + uiIcon("check", "ui-ico-xs") + '0</span><span class="st-foot-sub">Matched</span>';
         } else if (cur.diffPcs < 0) {
           diffHtml = '<span class="st-foot-val" style="color:var(--red);">' + formatPiecesBadge(cur.diffPcs, pk) + '</span><span class="st-foot-sub" style="color:var(--red);">' + fmt(cur.diffBirr) + '</span>';
         } else {
@@ -9153,7 +9692,7 @@ body.dark-mode #stockKeypadSheet {
     posGrid.classList.toggle("is-list-mode", isList);
     var layBtn = document.getElementById("posLayoutToggle");
     if (layBtn) {
-      layBtn.textContent = isList ? "⊞" : "☰";
+      layBtn.innerHTML = uiIcon(isList ? "grid" : "list", "ui-ico-lg");
       layBtn.title = isList ? "Switch to Cards" : "Switch to List";
     }
     var q = (document.getElementById("inpFilter").value || "").toLowerCase();
@@ -9222,7 +9761,7 @@ body.dark-mode #stockKeypadSheet {
       var unitBtn = document.createElement("button");
       unitBtn.type = "button";
       unitBtn.className = "unit-cycle-btn";
-      unitBtn.textContent = unitCode + " ⇄";
+      unitBtn.innerHTML = '<span>' + escHtml(unitCode) + '</span>' + uiIcon("swap", "ui-ico-xs");
       unitBtn.onclick = function(ev) {
         ev.stopPropagation();
         State.activeProdId = p.id;
@@ -9328,8 +9867,10 @@ body.dark-mode #stockKeypadSheet {
         tot.textContent = fmt(item.total);
 
         var bRm = document.createElement("button");
+        bRm.type = "button";
         bRm.className = "btn-li-remove";
-        bRm.textContent = "✕";
+        bRm.setAttribute("aria-label", "Remove item");
+        bRm.innerHTML = uiIcon("x", "ui-ico-xs");
         bRm.onclick = function(ev) {
           ev.stopPropagation();
           requireConfirmation(this, "✕?", function() {
@@ -9400,7 +9941,7 @@ body.dark-mode #stockKeypadSheet {
       var dragHandle = document.createElement("span");
       dragHandle.className = "drag-handle-ico";
       dragHandle.title = "Drag to reorder";
-      dragHandle.textContent = "⠿";
+      dragHandle.innerHTML = uiIcon("grip", "ui-ico-md");
 
       var infoDiv = document.createElement("div");
       infoDiv.style.minWidth = "0";
@@ -9431,6 +9972,7 @@ body.dark-mode #stockKeypadSheet {
 
       acts.appendChild(bEye);
       var bEdit = document.createElement("button");
+      bEdit.type = "button";
       bEdit.className = "btn-mini b-edit";
       bEdit.textContent = "Edit";
       bEdit.onclick = function() {
@@ -9444,8 +9986,10 @@ body.dark-mode #stockKeypadSheet {
         document.getElementById("view-products").scrollTo(0, 0);
       };
       var bDel = document.createElement("button");
+      bDel.type = "button";
       bDel.className = "btn-mini b-del";
-      bDel.textContent = "✕";
+      bDel.setAttribute("aria-label", "Delete product");
+      bDel.innerHTML = uiIcon("x", "ui-ico-xs");
       bDel.onclick = function() {
         requireConfirmation(this, "Del?", function() {
           saveSafetySnapshot("Delete SKU");
@@ -9570,7 +10114,7 @@ body.dark-mode #stockKeypadSheet {
           var editTxt = document.getElementById("editModeBannerText");
           if (editTxt && editIdVal) {
             var eRec = State.history.find(function(h) { return String(h.id) === String(editIdVal); });
-            editTxt.textContent = eRec ? ("✎ Editing: " + eRec.shop) : "✎ Editing Order";
+            editTxt.innerHTML = uiIcon("edit", "ui-ico-sm") + "<span>" + escHtml(eRec ? ("Editing: " + eRec.shop) : "Editing Order") + "</span>";
           }
         }
         updateShopAndCategorySuggestions();
@@ -9801,6 +10345,15 @@ body.dark-mode #stockKeypadSheet {
         applyAppTheme(State.settings.surfaceTheme === "dark" || State.settings.surfaceTheme === "amoled");
       }
 
+      State.history.forEach(function(hRec) { if (hRec && Number(hRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(hRec.id); });
+      State.expenses.forEach(function(exRec) { if (exRec && Number(exRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(exRec.id); });
+      State.products.forEach(function(pRec) { if (pRec && Number(pRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(pRec.id); });
+      Object.keys(State.dailyNotes || {}).forEach(function(dk) {
+        (State.dailyNotes[dk] || []).forEach(function(nRec) {
+          if (nRec && Number(nRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(nRec.id);
+        });
+      });
+
       State.activeProdId = State.products[0] ? State.products[0].id : null;
       saveStorage();
       render();
@@ -9817,6 +10370,7 @@ body.dark-mode #stockKeypadSheet {
      ========================================================================== */
   function escXml(str) {
     return String(str === null || str === undefined ? "" : str)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -9956,7 +10510,7 @@ body.dark-mode #stockKeypadSheet {
     var storeName = (State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex POS";
     var curr = (State.settings && State.settings.currency) ? State.settings.currency : "ETB";
     var repSuffix = (State.settings && State.settings.repName) ? ("  |  Salesperson: " + State.settings.repName) : "";
-    var dayMap = State.dailyStock[stockDate] || {};
+    var prevDateKey = findPreviousStockDateKey(stockDate);
     var posData = computePosSoldForStockDate(stockDate);
     var posPieces = posData.pieces;
     var posValues = posData.values;
@@ -9990,7 +10544,7 @@ body.dark-mode #stockKeypadSheet {
       var rNum = 5 + idx;
       var pk = Math.max(1, p.pack || 1);
       var pcRate = getPiecePrice(p);
-      var e = dayMap[p.id] || { yRet: "0", tIss: "0", tRet: "" };
+      var e = getEffectiveStockEntry(stockDate, p, prevDateKey);
       var hasTR = (e.tRet !== undefined && e.tRet !== null && String(e.tRet).trim() !== "");
       var yPcs = parseCtnPcToPieces(e.yRet, pk);
       var iPcs = parseCtnPcToPieces(e.tIss, pk);
@@ -10000,9 +10554,10 @@ body.dark-mode #stockKeypadSheet {
       var isActive = (begPcs > 0 || (hasTR && rPcs > 0) || pPcs > 0);
       var soldPcs = hasTR ? (begPcs - rPcs) : 0;
       var diffPcs = hasTR ? (pPcs - soldPcs) : 0;
-      var expVal = hasTR ? round2(soldPcs * pcRate) : 0;
+      var isValidCount = hasTR && soldPcs >= 0;
+      var expVal = isValidCount ? round2(soldPcs * pcRate) : 0;
       var posVal = round2(posValues[p.id] !== undefined ? posValues[p.id] : (pPcs * pcRate));
-      var diffVal = hasTR ? round2(posVal - expVal) : 0;
+      var diffVal = isValidCount ? round2(posVal - expVal) : 0;
 
       sumExpVal = round2(sumExpVal + expVal);
       sumPosVal = round2(sumPosVal + posVal);
@@ -10016,7 +10571,6 @@ body.dark-mode #stockKeypadSheet {
       else if (hasTR && diffPcs < 0) { statusTxt = "Short"; statusStyle = 11; shortCount++; }
       else if (hasTR && diffPcs > 0) { statusTxt = "Extra"; statusStyle = 12; extraCount++; }
       else if (isActive) { statusTxt = "OK"; statusStyle = 10; matchedCount++; }
-      else { matchedCount++; }
 
       var rowStyle = (idx % 2 === 1) ? 5 : 4;
       var numStyle = (idx % 2 === 1) ? 7 : 6;
@@ -10024,8 +10578,8 @@ body.dark-mode #stockKeypadSheet {
 
       var tRetCell = hasTR ? xlsxStrCell(7, rNum, piecesToCtnPcInput(rPcs, pk), numStyle) : xlsxEmptyCell(7, rNum, numStyle);
       var stockSoldTxt = hasTR ? (soldPcs < 0 ? ("-" + piecesToCtnPcInput(Math.abs(soldPcs), pk)) : piecesToCtnPcInput(soldPcs, pk)) : "—";
-      var diffQtyTxt = !hasTR ? (isActive ? "Pending" : "0") : (diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk));
-      var diffCurCell = hasTR
+      var diffQtyTxt = !hasTR ? (isActive ? "Pending" : "0") : (soldPcs < 0 ? "Check T.Iss" : (diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk)));
+      var diffCurCell = isValidCount
         ? xlsxNumCell(13, rNum, diffVal.toFixed(2), curStyle, "M" + rNum + "-L" + rNum)
         : xlsxNumCell(13, rNum, "0.00", curStyle);
 
@@ -10194,16 +10748,21 @@ body.dark-mode #stockKeypadSheet {
         { name: "xl/worksheets/sheet1.xml", data: sheet1Xml },
         { name: "xl/worksheets/sheet2.xml", data: sheet2Xml }
       ]),
-      sheet1Xml: sheet1Xml
+      sheet1Xml: sheet1Xml,
+      sheet2Xml: sheet2Xml
     };
   }
 
   function buildStockCsvFallback(stockDate) {
     var curr = (State.settings && State.settings.currency) ? State.settings.currency : "ETB";
-    var dayMap = State.dailyStock[stockDate] || {};
+    var prevDateKey = findPreviousStockDateKey(stockDate);
     var posData = computePosSoldForStockDate(stockDate);
     var visibleProds = State.products.filter(function(p) { return !p.hidden; });
-    var escCsv = function(v) { return '"' + String(v === undefined || v === null ? "" : v).replace(/"/g, '""') + '"'; };
+    var escCsv = function(v) {
+      var s = String(v === undefined || v === null ? "" : v);
+      if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
     var lines = [[
       "#", "Product", "Category", "Pack", "Y. Return", "T. Issue", "Beginning",
       "T. Return", "Stock Sold", "POS Sold", "Stock Sold (" + curr + ")", "POS Sold (" + curr + ")", "Diff (" + curr + ")", "Status"
@@ -10211,7 +10770,7 @@ body.dark-mode #stockKeypadSheet {
     visibleProds.forEach(function(p, idx) {
       var pk = Math.max(1, p.pack || 1);
       var pcRate = getPiecePrice(p);
-      var e = dayMap[p.id] || { yRet: "0", tIss: "0", tRet: "" };
+      var e = getEffectiveStockEntry(stockDate, p, prevDateKey);
       var hasTR = (e.tRet !== undefined && e.tRet !== null && String(e.tRet).trim() !== "");
       var yPcs = parseCtnPcToPieces(e.yRet, pk);
       var iPcs = parseCtnPcToPieces(e.tIss, pk);
@@ -10219,14 +10778,16 @@ body.dark-mode #stockKeypadSheet {
       var begPcs = yPcs + iPcs;
       var pPcs = posData.pieces[p.id] || 0;
       var soldPcs = hasTR ? (begPcs - rPcs) : 0;
-      var expVal = hasTR ? round2(soldPcs * pcRate) : 0;
+      var isValidCount = hasTR && soldPcs >= 0;
+      var expVal = isValidCount ? round2(soldPcs * pcRate) : 0;
       var posVal = round2(posData.values[p.id] !== undefined ? posData.values[p.id] : (pPcs * pcRate));
-      var diffVal = hasTR ? round2(posVal - expVal) : 0;
-      var status = !hasTR ? (begPcs > 0 || pPcs > 0 ? "Pending" : "Idle") : (pPcs < soldPcs ? "Short" : (pPcs > soldPcs ? "Extra" : "OK"));
+      var diffVal = isValidCount ? round2(posVal - expVal) : 0;
+      var status = !hasTR ? (begPcs > 0 || pPcs > 0 ? "Pending" : "Idle") : (soldPcs < 0 ? "Check T.Iss" : (pPcs < soldPcs ? "Short" : (pPcs > soldPcs ? "Extra" : "OK")));
+      var stockSoldTxt = hasTR ? (soldPcs < 0 ? ("-" + piecesToCtnPcInput(Math.abs(soldPcs), pk)) : piecesToCtnPcInput(soldPcs, pk)) : "";
       lines.push([
         idx + 1, p.name, getProductCategory(p) || "-", pk,
         piecesToCtnPcInput(yPcs, pk), piecesToCtnPcInput(iPcs, pk), piecesToCtnPcInput(begPcs, pk),
-        hasTR ? piecesToCtnPcInput(rPcs, pk) : "", hasTR ? piecesToCtnPcInput(soldPcs, pk) : "",
+        hasTR ? piecesToCtnPcInput(rPcs, pk) : "", stockSoldTxt,
         piecesToCtnPcInput(pPcs, pk), expVal.toFixed(2), posVal.toFixed(2), diffVal.toFixed(2), status
       ].map(escCsv).join(","));
     });
@@ -10375,11 +10936,13 @@ body.dark-mode #stockKeypadSheet {
     // PIN Lock controller
     var _pinEntry = "";
     function updatePinDots(isErr) {
+      var wrap = document.getElementById("pinDotsWrap");
       var dots = document.querySelectorAll("#pinDotsWrap .pin-dot");
       dots.forEach(function(d, idx) {
         d.classList.toggle("filled", idx < _pinEntry.length);
         d.classList.toggle("is-err", !!isErr);
       });
+      if (isErr && wrap) triggerPulseClass(wrap, "pin-shake");
     }
     function openPinLock() {
       if (!hasActivePin()) return;
@@ -11002,6 +11565,7 @@ body.dark-mode #stockKeypadSheet {
       var stockDate = (activeDate === "all") ? toDateKey(Date.now()) : activeDate;
       var prevDateKey = findPreviousStockDateKey(stockDate);
       if (!prevDateKey || !State.dailyStock[prevDateKey]) return notify("No Prior Stock");
+      saveSafetySnapshot("Pull Y.Ret");
       if (!State.dailyStock[stockDate]) State.dailyStock[stockDate] = {};
       State.products.forEach(function(p) {
         if (p.hidden) return;
@@ -11021,6 +11585,8 @@ body.dark-mode #stockKeypadSheet {
       requireConfirmation(this, "Calc?", function() {
         var activeDate = syncDateSelectors();
         var stockDate = (activeDate === "all") ? toDateKey(Date.now()) : activeDate;
+        var prevDateKey = findPreviousStockDateKey(stockDate);
+        saveSafetySnapshot("Auto-Fill T.Ret");
         if (!State.dailyStock[stockDate]) State.dailyStock[stockDate] = {};
         var dayMap = State.dailyStock[stockDate];
 
@@ -11029,7 +11595,7 @@ body.dark-mode #stockKeypadSheet {
         State.products.forEach(function(p) {
           if (p.hidden) return;
           var pk = Math.max(1, p.pack || 1);
-          if (!dayMap[p.id]) dayMap[p.id] = { yRet: "0", tIss: "0", tRet: "0" };
+          if (!dayMap[p.id]) dayMap[p.id] = { yRet: getAutoYRetForProduct(p, prevDateKey), tIss: "0", tRet: "0" };
           var openPcs = parseCtnPcToPieces(dayMap[p.id].yRet, pk) + parseCtnPcToPieces(dayMap[p.id].tIss, pk);
           var soldPcs = posSoldPieces[p.id] || 0;
           var remPcs = Math.max(0, openPcs - soldPcs);
@@ -11069,7 +11635,7 @@ body.dark-mode #stockKeypadSheet {
         document.body.appendChild(a);
         a.click();
         setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
-        notify("Excel (.xlsx) Downloaded");
+        fireSuccessBurst("Excel Ready"); notify("Excel (.xlsx) Downloaded");
       } catch (e) {
         document.getElementById("btnCopyStockReport").click();
       }
@@ -11078,13 +11644,13 @@ body.dark-mode #stockKeypadSheet {
     document.getElementById("btnCopyStockReport").onclick = function() {
       var activeDate = syncDateSelectors();
       var stockDate = (activeDate === "all") ? toDateKey(Date.now()) : activeDate;
-      var dayMap = State.dailyStock[stockDate] || {};
+      var prevDateKey = findPreviousStockDateKey(stockDate);
       var posSoldMap = computePosSoldForStockDate(stockDate).pieces;
       var lines = ["STOCK REPORT (" + formatDateKeyLabel(stockDate) + ")"];
       State.products.forEach(function(p) {
         if (p.hidden) return;
         var pk = Math.max(1, p.pack || 1);
-        var e = dayMap[p.id] || { yRet: "0", tIss: "0", tRet: "" };
+        var e = getEffectiveStockEntry(stockDate, p, prevDateKey);
         var hasTR = (e.tRet !== undefined && e.tRet !== null && String(e.tRet).trim() !== "");
         var yPcs = parseCtnPcToPieces(e.yRet, pk);
         var iPcs = parseCtnPcToPieces(e.tIss, pk);
@@ -11096,8 +11662,12 @@ body.dark-mode #stockKeypadSheet {
             lines.push("• " + p.name + ": Beg " + piecesToCtnPcInput(begPcs, pk) + " | T.Ret Pending | POS " + piecesToCtnPcInput(posPcs, pk));
           } else {
             var soldPcs = begPcs - rPcs;
-            var diffPcs = posPcs - soldPcs;
-            lines.push("• " + p.name + ": Beg " + piecesToCtnPcInput(begPcs, pk) + " | T.Ret " + piecesToCtnPcInput(rPcs, pk) + " | Stock " + piecesToCtnPcInput(soldPcs, pk) + " | POS " + piecesToCtnPcInput(posPcs, pk) + " | Diff " + (diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk)));
+            if (soldPcs < 0) {
+              lines.push("• " + p.name + ": Beg " + piecesToCtnPcInput(begPcs, pk) + " | T.Ret " + piecesToCtnPcInput(rPcs, pk) + " | Check T.Iss | POS " + piecesToCtnPcInput(posPcs, pk));
+            } else {
+              var diffPcs = posPcs - soldPcs;
+              lines.push("• " + p.name + ": Beg " + piecesToCtnPcInput(begPcs, pk) + " | T.Ret " + piecesToCtnPcInput(rPcs, pk) + " | Stock " + piecesToCtnPcInput(soldPcs, pk) + " | POS " + piecesToCtnPcInput(posPcs, pk) + " | Diff " + (diffPcs === 0 ? "0" : formatPiecesBadge(diffPcs, pk)));
+            }
           }
         }
       });
@@ -11259,7 +11829,7 @@ body.dark-mode #stockKeypadSheet {
         document.body.appendChild(a);
         a.click();
         setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
-        notify("Downloaded");
+        fireSuccessBurst("Backup Saved"); notify("Downloaded");
       } catch (e) {
         document.getElementById("btnExportText").click();
       }
@@ -11275,6 +11845,7 @@ body.dark-mode #stockKeypadSheet {
       if (!f) return;
       var r = new FileReader();
       r.onload = function(ev) { restoreFromJsonString(ev.target.result, false); };
+      r.onerror = function() { notify("Could not read file"); };
       r.readAsText(f);
     };
 
@@ -11314,7 +11885,7 @@ body.dark-mode #stockKeypadSheet {
         if (!snap || !snap.data) return notify("No Snapshot");
         if (Array.isArray(stack) && stack.length > 0) {
           safeStorageSet("ul_pos_safety_stack_v11", stack);
-          safeStorageSet("ul_pos_safety_snap_v11", stack[0]);
+          try { localStorage.removeItem("ul_pos_safety_snap_v11"); } catch (e) {}
         } else {
           try {
             localStorage.removeItem("ul_pos_safety_stack_v11");
@@ -11414,6 +11985,8 @@ body.dark-mode #stockKeypadSheet {
           State.calc.ans = finalRes;
           State.calc.cursor = State.calc.exp.length;
           State.calc.isEvaluated = true;
+        } else if (State.calc.lastError === "div0") {
+          notify("Can't divide by 0");
         }
       } else if (k === "()") {
         pushCalcUndo();
@@ -11644,14 +12217,17 @@ body.dark-mode #stockKeypadSheet {
       results.push({ name: name, ok: !!cond });
     }
     try {
-      // 1-5: Calculator parser & security
+      // 1-8: Calculator parser & security
       check("Calc precedence (2+3*4=14)", evaluateCalcString("2+3*4") === 14);
       check("Calc parens ((2+3)*4=20)", evaluateCalcString("(2+3)*4") === 20);
       check("Calc percent (200+15%=230)", evaluateCalcString("200+15%") === 230);
-      check("Calc sqrt (√(81)+1=10)", evaluateCalcString("√(81)+1") === 10);
+      check("Calc chained percent (200+15%+10%=253)", evaluateCalcString("200+15%+10%") === 253);
+      check("Calc sqrt & nested sqrt (√(√(16))=2)", evaluateCalcString("√(81)+1") === 10 && evaluateCalcString("√(√(16))") === 2);
+      check("Calc implicit multiply (2(3)+2√(9)=12)", evaluateCalcString("2(3)+2√(9)") === 12);
+      check("Calc rejects div0 with error flag", evaluateCalcString("1/0") === null && State.calc.lastError === "div0");
       check("Calc rejects code injection", evaluateCalcString("window.location") === null);
 
-      // 6-7: PIN hashing & backup stripping
+      // 9-10: PIN hashing & backup stripping
       var hashed = hashPin("1234");
       check("PIN hash non-plaintext & deterministic", /^h_[0-9a-f]+$/.test(hashed) && hashed === hashPin("1234"));
       var origPin = State.settings.pinCode;
@@ -11660,15 +12236,20 @@ body.dark-mode #stockKeypadSheet {
       State.settings.pinCode = origPin;
       check("Exportable settings strips PIN", !("pinCode" in exportedSt));
 
-      // 8-10: Isolated synthetic financial, stock reconciliation & Excel XML tests
+      // 11-15: Isolated synthetic financial, stock reconciliation, Excel XML & CSV tests
       var testTs = Date.UTC(2099, 11, 31, 12, 0, 0);
       var testDate = toDateKey(testTs);
+      var nextTs = Date.UTC(2100, 0, 1, 12, 0, 0);
+      var nextDate = toDateKey(nextTs);
       var origProds = State.products;
       var origHist = State.history;
       var origExp = State.expenses;
       var origStock = State.dailyStock;
       try {
-        State.products = [{ id: 999901, name: "Test & Soap <A>", category: "Test", pcPrice: 10, price: 120, pack: 12, unit: "ctn" }];
+        State.products = [
+          { id: 999901, name: "Test & Soap <A>\u0007", category: "Test", pcPrice: 10, price: 120, pack: 12, unit: "ctn" },
+          { id: 999902, name: "=SUM(1,1) Idle", category: "Test", pcPrice: 5, price: 60, pack: 12, unit: "ctn" }
+        ];
         State.history = [{
           id: testTs * 1000 + 1,
           shop: "Test Shop",
@@ -11676,6 +12257,10 @@ body.dark-mode #stockKeypadSheet {
           cash: 120,
           transfer: 50,
           credit: 30,
+          payments: [
+            { id: 1, type: "Cash", amount: 120, settledDateKey: testDate },
+            { id: 2, type: "Transfer", amount: 50, settledDateKey: nextDate }
+          ],
           items: [
             { id: 1, key: "999901_csps", name: "Test & Soap <A>", price: 10, pack: 10, pieces: 12, csps: "1.2", qty: 1.2, total: 120 },
             { id: 2, key: "888888_csps", name: "Deleted SKU", price: 20, pack: 6, pieces: 4, csps: "0.4", qty: 0.4, total: 80 }
@@ -11686,12 +12271,16 @@ body.dark-mode #stockKeypadSheet {
         State.dailyStock[testDate] = { "999901": { yRet: "2", tIss: "0", tRet: "" } };
 
         var ledger = computeLedgerMetrics(testDate);
+        var nextLedger = computeLedgerMetrics(nextDate);
         var matchedSku = ledger.skuList && ledger.skuList.find(function(s) { return s.prodId === 999901; });
         check(
-          "Ledger cash/bank/credit/netCash & pack snapshot",
+          "Ledger cash/bank/credit/netCash, bankCount & pack snapshot",
           round2(ledger.dayRev) === 200 &&
           round2(ledger.dayCash) === 120 &&
-          round2(ledger.dayBank) === 50 &&
+          round2(ledger.dayBank) === 0 &&
+          ledger.bankCount === 0 &&
+          round2(nextLedger.dayBank) === 50 &&
+          nextLedger.bankCount === 1 &&
           round2(ledger.dayCredit) === 30 &&
           round2(ledger.dayCash - ledger.dayExp) === 100 &&
           matchedSku && matchedSku.pack === 10
@@ -11707,8 +12296,44 @@ body.dark-mode #stockKeypadSheet {
         var isZip = xlsxRes && xlsxRes.bytes && xlsxRes.bytes.length > 100
           && xlsxRes.bytes[0] === 0x50 && xlsxRes.bytes[1] === 0x4b && xlsxRes.bytes[2] === 0x03 && xlsxRes.bytes[3] === 0x04;
         check(
-          "Native .xlsx ZIP valid, escapes entities & keeps blank T. Return empty",
-          isZip && xlsxRes.sheet1Xml.indexOf("Test &amp; Soap &lt;A&gt;") !== -1 && xlsxRes.sheet1Xml.indexOf('<c r="H5" s="6"/>') !== -1
+          "Native .xlsx ZIP valid, strips control chars, escapes entities & keeps blank T. Return empty",
+          isZip
+            && xlsxRes.sheet1Xml.indexOf("Test &amp; Soap &lt;A&gt;") !== -1
+            && xlsxRes.sheet1Xml.indexOf("\u0007") === -1
+            && xlsxRes.sheet1Xml.indexOf('<c r="H5" s="6"/>') !== -1
+        );
+        check(
+          "Excel Day Summary excludes Idle SKUs from Matched count",
+          xlsxRes.sheet2Xml.indexOf('Matched SKUs') !== -1
+            && xlsxRes.sheet2Xml.indexOf('<c r="B6" s="10"><v>0</v></c>') !== -1
+        );
+        var csvOut = buildStockCsvFallback(testDate);
+        check(
+          "CSV export neutralizes formula injection",
+          csvOut.indexOf('"\'=SUM(1,1) Idle"') !== -1
+        );
+
+        // 16: Auto-pulled Y. Return consistency on next day (no manual entry yet)
+        var prevAuto = State.settings.autoPullYRet;
+        try {
+          State.settings.autoPullYRet = true;
+          State.dailyStock[testDate] = { "999901": { yRet: "2", tIss: "1", tRet: "1.3" } };
+          var nextXlsx = buildStockExcelXlsx(nextDate);
+          check(
+            "Auto-pulled Y. Return flows into next-day Excel export",
+            nextXlsx.sheet1Xml.indexOf('<c r="E5" s="6" t="inlineStr"><is><t>1.3</t></is></c>') !== -1
+          );
+        } finally {
+          State.settings.autoPullYRet = prevAuto;
+        }
+
+        // 17: Phone extraction ignores TIN/INV/# IDs while keeping real phone numbers
+        check(
+          "Phone parser extracts real numbers and skips TIN/# IDs",
+          extractPhoneFromShop("Abebe Shop 0911 22 33 44") === "0911223344"
+            && extractPhoneFromShop("Shop TIN 0012345678") === null
+            && extractPhoneFromShop("Shop #123456789") === null
+            && extractPhoneFromShop("Shop TIN 0012345678 +251 91 234 5678") === "+251912345678"
         );
       } finally {
         State.products = origProds;
@@ -11723,9 +12348,9 @@ body.dark-mode #stockKeypadSheet {
     var summary = { passed: passed, total: results.length, allPassed: passed === results.length, results: results };
     var lbl = document.getElementById("selfTestResultLbl");
     if (lbl) {
-      lbl.textContent = summary.allPassed
-        ? ("✓ " + passed + "/" + results.length + " checks passed")
-        : ("⚠ " + passed + "/" + results.length + " passed");
+      lbl.innerHTML = summary.allPassed
+        ? (uiIcon("check", "ui-ico-xs") + " <span>" + passed + "/" + results.length + " checks passed</span>")
+        : (uiIcon("alert", "ui-ico-xs") + " <span>" + passed + "/" + results.length + " passed</span>");
       lbl.style.color = summary.allPassed ? "var(--green)" : "var(--red)";
     }
     return summary;
@@ -11882,6 +12507,28 @@ body.dark-mode #stockKeypadSheet {
   updateCalcUI();
   updateSafetyStatusUI();
   armBackSentinel();
+  document.addEventListener("pointerdown", function(e) {
+    if (isReducedMotion()) return;
+    var target = e.target && e.target.closest ? e.target.closest(
+      ".btn-main, .btn-quick-cash, .btn-finish-order, .settings-menu-tile, .oled-key, .skp-key, .pin-key, .cat-chip, .btn-toolbar-act, .btn-mini, .hist-seg-btn"
+    ) : null;
+    if (!target || target.disabled) return;
+    var rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    target.classList.add("has-ripple");
+    var ripple = document.createElement("span");
+    ripple.className = "tap-ripple";
+    var size = Math.max(rect.width, rect.height) * 2.1;
+    ripple.style.width = size + "px";
+    ripple.style.height = size + "px";
+    ripple.style.left = (e.clientX - rect.left) + "px";
+    ripple.style.top = (e.clientY - rect.top) + "px";
+    target.appendChild(ripple);
+    var cleanup = function() { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); };
+    ripple.addEventListener("animationend", cleanup, { once: true });
+    setTimeout(cleanup, 600);
+  }, { passive: true });
+
   setTimeout(syncNavGlowBar, 30);
 })();
 </script>
@@ -11901,8 +12548,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         <span class="skp-sku" id="skpSkuName">Select SKU</span>
       </div>
       <div class="skp-tools">
-        <button type="button" class="skp-tool-btn" id="skpBtnPrev" aria-label="Previous SKU">↑</button>
-        <button type="button" class="skp-tool-btn" id="skpBtnSysKb" title="Use phone keyboard">⌨</button>
+        <button type="button" class="skp-tool-btn" id="skpBtnPrev" aria-label="Previous SKU"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+        <button type="button" class="skp-tool-btn" id="skpBtnSysKb" title="Use phone keyboard" aria-label="Use phone keyboard"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg></button>
         <button type="button" class="skp-tool-btn done-btn" id="skpBtnDone">Done</button>
       </div>
     </div>
@@ -11920,11 +12567,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <button type="button" class="skp-key" data-sk="1">1</button>
       <button type="button" class="skp-key" data-sk="2">2</button>
       <button type="button" class="skp-key" data-sk="3">3</button>
-      <button type="button" class="skp-key k-next" data-sk="NEXT"><span>Next</span><span style="font-size:16px;line-height:1;">↓</span></button>
+      <button type="button" class="skp-key k-next" data-sk="NEXT"><span>Next</span><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></button>
 
       <button type="button" class="skp-key" data-sk=".">.</button>
       <button type="button" class="skp-key" data-sk="0">0</button>
-      <button type="button" class="skp-key k-act" data-sk="BKSP" aria-label="Backspace">⌫</button>
+      <button type="button" class="skp-key k-act" data-sk="BKSP" aria-label="Backspace"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg></button>
     </div>
   </div>
 </div>
@@ -12064,8 +12711,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (btnPrev) btnPrev.style.display = meta.isStock ? 'inline-flex' : 'none';
     if (btnNext) {
       btnNext.innerHTML = meta.isStock
-        ? '<span>Next</span><span style="font-size:16px;line-height:1;">↓</span>'
-        : '<span>Done</span><span style="font-size:15px;line-height:1;">✓</span>';
+        ? '<span>Next</span><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>'
+        : '<span>Done</span><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
     }
     updateHeaderDisplay();
 
