@@ -1,0 +1,373 @@
+/* ==========================================================================
+   PREMIUM DESIGN & STRUCTURAL POLISH LAYER
+   Calibrated for Light, Warm, Dark & AMOLED — zero external dependencies
+   ========================================================================== */
+:root {
+  --r-card: 16px;
+  --r-sub: 11px;
+  --r-ctl: 10px;
+  --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px -10px rgba(15, 23, 42, 0.12);
+  --shadow-card-lg: 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 32px -16px rgba(15, 23, 42, 0.18);
+  --chrome-bg: rgba(248, 250, 252, 0.82);
+  --chrome-border: rgba(15, 23, 42, 0.09);
+  --hero-glow: radial-gradient(120% 90% at 100% 0%, var(--primary-soft) 0%, transparent 62%);
+}
+
+body.dark-mode {
+  --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-card-lg: 0 4px 12px rgba(0, 0, 0, 0.36), 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+  --chrome-bg: rgba(11, 15, 23, 0.84);
+  --chrome-border: rgba(148, 163, 184, 0.16);
+}
+
+body[data-surface="warm"] {
+  --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  --chrome-bg: rgba(245, 241, 232, 0.86);
+  --chrome-border: rgba(41, 37, 36, 0.11);
+}
+
+body.dark-mode[data-surface="amoled"] {
+  --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --chrome-bg: rgba(0, 0, 0, 0.86);
+  --chrome-border: rgba(148, 163, 184, 0.18);
+}
+
+/* Global typography, selection & keyboard focus polish */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Subtle slim scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Frosted glass header & bottom navigation dock */
+header {
+  background: var(--chrome-bg);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--chrome-border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.header-ctx-pill {
+  letter-spacing: 0.01em;
+  border: 1px solid var(--chrome-border);
+  box-shadow: var(--rim-light);
+}
+
+.bottom-nav-wrap {
+  background: var(--chrome-bg);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-top: 1px solid var(--chrome-border);
+  box-shadow: var(--rim-light), 0 -8px 24px -16px rgba(15, 23, 42, 0.18);
+}
+
+#navGlowBar {
+  height: 3px;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px var(--primary-border);
+}
+
+.nav-fab-btn {
+  box-shadow: var(--shadow-fab), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Ambient Hero Cards (Dashboard & Stock) */
+.dash-hero-card,
+#view-stock .stock-hero-card {
+  border-radius: var(--r-card);
+  border: 1px solid var(--border-subtle);
+  background: var(--hero-glow), var(--card-elevated);
+  box-shadow: var(--shadow-card-lg), var(--rim-light);
+}
+
+.dash-hero-val {
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.dash-stat-val,
+.st-kpi-val,
+.st-val-num,
+.kpi-pill-val,
+.pay-bar-total,
+.receipt-grand-pill {
+  letter-spacing: -0.018em;
+}
+
+.kpi-pill-lbl,
+.dash-stat-lbl,
+.st-kpi-lbl,
+.st-val-lbl,
+.st-inp-lbl,
+.st-foot-lbl {
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+/* Unified structured card surfaces across all views */
+.box,
+.dash-section-card,
+.dash-stat-box,
+.receipt-box,
+.settings-menu-tile {
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card), var(--rim-light);
+}
+
+.dash-stat-box {
+  border-radius: 14px;
+  padding: 12px 13px;
+  background: var(--card-elevated);
+}
+
+.dash-section-card,
+.box {
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+}
+
+.dash-sec-head,
+.dash-section-head {
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.dash-rank-item {
+  padding: 9px 2px;
+}
+
+.rank-num {
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+/* Segmented bars, tracks & progress sheen */
+.dash-ratio-track,
+.storage-meter-track,
+.dash-target-track {
+  border-radius: 999px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.rank-bar-fill,
+.dash-target-fill,
+.storage-meter-fill {
+  border-radius: 999px;
+}
+
+/* Toolbar & secondary buttons */
+.btn-toolbar-act {
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm), var(--rim-light);
+  letter-spacing: 0.005em;
+}
+
+/* History receipt cards */
+.receipt-box {
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.receipt-head {
+  padding: 11px 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.receipt-shop-title {
+  letter-spacing: -0.01em;
+}
+
+.receipt-act-btn {
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--rim-light);
+}
+
+.hist-seg {
+  border-radius: 11px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.hist-seg-btn.active {
+  box-shadow: var(--shadow-sm), var(--rim-light);
+}
+
+/* Stock reconciliation cards & inputs */
+#view-stock .stock-sku-card {
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card), var(--rim-light);
+}
+
+#view-stock .st-inp-box {
+  border-radius: var(--r-ctl) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+#view-stock .st-inp-box.skp-active-inp {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft), inset 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+#view-stock .stock-recon-foot {
+  border-radius: var(--r-sub);
+}
+
+/* POS register polish */
+.pos-cmd-bar {
+  border-radius: 12px;
+  box-shadow: var(--shadow-card), var(--rim-light);
+}
+
+.pos-item {
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card), var(--rim-light);
+}
+
+.pos-item.selected {
+  box-shadow: var(--shadow-selected), var(--rim-light);
+}
+
+.pos-item.active-target {
+  box-shadow: 0 0 0 1.5px var(--primary), 0 8px 20px -10px var(--primary-border), var(--rim-light);
+}
+
+.pos-name {
+  letter-spacing: -0.01em;
+}
+
+.pos-rate {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+
+.btn-quick-cash,
+.btn-finish-order {
+  border-radius: var(--r-ctl);
+  box-shadow: var(--shadow-blue), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.01em;
+}
+
+.btn-quick-cash {
+  box-shadow: 0 4px 14px -4px rgba(5, 150, 105, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Form controls (Catalog, Settings, Search, Notes) */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+textarea,
+select {
+  border-radius: var(--r-ctl);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+input[type="password"] {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-family: inherit;
+}
+
+input[type="password"]::placeholder {
+  color: var(--muted);
+}
+
+:is(input[type="text"], input[type="number"], input[type="password"], textarea):focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Settings & Theme swatches */
+.settings-menu-tile {
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+}
+
+.settings-tile-ico {
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.theme-surface-btn,
+.theme-accent-btn {
+  border-radius: var(--r-ctl);
+  box-shadow: var(--rim-light);
+}
+
+.theme-surface-btn.active,
+.theme-accent-btn.active {
+  box-shadow: 0 0 0 2px var(--primary-soft), var(--rim-light);
+}
+
+.theme-surf-dot,
+.theme-acc-dot {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Confirmation modal & PIN lock polish */
+.confirm-overlay.open {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.confirm-dialog {
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 56px -16px rgba(15, 23, 42, 0.38), var(--rim-light);
+}
+
+/* Built-in keypad & calculator tactile matte polish */
+#stockKeypadSheet {
+  border-top: 1px solid var(--chrome-border);
+  box-shadow: 0 -12px 34px -12px rgba(15, 23, 42, 0.24), var(--rim-light);
+}
+
+.skp-key,
+.oled-key {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+body.dark-mode .skp-key,
+body.dark-mode .oled-key {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.oled-key.eq-key,
+.skp-key.k-next {
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}

@@ -3,28 +3,41 @@
 Offline-first, zero-dependency mobile retail Point of Sale (POS) and daily van-stock reconciliation PWA.
 
 ## Key Features
-- **Fast Mobile POS**: Carton/piece (`cs.ps`) entry, quick cash checkout, split Cash/Bank/Credit payments, custom items, shop autocomplete, and synchronized built-in numpad.
-- **Direct Shop Calling**: One-tap call icon in **History** receipts and **Home → Unpaid Shops** whenever a shop name includes a phone number.
-- **Daily Van-Stock Reconciliation**: Tracks Yesterday's Return, Today's Issue, Today's Return, POS Sold, and variance (Short/Extra/OK), with touch-scroll-safe numpad input.
-- **Native Excel (`.xlsx`) Export**: Pure offline OOXML `.xlsx` generator with formatted **Stock Report** (frozen headers, live formulas) and **Day Summary** sheets—compatible with Excel Mobile, Google Sheets, and Desktop Excel.
-- **Inline-Editable Calculator**: Safe recursive-descent math parser, tap-anywhere blinking cursor editing, post-`=` expression editing, history tape reload, and 30-step Undo.
-- **Resilient Offline Storage**: Hybrid `localStorage` + IndexedDB (`MuhexPOS_Vault_DB`) persistence, 7-day backup overdue reminder, JSON export/import, and built-in 17-check financial/calculator self-test (`runMuhexSelfTests()`).
+- **Fast Mobile POS**: Carton/piece (`cs.ps`) entry, quick cash checkout, split Cash/Bank/Credit payments, custom items, shop autocomplete, in-place card updates, and synchronized built-in numpad.
+- **Direct Shop Calling**: One-tap call icon in **History** receipts and **Home → Unpaid Shops** whenever a shop name includes a phone number (ignoring `TIN`/`INV`/`ID`/`REF`/`ACC` numbers).
+- **Daily Van-Stock Reconciliation**: Tracks Yesterday's Return (auto-pulled consistently across UI, Excel, CSV, Copy Report, and Auto-Fill), Today's Issue, Today's Return, POS Sold, and variance (`Short` / `Extra` / `OK` / `Check T.Iss`).
+- **Native Excel (`.xlsx`) Export**: Pure offline OOXML `.xlsx` generator with formatted **Stock Report** (frozen headers, live formulas) and **Day Summary** sheets, plus formula-safe CSV fallback.
+- **Inline-Editable Calculator**: Safe recursive-descent math parser (chained percentages, nested `√`, implicit multiplication, division-by-zero feedback), blinking cursor editing, history tape reload, and 30-step Undo.
+- **Premium Multi-Theme UI**: Minimal outline SVG icon system, 4 surfaces (`Light`, `Warm`, `Dark`, `AMOLED`), 6 accent themes, frosted glass header/dock, spring motion with reduced-motion safety, and rolling KPI counters.
+- **Resilient Offline Storage**: Hybrid `localStorage` + IndexedDB (`MuhexPOS_Vault_DB`) persistence, undo safety snapshots, 7-day backup overdue reminder, JSON export/import, and built-in 17-check self-test (`runMuhexSelfTests()`).
 
-## Deploy to GitHub Pages
-1. Extract this zip and upload all files (`index.html`, `manifest.webmanifest`, `sw.js`, `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-monochrome-512.png`, and `README.md`) to your GitHub repository root.
-2. Open **Settings → Pages**, select **Deploy from a branch** (`main` / `/(root)`), and save.
-3. Open your GitHub Pages URL on your phone and tap **Add to Home Screen** for full offline PWA mode.
+## Development & Verification
 
-## Source Structure & Build
-Edit source files under `src/` (`src/template.html`, `src/styles/*.css`, `src/js/*.js`), then regenerate the single-file `index.html` with the zero-dependency Node.js bundler:
+Zero external packages are required — only Node.js `>=18`.
 
 ```bash
-node scripts/build.js          # Rebuild index.html from src/
-node scripts/build.js --check  # Verify index.html is up to date
+npm run build   # Rebuild single-file index.html from src/
+npm run check   # Verify index.html matches src/
+npm test        # Run sync, syntax, manifest, DOM, 17 self-tests & XLSX checks
 ```
 
-- `src/template.html`: HTML shell with `<!-- @styles -->`, `<!-- @app-js -->`, and `<!-- @include ... -->` markers.
-- `src/styles/`: Ordered stylesheets (`00-base.css` through `80-motion.css`).
-- `src/js/`: Ordered app modules (`01-state.js` through `11-tests-and-init.js`), plus `sw-register.js` and `keypad.js`.
-- `scripts/build.js`: Zero-dependency bundler (Node.js built-ins only) outputting `index.html` for GitHub Pages.
+GitHub Actions (`.github/workflows/ci.yml`) runs `npm test` automatically on every push and pull request to `main`.
 
+## Project Structure
+
+| Path | Description |
+| :--- | :--- |
+| `src/template.html` | HTML shell with `<!-- @styles -->`, `<!-- @app-js -->`, and `<!-- @include ... -->` markers |
+| `src/styles/` | Ordered stylesheets (`00-base.css` through `90-premium.css`) |
+| `src/js/` | Ordered app modules (`01-state.js` through `11-tests-and-init.js`), plus `sw-register.js` and `keypad.js` |
+| `scripts/build.js` | Zero-dependency bundler outputting single-file `index.html` |
+| `scripts/test.js` | Standalone verification suite (build sync, syntax, manifest, DOM IDs, self-tests, `.xlsx` check) |
+| `index.html` | Generated single-file PWA deployed to GitHub Pages |
+| `sw.js` | Service worker (`muhex-pos-v7`): network-first HTML, stale-while-revalidate assets |
+| `manifest.webmanifest` | PWA manifest with `any`, `maskable`, and `monochrome` icons |
+| `icon-*.png` | App icons (`180`, `192`, `512`, `maskable-512`, `monochrome-512`) |
+
+## Deploy to GitHub Pages
+1. Keep all root deployment files (`index.html`, `manifest.webmanifest`, `sw.js`, `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-monochrome-512.png`, and `README.md`) in your repository root.
+2. Open **Settings → Pages**, select **Deploy from a branch** (`main` / `/(root)`), and save.
+3. Open your GitHub Pages URL on your phone and tap **Add to Home Screen** for full offline PWA mode.
