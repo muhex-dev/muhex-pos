@@ -5484,6 +5484,461 @@ body.dark-mode .oled-key {
 .skp-key.k-next {
   box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
+/* ==========================================================================
+   DUAL-CALENDAR (ETHIOPIAN + GREGORIAN) DATE PICKER & TOOLBAR STEPPER
+   ========================================================================== */
+.date-selector-wrapper.has-stepper {
+  padding: 0 3px;
+  gap: 2px;
+  background: var(--card-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm), var(--rim-light);
+}
+
+.date-step-btn {
+  width: 24px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease-spring);
+}
+.date-step-btn:active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  transform: scale(0.9);
+}
+
+.date-picker-trigger {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  border-radius: 8px;
+  transition: background-color 0.16s ease;
+}
+.date-picker-trigger:active {
+  background: var(--primary-soft);
+}
+.date-picker-trigger > svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--primary);
+  stroke-width: 2.1;
+  fill: none;
+  flex-shrink: 0;
+}
+.date-trig-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.12;
+}
+.date-trig-main {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.date-trig-sub {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom Sheet Overlay */
+.dp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0;
+}
+.dp-overlay.open {
+  display: flex;
+  animation: dpFadeIn 0.2s ease both;
+}
+@keyframes dpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dpSheetUp {
+  from { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.dp-sheet {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+  box-shadow: 0 -16px 48px -12px rgba(15, 23, 42, 0.34), var(--rim-light);
+  animation: dpSheetUp 0.28s var(--ease-spring) both;
+}
+.dp-grabber {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 0 auto 10px;
+}
+
+.dp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.dp-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.dp-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dp-mode-seg {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+.dp-mode-btn {
+  height: 24px;
+  min-width: 36px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+.dp-mode-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+.dp-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Quick Pills */
+.dp-quick-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 11px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dp-quick-row::-webkit-scrollbar { display: none; }
+.dp-quick-pill {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease-spring);
+}
+.dp-quick-pill:active { transform: scale(0.95); }
+.dp-quick-pill.active {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.dp-quick-pill:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Month Navigation Bar */
+.dp-month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+}
+.dp-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-elevated);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.dp-nav-btn:active { transform: scale(0.92); }
+.dp-month-center {
+  text-align: center;
+  min-width: 0;
+}
+.dp-month-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.dp-month-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* Weekday Header + Day Grid */
+.dp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.dp-weekdays span {
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 0;
+}
+
+.dp-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  min-height: 228px;
+}
+.dp-cell {
+  position: relative;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s var(--ease-spring);
+}
+.dp-cell.dp-pad {
+  pointer-events: none;
+  cursor: default;
+}
+.dp-cell:not(.dp-pad):active {
+  transform: scale(0.92);
+}
+.dp-cell.is-future:not(.is-selected) .dp-num {
+  color: var(--muted);
+  opacity: 0.72;
+}
+.dp-cell.is-today:not(.is-selected) {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+.dp-cell.is-today:not(.is-selected) .dp-num {
+  color: var(--primary);
+}
+.dp-cell.is-selected {
+  background: var(--primary-grad);
+  border-color: transparent;
+  box-shadow: var(--shadow-blue);
+}
+.dp-cell.is-selected .dp-num,
+.dp-cell.is-selected .dp-sec {
+  color: #ffffff;
+}
+.dp-cell.is-selected .dp-sec {
+  opacity: 0.82;
+}
+.dp-cell.is-selected .dp-dot {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+.dp-sec {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dp-num {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dp-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  height: 5px;
+  margin-top: 3px;
+}
+.dp-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+.dp-dot.dot-sale { background: var(--green); }
+.dp-dot.dot-exp { background: var(--red); }
+.dp-dot.dot-stock { background: var(--primary); }
+
+/* Legend + Footer Summary */
+.dp-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.dp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dp-footer {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dp-foot-info {
+  min-width: 0;
+  flex: 1;
+}
+.dp-foot-dual {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dp-foot-meta {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.dp-jump-today {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Tablet/Desktop centered card variant */
+@media (min-width: 520px) {
+  .dp-overlay {
+    align-items: center;
+    padding: 16px;
+  }
+  .dp-sheet {
+    border-radius: 22px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 14px;
+  }
+}
+
+/* Keep tight 360px toolbars spacious */
+@media (max-width: 390px) {
+  .date-step-btn { width: 20px; }
+  .date-trig-main { font-size: 10.5px; }
+  .date-trig-sub { font-size: 8.5px; }
+}
 </style>
 </head>
 <body>
@@ -5505,6 +5960,57 @@ body.dark-mode .oled-key {
 </header>
 
 <div id="toast">Saved</div>
+
+<div id="datePickerModal" class="dp-overlay" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+  <div class="dp-sheet">
+    <div class="dp-grabber" aria-hidden="true"></div>
+    <div class="dp-head">
+      <div class="dp-title" id="dpTitle">Select Date</div>
+      <div class="dp-head-actions">
+        <div class="dp-mode-seg" id="dpModeSeg" role="group" aria-label="Calendar system">
+          <button type="button" class="dp-mode-btn active" data-dp-mode="gc">GC</button>
+          <button type="button" class="dp-mode-btn" data-dp-mode="ec">EC</button>
+        </div>
+        <button type="button" class="dp-close-btn" id="btnCloseDatePicker" aria-label="Close date picker"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+    </div>
+
+    <div class="dp-quick-row">
+      <button type="button" class="dp-quick-pill" id="dpQuickToday">Today</button>
+      <button type="button" class="dp-quick-pill" id="dpQuickYesterday">Yesterday</button>
+      <button type="button" class="dp-quick-pill" id="dpQuickLastActive">Last Active</button>
+      <button type="button" class="dp-quick-pill" id="dpQuickAll">All Dates</button>
+    </div>
+
+    <div class="dp-month-bar">
+      <button type="button" class="dp-nav-btn" id="dpPrevMonth" aria-label="Previous month"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <div class="dp-month-center">
+        <div class="dp-month-title" id="dpMonthTitle">December 2026</div>
+        <div class="dp-month-sub" id="dpMonthSub">Tahsas 2019 EC</div>
+      </div>
+      <button type="button" class="dp-nav-btn" id="dpNextMonth" aria-label="Next month"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+    </div>
+
+    <div class="dp-weekdays" aria-hidden="true">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div class="dp-days-grid" id="dpDaysGrid"></div>
+
+    <div class="dp-legend" aria-hidden="true">
+      <span class="dp-legend-item"><span class="dp-dot dot-sale"></span>Sales</span>
+      <span class="dp-legend-item"><span class="dp-dot dot-exp"></span>Expenses</span>
+      <span class="dp-legend-item"><span class="dp-dot dot-stock"></span>Stock / Notes</span>
+    </div>
+
+    <div class="dp-footer">
+      <div class="dp-foot-info">
+        <div class="dp-foot-dual" id="dpFootDual">Wed, 23 Dec 2026 • Tahsas 14, 2019 EC</div>
+        <div class="dp-foot-meta" id="dpFootMeta">No activity recorded on this day</div>
+      </div>
+      <button type="button" class="dp-jump-today" id="dpJumpToday" style="display:none;">Today</button>
+    </div>
+  </div>
+</div>
 
 <div id="appConfirmModal" class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="confirm-dialog">
@@ -5560,10 +6066,13 @@ body.dark-mode .oled-key {
      ========================================================================== -->
 <main id="view-dashboard" class="view active">
   <div class="dash-toolbar">
-    <div class="date-selector-wrapper">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="dailyReportSelector" aria-label="Filter dashboard by date"></select>
-      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    <div class="date-selector-wrapper has-stepper">
+      <button type="button" class="date-step-btn" data-date-step="-1" aria-label="Previous day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <button type="button" class="date-picker-trigger" id="dailyReportSelector" aria-label="Filter dashboard by date">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="date-trig-text"><span class="date-trig-main">Today</span><span class="date-trig-sub">EC</span></span>
+      </button>
+      <button type="button" class="date-step-btn" data-date-step="1" aria-label="Next day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
     </div>
     <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyDailyReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Report</span></button>
     <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnToggleExpForm"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
@@ -5740,10 +6249,13 @@ body.dark-mode .oled-key {
      ========================================================================== -->
 <main id="view-history" class="view">
   <div class="dash-toolbar">
-    <div class="date-selector-wrapper">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="histDateSelector" aria-label="Filter history by date"></select>
-      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    <div class="date-selector-wrapper has-stepper">
+      <button type="button" class="date-step-btn" data-date-step="-1" aria-label="Previous day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <button type="button" class="date-picker-trigger" id="histDateSelector" aria-label="Filter history by date">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="date-trig-text"><span class="date-trig-main">Today</span><span class="date-trig-sub">EC</span></span>
+      </button>
+      <button type="button" class="date-step-btn" data-date-step="1" aria-label="Next day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
     </div>
     <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnHistNewExp"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
   </div>
@@ -5791,10 +6303,13 @@ body.dark-mode .oled-key {
      ========================================================================== -->
 <main id="view-stock" class="view">
   <div class="dash-toolbar">
-    <div class="date-selector-wrapper">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="stockDateSelector" aria-label="Select stock reconciliation date"></select>
-      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    <div class="date-selector-wrapper has-stepper">
+      <button type="button" class="date-step-btn" data-date-step="-1" aria-label="Previous day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <button type="button" class="date-picker-trigger" id="stockDateSelector" aria-label="Select stock reconciliation date">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="date-trig-text"><span class="date-trig-main">Today</span><span class="date-trig-sub">EC</span></span>
+      </button>
+      <button type="button" class="date-step-btn" data-date-step="1" aria-label="Next day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
     </div>
     <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnPullYesterdayRet"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg><span>Y.Ret</span></button>
     <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyStockReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy</span></button>
@@ -6612,7 +7127,8 @@ body.dark-mode .oled-key {
       reduceMotion: false,
       pinCode: "",
       surfaceTheme: "light",
-      accentTheme: "blue"
+      accentTheme: "blue",
+      calendarMode: "gc"
     },
     histFilter: "all",
     histPageLimit: 40,
@@ -6795,6 +7311,134 @@ body.dark-mode .oled-key {
     return clean.split(" ").map(function(w) {
       return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
     }).join(" ");
+  }
+
+  /* ==========================================================================
+     2B. ETHIOPIAN <-> GREGORIAN CALENDAR HELPERS (EXACT JDN MATH)
+     Beyene-Kudlek / ICU4J epoch (ERA = 1723856), zero dependencies, timezone-safe
+     ========================================================================== */
+  var ET_ERA = 1723856;
+  var ET_MONTHS = [
+    "Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit",
+    "Megabit", "Miazia", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"
+  ];
+  var ET_MONTHS_SHORT = [
+    "Mes", "Tik", "Hid", "Tah", "Tir", "Yek",
+    "Meg", "Mia", "Gin", "Sen", "Ham", "Neh", "Pag"
+  ];
+  var GC_MONTHS_LONG = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+  var WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  function gregorianToJdn(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var y1 = y + 4800 - a;
+    var m1 = m + 12 * a - 3;
+    return d + Math.floor((153 * m1 + 2) / 5) + 365 * y1
+      + Math.floor(y1 / 4) - Math.floor(y1 / 100) + Math.floor(y1 / 400) - 32045;
+  }
+
+  function jdnToGregorian(jdn) {
+    var a = jdn + 32044;
+    var b = Math.floor((4 * a + 3) / 146097);
+    var c = a - Math.floor((146097 * b) / 4);
+    var d = Math.floor((4 * c + 3) / 1461);
+    var e = c - Math.floor((1461 * d) / 4);
+    var m = Math.floor((5 * e + 2) / 153);
+    return {
+      year: 100 * b + d - 4800 + Math.floor(m / 10),
+      month: m + 3 - 12 * Math.floor(m / 10),
+      day: e - Math.floor((153 * m + 2) / 5) + 1
+    };
+  }
+
+  function jdnToEthiopian(jdn) {
+    var offset = jdn - ET_ERA;
+    var r = ((offset % 1461) + 1461) % 1461;
+    var n = (r % 365) + 365 * Math.floor(r / 1460);
+    return {
+      year: 4 * Math.floor(offset / 1461) + Math.floor(r / 365) - Math.floor(r / 1460),
+      month: Math.floor(n / 30) + 1,
+      day: (n % 30) + 1
+    };
+  }
+
+  function ethiopianToJdn(y, m, d) {
+    return ET_ERA + 365 + 365 * (y - 1) + Math.floor(y / 4) + 30 * (m - 1) + d - 1;
+  }
+
+  function parseDateKeyParts(dk) {
+    var m = String(dk || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    return { year: parseInt(m[1], 10), month: parseInt(m[2], 10), day: parseInt(m[3], 10) };
+  }
+
+  function partsToDateKey(y, m, d) {
+    return String(y).padStart(4, "0") + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+
+  function isEthiopianLeapYear(etYear) {
+    return ((etYear % 4) + 4) % 4 === 3;
+  }
+
+  function getEthiopianMonthDays(etYear, etMonth) {
+    if (etMonth < 13) return 30;
+    return isEthiopianLeapYear(etYear) ? 6 : 5;
+  }
+
+  function getGregorianMonthDays(gy, gm) {
+    return new Date(gy, gm, 0).getDate();
+  }
+
+  function dateKeyToEthiopian(dk) {
+    var p = parseDateKeyParts(dk);
+    if (!p) return null;
+    var et = jdnToEthiopian(gregorianToJdn(p.year, p.month, p.day));
+    return {
+      year: et.year,
+      month: et.month,
+      day: et.day,
+      monthName: ET_MONTHS[et.month - 1] || "",
+      monthShort: ET_MONTHS_SHORT[et.month - 1] || "",
+      isLeap: isEthiopianLeapYear(et.year)
+    };
+  }
+
+  function ethiopianToDateKey(etYear, etMonth, etDay) {
+    var g = jdnToGregorian(ethiopianToJdn(etYear, etMonth, etDay));
+    return partsToDateKey(g.year, g.month, g.day);
+  }
+
+  function addDaysToDateKey(dk, deltaDays) {
+    var p = parseDateKeyParts(dk);
+    if (!p) return toDateKey(Date.now());
+    var g = jdnToGregorian(gregorianToJdn(p.year, p.month, p.day) + deltaDays);
+    return partsToDateKey(g.year, g.month, g.day);
+  }
+
+  function getDateKeyWeekday(dk) {
+    var p = parseDateKeyParts(dk);
+    if (!p) return 0;
+    // JDN 0 = Monday; (jdn + 1) % 7 yields 0=Sun..6=Sat
+    return (gregorianToJdn(p.year, p.month, p.day) + 1) % 7;
+  }
+
+  function formatEthiopianLabel(dk, includeYear) {
+    var et = dateKeyToEthiopian(dk);
+    if (!et) return String(dk || "");
+    return et.monthName + " " + et.day + (includeYear ? (", " + et.year + " EC") : "");
+  }
+
+  function formatEthiopianShort(dk) {
+    var et = dateKeyToEthiopian(dk);
+    if (!et) return String(dk || "");
+    return et.day + " " + et.monthShort + " " + String(et.year).slice(-2);
+  }
+
+  function getCalendarMode() {
+    return (State.settings && State.settings.calendarMode === "ec") ? "ec" : "gc";
   }
 
   /* ==========================================================================
@@ -7172,6 +7816,7 @@ body.dark-mode .oled-key {
     }
     if (["light", "warm", "dark", "amoled"].indexOf(stObj.surfaceTheme) !== -1) State.settings.surfaceTheme = stObj.surfaceTheme;
     if (["blue", "emerald", "violet", "amber", "rose", "slate"].indexOf(stObj.accentTheme) !== -1) State.settings.accentTheme = stObj.accentTheme;
+    if (stObj.calendarMode === "gc" || stObj.calendarMode === "ec") State.settings.calendarMode = stObj.calendarMode;
   }
 
   function safeStorageGet(key, fallback) {
@@ -8375,47 +9020,40 @@ body.dark-mode .oled-key {
 
   function syncDateSelectors() {
     var todayKey = toDateKey(Date.now());
-    var uniqueDates = {};
-    uniqueDates[todayKey] = true;
-    State.history.forEach(function(h) {
-      uniqueDates[toDateKey(h.id)] = true;
-      if (Array.isArray(h.payments)) {
-        h.payments.forEach(function(pm) {
-          if (pm && pm.settledDateKey && /^\d{4}-\d{2}-\d{2}$/.test(pm.settledDateKey)) {
-            uniqueDates[pm.settledDateKey] = true;
-          }
-        });
-      }
-    });
-    State.expenses.forEach(function(e) { uniqueDates[toDateKey(e.id)] = true; });
-    Object.keys(State.dailyStock || {}).forEach(function(k) { if (k && k !== "all") uniqueDates[k] = true; });
-    Object.keys(State.dailyNotes || {}).forEach(function(k) { if (k && k !== "all") uniqueDates[k] = true; });
-    delete uniqueDates["unknown"];
-    var dateKeys = Object.keys(uniqueDates).sort().reverse();
-    var dateSig = dateKeys.join(",");
-
     var targetVal = (State.selectedDateKey === "today") ? todayKey : State.selectedDateKey;
-    if (targetVal !== "all" && !uniqueDates[targetVal]) targetVal = todayKey;
+    if (targetVal !== "all" && !/^\d{4}-\d{2}-\d{2}$/.test(String(targetVal || ""))) {
+      targetVal = todayKey;
+    }
 
-    ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(selId) {
-      var sel = document.getElementById(selId);
-      if (!sel) return;
-      if (sel.getAttribute("data-sig") !== dateSig) {
-        sel.innerHTML = "";
-        dateKeys.forEach(function(dk) {
-          var opt = document.createElement("option");
-          opt.value = dk;
-          var niceDate = formatDateKeyLabel(dk);
-          opt.textContent = (dk === todayKey) ? "Today • " + niceDate : niceDate;
-          sel.appendChild(opt);
-        });
-        var allOpt = document.createElement("option");
-        allOpt.value = "all";
-        allOpt.textContent = "All Dates";
-        sel.appendChild(allOpt);
-        sel.setAttribute("data-sig", dateSig);
+    var mode = getCalendarMode();
+    var mainTxt = "";
+    var subTxt = "";
+    if (targetVal === "all") {
+      mainTxt = "All Dates";
+      subTxt = mode === "ec" ? "EC • GC Combined" : "GC • EC Combined";
+    } else {
+      var isToday = (targetVal === todayKey);
+      var gcShort = formatDateKeyLabel(targetVal);
+      var etShort = formatEthiopianShort(targetVal);
+      if (mode === "ec") {
+        mainTxt = isToday ? ("Today • " + etShort) : etShort;
+        subTxt = gcShort + " GC";
+      } else {
+        mainTxt = isToday ? ("Today • " + gcShort) : gcShort;
+        subTxt = etShort + " EC";
       }
-      sel.value = targetVal;
+    }
+
+    var sig = targetVal + "::" + mode + "::" + mainTxt + "::" + subTxt;
+    ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(btnId) {
+      var btn = document.getElementById(btnId);
+      if (!btn || btn.getAttribute("data-dp-sig") === sig) return;
+      var mainEl = btn.querySelector(".date-trig-main");
+      var subEl = btn.querySelector(".date-trig-sub");
+      if (mainEl) mainEl.textContent = mainTxt;
+      if (subEl) subEl.textContent = subTxt;
+      btn.setAttribute("data-dp-sig", sig);
+      btn.setAttribute("aria-label", "Change date: " + mainTxt + ", " + subTxt);
     });
 
     return targetVal;
@@ -8701,6 +9339,373 @@ body.dark-mode .oled-key {
       banner.style.color = "var(--green)";
       statusLbl.textContent = "Settled";
       outCred.textContent = "0.00";
+    }
+  }
+
+  /* ==========================================================================
+     6B. DUAL-CALENDAR (ETHIOPIAN + GREGORIAN) DATE PICKER BOTTOM SHEET
+     ========================================================================== */
+  var _dpViewState = {
+    mode: "gc",
+    gcYear: 2026,
+    gcMonth: 12,
+    etYear: 2019,
+    etMonth: 4
+  };
+
+  function isValidDateKey(dk) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(dk || ""));
+  }
+
+  function buildDateActivityMap() {
+    var map = {};
+    function ensure(dk) {
+      if (!isValidDateKey(dk)) return null;
+      if (!map[dk]) map[dk] = { orders: 0, settlements: 0, expenses: 0, stock: 0, notes: 0 };
+      return map[dk];
+    }
+    State.history.forEach(function(h) {
+      var bucket = ensure(toDateKey(h.id));
+      if (bucket) bucket.orders++;
+      if (Array.isArray(h.payments)) {
+        h.payments.forEach(function(pm) {
+          if (pm && pm.settledDateKey && pm.settledDateKey !== toDateKey(h.id)) {
+            var sBucket = ensure(pm.settledDateKey);
+            if (sBucket) sBucket.settlements++;
+          }
+        });
+      }
+    });
+    State.expenses.forEach(function(e) {
+      var bucket = ensure(toDateKey(e.id));
+      if (bucket) bucket.expenses++;
+    });
+    Object.keys(State.dailyStock || {}).forEach(function(dk) {
+      if (hasStockActivityOnDate(State.dailyStock[dk])) {
+        var bucket = ensure(dk);
+        if (bucket) bucket.stock++;
+      }
+    });
+    Object.keys(State.dailyNotes || {}).forEach(function(dk) {
+      var arr = State.dailyNotes[dk];
+      if (Array.isArray(arr) && arr.length > 0) {
+        var bucket = ensure(dk);
+        if (bucket) bucket.notes += arr.length;
+      }
+    });
+    return map;
+  }
+
+  function getLastActiveDateKey(todayKey, actMap) {
+    var keys = Object.keys(actMap || {}).sort().reverse();
+    return keys[0] || todayKey;
+  }
+
+  function setDatePickerMonthFromKey(dk) {
+    var safeDk = isValidDateKey(dk) ? dk : toDateKey(Date.now());
+    var gc = parseDateKeyParts(safeDk);
+    var et = dateKeyToEthiopian(safeDk);
+    if (gc) {
+      _dpViewState.gcYear = gc.year;
+      _dpViewState.gcMonth = gc.month;
+    }
+    if (et) {
+      _dpViewState.etYear = et.year;
+      _dpViewState.etMonth = et.month;
+    }
+  }
+
+  function selectDateKey(nextKey) {
+    var todayKey = toDateKey(Date.now());
+    if (nextKey === "all") {
+      State.selectedDateKey = "all";
+    } else if (nextKey === todayKey || nextKey === "today") {
+      State.selectedDateKey = "today";
+    } else if (isValidDateKey(nextKey)) {
+      State.selectedDateKey = nextKey;
+    } else {
+      State.selectedDateKey = "today";
+    }
+    State.histPageLimit = 40;
+    haptic(6);
+    render();
+  }
+
+  function stepSelectedDate(delta) {
+    var todayKey = toDateKey(Date.now());
+    var cur = syncDateSelectors();
+    if (cur === "all") {
+      selectDateKey(delta < 0 ? addDaysToDateKey(todayKey, -1) : todayKey);
+      return;
+    }
+    selectDateKey(addDaysToDateKey(cur, delta));
+  }
+
+  function isDatePickerOpen() {
+    var ov = document.getElementById("datePickerModal");
+    return !!(ov && ov.classList.contains("open"));
+  }
+
+  function openDatePicker() {
+    var ov = document.getElementById("datePickerModal");
+    if (!ov) return;
+    _dpViewState.mode = getCalendarMode();
+    var active = syncDateSelectors();
+    setDatePickerMonthFromKey(active === "all" ? toDateKey(Date.now()) : active);
+    renderDatePickerSheet();
+    ov.classList.add("open");
+    haptic(6);
+  }
+
+  function closeDatePicker() {
+    var ov = document.getElementById("datePickerModal");
+    if (ov) ov.classList.remove("open");
+  }
+
+  function shiftDatePickerMonth(delta) {
+    if (_dpViewState.mode === "ec") {
+      var m = _dpViewState.etMonth + delta;
+      var y = _dpViewState.etYear;
+      while (m > 13) { m -= 13; y++; }
+      while (m < 1) { m += 13; y--; }
+      _dpViewState.etYear = y;
+      _dpViewState.etMonth = m;
+    } else {
+      var gm = _dpViewState.gcMonth + delta;
+      var gy = _dpViewState.gcYear;
+      while (gm > 12) { gm -= 12; gy++; }
+      while (gm < 1) { gm += 12; gy--; }
+      _dpViewState.gcYear = gy;
+      _dpViewState.gcMonth = gm;
+    }
+    haptic(5);
+    renderDatePickerSheet();
+  }
+
+  function renderDatePickerSheet() {
+    var mode = _dpViewState.mode === "ec" ? "ec" : "gc";
+    var todayKey = toDateKey(Date.now());
+    var yesterdayKey = addDaysToDateKey(todayKey, -1);
+    var activeKey = syncDateSelectors();
+    var actMap = buildDateActivityMap();
+    var lastActiveKey = getLastActiveDateKey(todayKey, actMap);
+
+    // Calendar mode toggle
+    document.querySelectorAll("#dpModeSeg [data-dp-mode]").forEach(function(btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-dp-mode") === mode);
+    });
+
+    // Quick pills active states
+    var pillToday = document.getElementById("dpQuickToday");
+    var pillYest = document.getElementById("dpQuickYesterday");
+    var pillLast = document.getElementById("dpQuickLastActive");
+    var pillAll = document.getElementById("dpQuickAll");
+    if (pillToday) pillToday.classList.toggle("active", activeKey === todayKey);
+    if (pillYest) pillYest.classList.toggle("active", activeKey === yesterdayKey);
+    if (pillLast) {
+      pillLast.classList.toggle("active", activeKey === lastActiveKey && lastActiveKey !== todayKey && lastActiveKey !== yesterdayKey);
+      pillLast.disabled = !Object.keys(actMap).length;
+    }
+    if (pillAll) pillAll.classList.toggle("active", activeKey === "all");
+
+    // Month heading + secondary range subtitle + day cells
+    var cells = [];
+    var firstKey = "";
+    var lastKey = "";
+    var startDow = 0;
+    var primaryTitle = "";
+    var subTitle = "";
+
+    if (mode === "ec") {
+      var ey = _dpViewState.etYear;
+      var em = _dpViewState.etMonth;
+      var eDays = getEthiopianMonthDays(ey, em);
+      firstKey = ethiopianToDateKey(ey, em, 1);
+      lastKey = ethiopianToDateKey(ey, em, eDays);
+      startDow = getDateKeyWeekday(firstKey);
+      primaryTitle = (ET_MONTHS[em - 1] || "") + " " + ey + " EC";
+      var gStart = parseDateKeyParts(firstKey);
+      var gEnd = parseDateKeyParts(lastKey);
+      if (gStart && gEnd) {
+        subTitle = (gStart.month === gEnd.month && gStart.year === gEnd.year)
+          ? (MONTHS_SHORT[gStart.month - 1] + " " + gStart.day + "–" + gEnd.day + ", " + gStart.year)
+          : (MONTHS_SHORT[gStart.month - 1] + " " + gStart.day + " – " + MONTHS_SHORT[gEnd.month - 1] + " " + gEnd.day + ", " + gEnd.year);
+      }
+      for (var ed = 1; ed <= eDays; ed++) {
+        var dk = ethiopianToDateKey(ey, em, ed);
+        var gp = parseDateKeyParts(dk);
+        cells.push({ dk: dk, main: ed, sec: gp ? gp.day : "" });
+      }
+    } else {
+      var gy = _dpViewState.gcYear;
+      var gm = _dpViewState.gcMonth;
+      var gDays = getGregorianMonthDays(gy, gm);
+      firstKey = partsToDateKey(gy, gm, 1);
+      lastKey = partsToDateKey(gy, gm, gDays);
+      startDow = getDateKeyWeekday(firstKey);
+      primaryTitle = (GC_MONTHS_LONG[gm - 1] || "") + " " + gy;
+      var eStart = dateKeyToEthiopian(firstKey);
+      var eEnd = dateKeyToEthiopian(lastKey);
+      if (eStart && eEnd) {
+        subTitle = (eStart.month === eEnd.month && eStart.year === eEnd.year)
+          ? (eStart.monthName + " " + eStart.day + "–" + eEnd.day + ", " + eStart.year + " EC")
+          : (eStart.monthShort + " " + eStart.day + " – " + eEnd.monthShort + " " + eEnd.day + ", " + eEnd.year + " EC");
+      }
+      for (var gd = 1; gd <= gDays; gd++) {
+        var gdk = partsToDateKey(gy, gm, gd);
+        var ep = dateKeyToEthiopian(gdk);
+        cells.push({ dk: gdk, main: gd, sec: ep ? ep.day : "" });
+      }
+    }
+
+    var titleEl = document.getElementById("dpMonthTitle");
+    var subEl = document.getElementById("dpMonthSub");
+    if (titleEl) titleEl.textContent = primaryTitle;
+    if (subEl) subEl.textContent = subTitle;
+
+    var gridEl = document.getElementById("dpDaysGrid");
+    if (gridEl) {
+      var htmlParts = [];
+      for (var pad = 0; pad < startDow; pad++) {
+        htmlParts.push('<span class="dp-cell dp-pad" aria-hidden="true"></span>');
+      }
+      cells.forEach(function(cell) {
+        var isToday = cell.dk === todayKey;
+        var isSel = cell.dk === activeKey;
+        var isFuture = cell.dk > todayKey;
+        var act = actMap[cell.dk];
+        var cls = "dp-cell"
+          + (isToday ? " is-today" : "")
+          + (isSel ? " is-selected" : "")
+          + (isFuture ? " is-future" : "");
+        var dots = "";
+        if (act) {
+          if (act.orders > 0 || act.settlements > 0) dots += '<span class="dp-dot dot-sale"></span>';
+          if (act.expenses > 0) dots += '<span class="dp-dot dot-exp"></span>';
+          if (act.stock > 0 || act.notes > 0) dots += '<span class="dp-dot dot-stock"></span>';
+        }
+        var etFull = formatEthiopianLabel(cell.dk, true);
+        var gcFull = formatDateKeyLabel(cell.dk);
+        htmlParts.push(
+          '<button type="button" class="' + cls + '" data-dk="' + cell.dk + '" aria-label="' + escHtml(gcFull + " / " + etFull) + '">'
+          + '<span class="dp-sec">' + cell.sec + '</span>'
+          + '<span class="dp-num">' + cell.main + '</span>'
+          + '<span class="dp-dots">' + dots + '</span>'
+          + '</button>'
+        );
+      });
+      gridEl.innerHTML = htmlParts.join("");
+    }
+
+    // Selected-date footer summary
+    var footDual = document.getElementById("dpFootDual");
+    var footAct = document.getElementById("dpFootMeta");
+    var jumpBtn = document.getElementById("dpJumpToday");
+    if (footDual && footAct) {
+      if (activeKey === "all") {
+        footDual.textContent = "All Dates Combined";
+        footAct.textContent = State.history.length + " orders • " + State.expenses.length + " expenses";
+      } else {
+        var wd = WEEKDAYS_SHORT[getDateKeyWeekday(activeKey)] || "";
+        var gLbl = wd + ", " + formatDateKeyLabel(activeKey);
+        var eLbl = formatEthiopianLabel(activeKey, true);
+        footDual.textContent = mode === "ec" ? (eLbl + " • " + gLbl) : (gLbl + " • " + eLbl);
+        var a = actMap[activeKey];
+        if (!a) {
+          footAct.textContent = "No activity recorded on this day";
+        } else {
+          var meta = [];
+          if (a.orders > 0) meta.push(a.orders + (a.orders === 1 ? " order" : " orders"));
+          if (a.settlements > 0) meta.push(a.settlements + (a.settlements === 1 ? " settlement" : " settlements"));
+          if (a.expenses > 0) meta.push(a.expenses + (a.expenses === 1 ? " expense" : " expenses"));
+          if (a.stock > 0) meta.push("Stock");
+          if (a.notes > 0) meta.push(a.notes + (a.notes === 1 ? " note" : " notes"));
+          footAct.textContent = meta.join(" • ");
+        }
+      }
+    }
+    if (jumpBtn) {
+      var viewingTodayMonth = (mode === "ec")
+        ? (_dpViewState.etYear === (dateKeyToEthiopian(todayKey) || {}).year && _dpViewState.etMonth === (dateKeyToEthiopian(todayKey) || {}).month)
+        : (_dpViewState.gcYear === (parseDateKeyParts(todayKey) || {}).year && _dpViewState.gcMonth === (parseDateKeyParts(todayKey) || {}).month);
+      jumpBtn.style.display = (viewingTodayMonth && activeKey === todayKey) ? "none" : "inline-flex";
+    }
+  }
+
+  function bindDatePickerEvents() {
+    ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.onclick = openDatePicker;
+    });
+    document.querySelectorAll("[data-date-step]").forEach(function(btn) {
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        var delta = parseInt(this.getAttribute("data-date-step"), 10) || 0;
+        if (delta) stepSelectedDate(delta);
+      };
+    });
+
+    var modal = document.getElementById("datePickerModal");
+    if (!modal) return;
+    modal.onclick = function(e) {
+      if (e.target === modal) closeDatePicker();
+    };
+    var btnClose = document.getElementById("btnCloseDatePicker");
+    if (btnClose) btnClose.onclick = closeDatePicker;
+
+    var modeSeg = document.getElementById("dpModeSeg");
+    if (modeSeg) {
+      modeSeg.onclick = function(e) {
+        var b = e.target.closest("[data-dp-mode]");
+        if (!b) return;
+        var nextMode = b.getAttribute("data-dp-mode") === "ec" ? "ec" : "gc";
+        _dpViewState.mode = nextMode;
+        State.settings.calendarMode = nextMode;
+        var active = syncDateSelectors();
+        setDatePickerMonthFromKey(active === "all" ? toDateKey(Date.now()) : active);
+        saveStorage();
+        render();
+        renderDatePickerSheet();
+        haptic(6);
+      };
+    }
+
+    var prevBtn = document.getElementById("dpPrevMonth");
+    var nextBtn = document.getElementById("dpNextMonth");
+    if (prevBtn) prevBtn.onclick = function() { shiftDatePickerMonth(-1); };
+    if (nextBtn) nextBtn.onclick = function() { shiftDatePickerMonth(1); };
+
+    var pToday = document.getElementById("dpQuickToday");
+    var pYest = document.getElementById("dpQuickYesterday");
+    var pLast = document.getElementById("dpQuickLastActive");
+    var pAll = document.getElementById("dpQuickAll");
+    var jumpBtn = document.getElementById("dpJumpToday");
+
+    if (pToday) pToday.onclick = function() { selectDateKey("today"); closeDatePicker(); };
+    if (pYest) pYest.onclick = function() { selectDateKey(addDaysToDateKey(toDateKey(Date.now()), -1)); closeDatePicker(); };
+    if (pLast) pLast.onclick = function() {
+      var todayKey = toDateKey(Date.now());
+      selectDateKey(getLastActiveDateKey(todayKey, buildDateActivityMap()));
+      closeDatePicker();
+    };
+    if (pAll) pAll.onclick = function() { selectDateKey("all"); closeDatePicker(); };
+    if (jumpBtn) jumpBtn.onclick = function() {
+      var todayKey = toDateKey(Date.now());
+      setDatePickerMonthFromKey(todayKey);
+      selectDateKey("today");
+      renderDatePickerSheet();
+    };
+
+    var gridEl = document.getElementById("dpDaysGrid");
+    if (gridEl) {
+      gridEl.onclick = function(e) {
+        var cell = e.target.closest(".dp-cell[data-dk]");
+        if (!cell) return;
+        var dk = cell.getAttribute("data-dk");
+        if (!isValidDateKey(dk)) return;
+        selectDateKey(dk);
+        closeDatePicker();
+      };
     }
   }
 
@@ -11409,7 +12414,8 @@ body.dark-mode .oled-key {
           reduceMotion: false,
           pinCode: "",
           surfaceTheme: "light",
-          accentTheme: "blue"
+          accentTheme: "blue",
+          calendarMode: "gc"
         };
         applyAppTheme(false);
         State.posLayout = "grid";
@@ -12470,16 +13476,7 @@ body.dark-mode .oled-key {
       });
     };
 
-    ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) {
-        el.onchange = function() {
-          State.selectedDateKey = this.value;
-          State.histPageLimit = 40;
-          render();
-        };
-      }
-    });
+    bindDatePickerEvents();
 
 
     // Enter-key ergonomics across forms
@@ -12549,6 +13546,7 @@ body.dark-mode .oled-key {
       if (e.key === "Escape") {
         var cModal = document.getElementById("appConfirmModal");
         if (cModal && cModal.classList.contains("open")) { closeConfirmModal(); return; }
+        if (typeof isDatePickerOpen === "function" && isDatePickerOpen()) { closeDatePicker(); return; }
         if (State.payExpanded) { togglePayDrawer(false); return; }
         var expBox = document.getElementById("expenseFormBox");
         if (expBox && expBox.style.display !== "none") { expBox.style.display = "none"; return; }
@@ -12754,6 +13752,17 @@ body.dark-mode .oled-key {
             && extractPhoneFromShop("Shop #123456789") === null
             && extractPhoneFromShop("Shop TIN 0012345678 +251 91 234 5678") === "+251912345678"
         );
+
+        // 18: Ethiopian <-> Gregorian exact conversion & leap-year Pagume 6
+        var etToday = dateKeyToEthiopian("2026-12-23");
+        var etLeap = dateKeyToEthiopian("2027-09-11");
+        check(
+          "Ethiopian calendar conversion, Pagume 6 leap year & round-trip",
+          etToday && etToday.year === 2019 && etToday.month === 4 && etToday.day === 14
+            && etLeap && etLeap.year === 2019 && etLeap.month === 13 && etLeap.day === 6
+            && ethiopianToDateKey(2020, 1, 1) === "2027-09-12"
+            && ethiopianToDateKey(2019, 4, 29) === "2027-01-07"
+        );
       } finally {
         State.products = origProds;
         State.history = origHist;
@@ -12834,6 +13843,13 @@ body.dark-mode .oled-key {
     var cModal = document.getElementById("appConfirmModal");
     if (cModal && cModal.classList.contains("open")) {
       closeConfirmModal();
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 2b. Dual-calendar date picker bottom sheet
+    if (typeof isDatePickerOpen === "function" && isDatePickerOpen()) {
+      closeDatePicker();
       if (fromPopState) armBackSentinel();
       return true;
     }

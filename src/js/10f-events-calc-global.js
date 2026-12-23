@@ -162,16 +162,7 @@
       });
     };
 
-    ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) {
-        el.onchange = function() {
-          State.selectedDateKey = this.value;
-          State.histPageLimit = 40;
-          render();
-        };
-      }
-    });
+    bindDatePickerEvents();
 
 
     // Enter-key ergonomics across forms
@@ -241,6 +232,7 @@
       if (e.key === "Escape") {
         var cModal = document.getElementById("appConfirmModal");
         if (cModal && cModal.classList.contains("open")) { closeConfirmModal(); return; }
+        if (typeof isDatePickerOpen === "function" && isDatePickerOpen()) { closeDatePicker(); return; }
         if (State.payExpanded) { togglePayDrawer(false); return; }
         var expBox = document.getElementById("expenseFormBox");
         if (expBox && expBox.style.display !== "none") { expBox.style.display = "none"; return; }

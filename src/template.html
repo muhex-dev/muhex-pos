@@ -38,6 +38,57 @@
 
 <div id="toast">Saved</div>
 
+<div id="datePickerModal" class="dp-overlay" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+  <div class="dp-sheet">
+    <div class="dp-grabber" aria-hidden="true"></div>
+    <div class="dp-head">
+      <div class="dp-title" id="dpTitle">Select Date</div>
+      <div class="dp-head-actions">
+        <div class="dp-mode-seg" id="dpModeSeg" role="group" aria-label="Calendar system">
+          <button type="button" class="dp-mode-btn active" data-dp-mode="gc">GC</button>
+          <button type="button" class="dp-mode-btn" data-dp-mode="ec">EC</button>
+        </div>
+        <button type="button" class="dp-close-btn" id="btnCloseDatePicker" aria-label="Close date picker"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+    </div>
+
+    <div class="dp-quick-row">
+      <button type="button" class="dp-quick-pill" id="dpQuickToday">Today</button>
+      <button type="button" class="dp-quick-pill" id="dpQuickYesterday">Yesterday</button>
+      <button type="button" class="dp-quick-pill" id="dpQuickLastActive">Last Active</button>
+      <button type="button" class="dp-quick-pill" id="dpQuickAll">All Dates</button>
+    </div>
+
+    <div class="dp-month-bar">
+      <button type="button" class="dp-nav-btn" id="dpPrevMonth" aria-label="Previous month"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <div class="dp-month-center">
+        <div class="dp-month-title" id="dpMonthTitle">December 2026</div>
+        <div class="dp-month-sub" id="dpMonthSub">Tahsas 2019 EC</div>
+      </div>
+      <button type="button" class="dp-nav-btn" id="dpNextMonth" aria-label="Next month"><svg class="ui-ico ui-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+    </div>
+
+    <div class="dp-weekdays" aria-hidden="true">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div class="dp-days-grid" id="dpDaysGrid"></div>
+
+    <div class="dp-legend" aria-hidden="true">
+      <span class="dp-legend-item"><span class="dp-dot dot-sale"></span>Sales</span>
+      <span class="dp-legend-item"><span class="dp-dot dot-exp"></span>Expenses</span>
+      <span class="dp-legend-item"><span class="dp-dot dot-stock"></span>Stock / Notes</span>
+    </div>
+
+    <div class="dp-footer">
+      <div class="dp-foot-info">
+        <div class="dp-foot-dual" id="dpFootDual">Wed, 23 Dec 2026 • Tahsas 14, 2019 EC</div>
+        <div class="dp-foot-meta" id="dpFootMeta">No activity recorded on this day</div>
+      </div>
+      <button type="button" class="dp-jump-today" id="dpJumpToday" style="display:none;">Today</button>
+    </div>
+  </div>
+</div>
+
 <div id="appConfirmModal" class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="confirm-dialog">
     <div class="confirm-title" id="confirmTitle">Confirm Action</div>
@@ -92,10 +143,13 @@
      ========================================================================== -->
 <main id="view-dashboard" class="view active">
   <div class="dash-toolbar">
-    <div class="date-selector-wrapper">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="dailyReportSelector" aria-label="Filter dashboard by date"></select>
-      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    <div class="date-selector-wrapper has-stepper">
+      <button type="button" class="date-step-btn" data-date-step="-1" aria-label="Previous day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <button type="button" class="date-picker-trigger" id="dailyReportSelector" aria-label="Filter dashboard by date">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="date-trig-text"><span class="date-trig-main">Today</span><span class="date-trig-sub">EC</span></span>
+      </button>
+      <button type="button" class="date-step-btn" data-date-step="1" aria-label="Next day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
     </div>
     <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyDailyReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Report</span></button>
     <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnToggleExpForm"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
@@ -272,10 +326,13 @@
      ========================================================================== -->
 <main id="view-history" class="view">
   <div class="dash-toolbar">
-    <div class="date-selector-wrapper">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="histDateSelector" aria-label="Filter history by date"></select>
-      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    <div class="date-selector-wrapper has-stepper">
+      <button type="button" class="date-step-btn" data-date-step="-1" aria-label="Previous day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <button type="button" class="date-picker-trigger" id="histDateSelector" aria-label="Filter history by date">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="date-trig-text"><span class="date-trig-main">Today</span><span class="date-trig-sub">EC</span></span>
+      </button>
+      <button type="button" class="date-step-btn" data-date-step="1" aria-label="Next day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
     </div>
     <button type="button" class="btn-toolbar-act btn-exp-trigger" id="btnHistNewExp"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg><span>Expense</span></button>
   </div>
@@ -323,10 +380,13 @@
      ========================================================================== -->
 <main id="view-stock" class="view">
   <div class="dash-toolbar">
-    <div class="date-selector-wrapper">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-      <select id="stockDateSelector" aria-label="Select stock reconciliation date"></select>
-      <span style="color: var(--muted); display:inline-flex;"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+    <div class="date-selector-wrapper has-stepper">
+      <button type="button" class="date-step-btn" data-date-step="-1" aria-label="Previous day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <button type="button" class="date-picker-trigger" id="stockDateSelector" aria-label="Select stock reconciliation date">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="date-trig-text"><span class="date-trig-main">Today</span><span class="date-trig-sub">EC</span></span>
+      </button>
+      <button type="button" class="date-step-btn" data-date-step="1" aria-label="Next day"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
     </div>
     <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnPullYesterdayRet"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg><span>Y.Ret</span></button>
     <button type="button" class="btn-toolbar-act btn-report-trigger" id="btnCopyStockReport"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy</span></button>

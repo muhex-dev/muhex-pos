@@ -125,6 +125,7 @@
     }
     if (["light", "warm", "dark", "amoled"].indexOf(stObj.surfaceTheme) !== -1) State.settings.surfaceTheme = stObj.surfaceTheme;
     if (["blue", "emerald", "violet", "amber", "rose", "slate"].indexOf(stObj.accentTheme) !== -1) State.settings.accentTheme = stObj.accentTheme;
+    if (stObj.calendarMode === "gc" || stObj.calendarMode === "ec") State.settings.calendarMode = stObj.calendarMode;
   }
 
   function safeStorageGet(key, fallback) {

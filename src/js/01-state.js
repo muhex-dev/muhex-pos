@@ -28,7 +28,8 @@
       reduceMotion: false,
       pinCode: "",
       surfaceTheme: "light",
-      accentTheme: "blue"
+      accentTheme: "blue",
+      calendarMode: "gc"
     },
     histFilter: "all",
     histPageLimit: 40,

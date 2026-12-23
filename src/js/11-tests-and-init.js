@@ -122,6 +122,17 @@
             && extractPhoneFromShop("Shop #123456789") === null
             && extractPhoneFromShop("Shop TIN 0012345678 +251 91 234 5678") === "+251912345678"
         );
+
+        // 18: Ethiopian <-> Gregorian exact conversion & leap-year Pagume 6
+        var etToday = dateKeyToEthiopian("2026-12-23");
+        var etLeap = dateKeyToEthiopian("2027-09-11");
+        check(
+          "Ethiopian calendar conversion, Pagume 6 leap year & round-trip",
+          etToday && etToday.year === 2019 && etToday.month === 4 && etToday.day === 14
+            && etLeap && etLeap.year === 2019 && etLeap.month === 13 && etLeap.day === 6
+            && ethiopianToDateKey(2020, 1, 1) === "2027-09-12"
+            && ethiopianToDateKey(2019, 4, 29) === "2027-01-07"
+        );
       } finally {
         State.products = origProds;
         State.history = origHist;
@@ -202,6 +213,13 @@
     var cModal = document.getElementById("appConfirmModal");
     if (cModal && cModal.classList.contains("open")) {
       closeConfirmModal();
+      if (fromPopState) armBackSentinel();
+      return true;
+    }
+
+    // 2b. Dual-calendar date picker bottom sheet
+    if (typeof isDatePickerOpen === "function" && isDatePickerOpen()) {
+      closeDatePicker();
       if (fromPopState) armBackSentinel();
       return true;
     }

@@ -452,47 +452,40 @@
 
   function syncDateSelectors() {
     var todayKey = toDateKey(Date.now());
-    var uniqueDates = {};
-    uniqueDates[todayKey] = true;
-    State.history.forEach(function(h) {
-      uniqueDates[toDateKey(h.id)] = true;
-      if (Array.isArray(h.payments)) {
-        h.payments.forEach(function(pm) {
-          if (pm && pm.settledDateKey && /^\d{4}-\d{2}-\d{2}$/.test(pm.settledDateKey)) {
-            uniqueDates[pm.settledDateKey] = true;
-          }
-        });
-      }
-    });
-    State.expenses.forEach(function(e) { uniqueDates[toDateKey(e.id)] = true; });
-    Object.keys(State.dailyStock || {}).forEach(function(k) { if (k && k !== "all") uniqueDates[k] = true; });
-    Object.keys(State.dailyNotes || {}).forEach(function(k) { if (k && k !== "all") uniqueDates[k] = true; });
-    delete uniqueDates["unknown"];
-    var dateKeys = Object.keys(uniqueDates).sort().reverse();
-    var dateSig = dateKeys.join(",");
-
     var targetVal = (State.selectedDateKey === "today") ? todayKey : State.selectedDateKey;
-    if (targetVal !== "all" && !uniqueDates[targetVal]) targetVal = todayKey;
+    if (targetVal !== "all" && !/^\d{4}-\d{2}-\d{2}$/.test(String(targetVal || ""))) {
+      targetVal = todayKey;
+    }
 
-    ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(selId) {
-      var sel = document.getElementById(selId);
-      if (!sel) return;
-      if (sel.getAttribute("data-sig") !== dateSig) {
-        sel.innerHTML = "";
-        dateKeys.forEach(function(dk) {
-          var opt = document.createElement("option");
-          opt.value = dk;
-          var niceDate = formatDateKeyLabel(dk);
-          opt.textContent = (dk === todayKey) ? "Today • " + niceDate : niceDate;
-          sel.appendChild(opt);
-        });
-        var allOpt = document.createElement("option");
-        allOpt.value = "all";
-        allOpt.textContent = "All Dates";
-        sel.appendChild(allOpt);
-        sel.setAttribute("data-sig", dateSig);
+    var mode = getCalendarMode();
+    var mainTxt = "";
+    var subTxt = "";
+    if (targetVal === "all") {
+      mainTxt = "All Dates";
+      subTxt = mode === "ec" ? "EC • GC Combined" : "GC • EC Combined";
+    } else {
+      var isToday = (targetVal === todayKey);
+      var gcShort = formatDateKeyLabel(targetVal);
+      var etShort = formatEthiopianShort(targetVal);
+      if (mode === "ec") {
+        mainTxt = isToday ? ("Today • " + etShort) : etShort;
+        subTxt = gcShort + " GC";
+      } else {
+        mainTxt = isToday ? ("Today • " + gcShort) : gcShort;
+        subTxt = etShort + " EC";
       }
-      sel.value = targetVal;
+    }
+
+    var sig = targetVal + "::" + mode + "::" + mainTxt + "::" + subTxt;
+    ["dailyReportSelector", "histDateSelector", "stockDateSelector"].forEach(function(btnId) {
+      var btn = document.getElementById(btnId);
+      if (!btn || btn.getAttribute("data-dp-sig") === sig) return;
+      var mainEl = btn.querySelector(".date-trig-main");
+      var subEl = btn.querySelector(".date-trig-sub");
+      if (mainEl) mainEl.textContent = mainTxt;
+      if (subEl) subEl.textContent = subTxt;
+      btn.setAttribute("data-dp-sig", sig);
+      btn.setAttribute("aria-label", "Change date: " + mainTxt + ", " + subTxt);
     });
 
     return targetVal;
