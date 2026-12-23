@@ -29,7 +29,7 @@ function readDirSorted(dir, filterFn) {
 
 function buildHtml() {
   const cssFiles = readDirSorted(STYLES_DIR, (f) => f.endsWith(".css"));
-  const appJsFiles = readDirSorted(JS_DIR, (f) => /^\d{2}-.*\.js$/.test(f));
+  const appJsFiles = readDirSorted(JS_DIR, (f) => /^\d{2}[a-z]?-.*\.js$/.test(f));
 
   if (cssFiles.length === 0) throw new Error("No CSS files found in src/styles/");
   if (appJsFiles.length === 0) throw new Error("No app JS modules found in src/js/");

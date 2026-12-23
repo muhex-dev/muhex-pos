@@ -270,6 +270,7 @@ body.dark-mode .pin-brand-mark {
   border-radius: var(--r-pill);
   z-index: 200;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   pointer-events: none;
 }
 
@@ -2186,14 +2187,6 @@ header {
   scrollbar-width: thin;
 }
 
-#view-pos.active {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 10px 10px 10px;
-  gap: 7px;
-  overflow: hidden;
-}
-
 .box, .dash-hero-card, .dash-section-card, .stock-hero-card {
   padding: 13px;
   border-radius: 14px;
@@ -2423,11 +2416,6 @@ header {
   font-variant-numeric: tabular-nums;
 }
 
-.st-foot-col {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
 
 .st-foot-lbl {
   font-size: 8.5px;
@@ -2882,10 +2870,6 @@ input[type="text"], input[type="number"], textarea, select {
   from { opacity: 0; transform: translate3d(0, -6px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-@keyframes smoothToastIn {
-  from { opacity: 0; transform: translate(-50%, -10px) scale(0.96); }
-  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
-}
 @keyframes smoothModalIn {
   from { opacity: 0; transform: scale(0.94) translateY(8px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
@@ -2912,10 +2896,6 @@ input[type="text"], input[type="number"], textarea, select {
 .exp-drawer-box, .oled-drawer.open, .shop-suggest-bar.open {
   animation: smoothDrawerIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-#toast {
-  animation: smoothToastIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .bottom-nav { position: relative; }
 #navGlowBar {
   position: absolute;
@@ -2928,12 +2908,6 @@ input[type="text"], input[type="number"], textarea, select {
   pointer-events: none;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, width 0.2s ease;
   z-index: 4;
-}
-.nav-btn .ico {
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.nav-btn.active .ico {
-  transform: translateY(-1.5px);
 }
 .dash-ratio-seg, .rank-bar-fill, .pay-prog-seg {
   transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3059,15 +3033,6 @@ input[type="text"], input[type="number"], textarea, select {
     transition-duration: 0.01ms !important;
   }
 }
-#toast {
-  animation: toastSpringDrop 0.32s cubic-bezier(0.18, 1.18, 0.32, 1) both;
-}
-.nav-btn .ico {
-  transition: transform 0.24s cubic-bezier(0.18, 1.35, 0.32, 1);
-}
-.nav-btn.active .ico {
-  transform: translateY(-2.5px) scale(1.14);
-}
 .nav-fab-btn svg {
   transition: transform 0.3s cubic-bezier(0.18, 1.25, 0.32, 1);
 }
@@ -3127,9 +3092,6 @@ input[type="text"], input[type="number"], textarea, select {
   pointer-events: none;
   z-index: 999;
   animation: burstParticle 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-#toast {
-  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 #toast.toast-ok {
   background: rgba(5, 122, 85, 0.95);

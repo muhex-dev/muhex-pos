@@ -287,6 +287,7 @@ body.dark-mode .pin-brand-mark {
   border-radius: var(--r-pill);
   z-index: 200;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   pointer-events: none;
 }
 
@@ -2203,14 +2204,6 @@ header {
   scrollbar-width: thin;
 }
 
-#view-pos.active {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 10px 10px 10px;
-  gap: 7px;
-  overflow: hidden;
-}
-
 .box, .dash-hero-card, .dash-section-card, .stock-hero-card {
   padding: 13px;
   border-radius: 14px;
@@ -2440,11 +2433,6 @@ header {
   font-variant-numeric: tabular-nums;
 }
 
-.st-foot-col {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
 
 .st-foot-lbl {
   font-size: 8.5px;
@@ -2899,10 +2887,6 @@ input[type="text"], input[type="number"], textarea, select {
   from { opacity: 0; transform: translate3d(0, -6px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-@keyframes smoothToastIn {
-  from { opacity: 0; transform: translate(-50%, -10px) scale(0.96); }
-  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
-}
 @keyframes smoothModalIn {
   from { opacity: 0; transform: scale(0.94) translateY(8px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
@@ -2929,10 +2913,6 @@ input[type="text"], input[type="number"], textarea, select {
 .exp-drawer-box, .oled-drawer.open, .shop-suggest-bar.open {
   animation: smoothDrawerIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-#toast {
-  animation: smoothToastIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .bottom-nav { position: relative; }
 #navGlowBar {
   position: absolute;
@@ -2945,12 +2925,6 @@ input[type="text"], input[type="number"], textarea, select {
   pointer-events: none;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, width 0.2s ease;
   z-index: 4;
-}
-.nav-btn .ico {
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.nav-btn.active .ico {
-  transform: translateY(-1.5px);
 }
 .dash-ratio-seg, .rank-bar-fill, .pay-prog-seg {
   transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3076,15 +3050,6 @@ input[type="text"], input[type="number"], textarea, select {
     transition-duration: 0.01ms !important;
   }
 }
-#toast {
-  animation: toastSpringDrop 0.32s cubic-bezier(0.18, 1.18, 0.32, 1) both;
-}
-.nav-btn .ico {
-  transition: transform 0.24s cubic-bezier(0.18, 1.35, 0.32, 1);
-}
-.nav-btn.active .ico {
-  transform: translateY(-2.5px) scale(1.14);
-}
 .nav-fab-btn svg {
   transition: transform 0.3s cubic-bezier(0.18, 1.25, 0.32, 1);
 }
@@ -3144,9 +3109,6 @@ input[type="text"], input[type="number"], textarea, select {
   pointer-events: none;
   z-index: 999;
   animation: burstParticle 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-#toast {
-  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 #toast.toast-ok {
   background: rgba(5, 122, 85, 0.95);
@@ -3638,23 +3600,8 @@ button:focus-visible, select:focus-visible, .pos-item:focus-visible, .dash-stat-
 
 /* ==========================================================================
    LAUNCH POLISH: SMOOTH INTERACTIVE ANIMATIONS & MODERN CONTROLS
+   (View transitions & card cascades live in 80-motion.css)
    ========================================================================== */
-body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card, .stock-hero-card, .receipt-box {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.18s ease;
-}
-
-@keyframes viewSlideNext {
-  from { opacity: 0; transform: translate3d(14px, 0, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes viewSlidePrev {
-  from { opacity: 0; transform: translate3d(-14px, 0, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes viewRisePos {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
 @keyframes microPop {
   0% { transform: scale(1); }
   45% { transform: scale(1.1); }
@@ -3663,16 +3610,6 @@ body, header, .bottom-nav-wrap, .box, .dash-hero-card, .dash-section-card, .stoc
 @keyframes rowFadeSlide {
   from { opacity: 0; transform: translate3d(0, -5px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-.view.active.anim-from-right {
-  animation: viewSlideNext 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.view.active.anim-from-left {
-  animation: viewSlidePrev 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.view.active.anim-from-fab {
-  animation: viewRisePos 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .pay-bar-total.total-pop, .nav-cart-badge.badge-pop, .header-ctx-pill.pill-bump {
   animation: microPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -11244,7 +11181,7 @@ body.dark-mode .oled-key {
   }
 
 
-  function bindEvents() {
+  function bindSettingsAndModalEvents() {
     document.getElementById("btnConfirmCancel").onclick = closeConfirmModal;
     document.getElementById("appConfirmModal").onclick = function(e) {
       if (e.target === this) closeConfirmModal();
@@ -11499,6 +11436,9 @@ body.dark-mode .oled-key {
       enforceSingleDecimalInput(document.getElementById(id), false);
     });
 
+  }
+
+  function bindNavDashboardAndHistoryEvents() {
     document.getElementById("bottomNav").onclick = function(e) {
       var btn = e.target.closest(".nav-btn");
       if (!btn) return;
@@ -11588,104 +11528,6 @@ body.dark-mode .oled-key {
       render();
     };
 
-    document.getElementById("categoryChips").onclick = function(e) {
-      var chip = e.target.closest(".cat-chip");
-      if (!chip) return;
-      var nextCat = chip.getAttribute("data-cat") || "all";
-      var prevCat = State.activeCategory || "all";
-      document.querySelectorAll("#categoryChips .cat-chip").forEach(function(c) {
-        c.classList.toggle("active", c === chip);
-      });
-      State.activeCategory = nextCat;
-      if (chip.scrollIntoView) {
-        try { chip.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (err) {}
-      }
-      setOrderExpanded(false);
-      render();
-      if (nextCat.toLowerCase() !== prevCat.toLowerCase() && !isReducedMotion()) {
-        triggerPulseClass(document.getElementById("posGrid"), "pos-filter-in");
-      }
-    };
-
-    document.getElementById("btnOpenSearch").onclick = function() { setOrderExpanded(false); setCmdMode("search"); };
-    document.getElementById("btnCloseSearch").onclick = function() { setCmdMode("default"); };
-    document.getElementById("btnOpenCustom").onclick = function() { setCmdMode("custom"); };
-    document.getElementById("btnCloseCustom").onclick = function() { setCmdMode("default"); };
-    document.getElementById("btnTogglePayDrawer").onclick = function(e) {
-      if (e.target.closest("#btnQuickCashSave")) return;
-      togglePayDrawer();
-    };
-    document.getElementById("payBackdrop").onclick = function() { togglePayDrawer(false); };
-
-    var inpShopEl = document.getElementById("inpShop");
-    inpShopEl.onfocus = function() { renderShopSuggestChips(true); };
-    inpShopEl.oninput = function() {
-      saveDraftStorage();
-      renderShopSuggestChips(true);
-    };
-    inpShopEl.onblur = function() {
-      setTimeout(function() { renderShopSuggestChips(false); }, 120);
-    };
-    document.getElementById("inpBankRef").oninput = saveDraftStorage;
-
-    document.getElementById("btnCancelEditOrder").onclick = function() {
-      requireConfirmation(this, "Cancel?", function() {
-        clearOrderState();
-        render();
-        notify("Cancelled");
-      });
-    };
-
-    document.getElementById("btnQuickCashSave").onclick = function(e) {
-      e.stopPropagation();
-      if (State.cart.length === 0) return notify("Empty Cart");
-      var t = calcOrderTotals();
-      if (t.grand <= 0) return notify("Invalid Total");
-      var editId = document.getElementById("editOrderId").value;
-      var hasSplitPays = State.currentPayments.length > 0;
-      var executeQuickCash = function() {
-        var shop = document.getElementById("inpShop").value.trim() || "Walk-in";
-        var now = new Date();
-        var existingRec = editId ? State.history.find(function(h) { return String(h.id) === String(editId); }) : null;
-        var rec = {
-          id: existingRec ? existingRec.id : generateUid(),
-          shop: shop,
-          date: existingRec ? existingRec.date : formatShortDate(now, true),
-          items: JSON.parse(JSON.stringify(State.cart)),
-          payments: [{ id: generateUid(), type: "Cash", amount: t.grand }],
-          grand: t.grand,
-          cash: t.grand,
-          transfer: 0,
-          credit: 0,
-          bankRef: ""
-        };
-        if (_isSavingOrder) return;
-        _isSavingOrder = true;
-        try {
-          if (existingRec) State.history = State.history.map(function(h) { return h.id === rec.id ? rec : h; });
-          else {
-            State.history.unshift(rec);
-            State.selectedDateKey = "today";
-            State.histFilter = "all";
-            var hs = document.getElementById("inpHistSearch");
-            if (hs) hs.value = "";
-          }
-          clearOrderState();
-          saveStorage();
-          fireSuccessBurst();
-          switchView("history");
-          notify("Saved");
-        } finally {
-          setTimeout(function() { _isSavingOrder = false; }, 300);
-        }
-      };
-      if (editId || hasSplitPays) {
-        requireConfirmation(this, "All Cash?", executeQuickCash);
-      } else {
-        executeQuickCash();
-      }
-    };
-
     document.getElementById("expQuickCats").onclick = function(e) {
       var pill = e.target.closest(".exp-cat-pill");
       if (!pill) return;
@@ -11713,19 +11555,6 @@ body.dark-mode .oled-key {
       saveStorage();
       render();
       notify("Saved");
-    };
-
-    document.getElementById("btnAddCashPay").onclick = function() { haptic(8); addPayment("Cash"); };
-    document.getElementById("btnAddTransPay").onclick = function() { haptic(8); addPayment("Transfer"); };
-
-
-    document.getElementById("bankQuickChips").onclick = function(e) {
-      var chip = e.target.closest("[data-bk]");
-      if (!chip) return;
-      var inp = document.getElementById("inpBankRef");
-      var bk = chip.getAttribute("data-bk");
-      inp.value = inp.value ? inp.value + " / " + bk : bk;
-      saveDraftStorage();
     };
 
     document.getElementById("histFilterBar").onclick = function(e) {
@@ -11809,6 +11638,37 @@ body.dark-mode .oled-key {
       render();
     };
 
+    function debounceRender(delayMs) {
+      var timer = null;
+      return function() {
+        clearTimeout(timer);
+        timer = setTimeout(render, delayMs);
+      };
+    }
+    var debouncedRender = debounceRender(120);
+    document.getElementById("inpFilter").oninput = debouncedRender;
+    document.getElementById("inpHistSearch").oninput = debouncedRender;
+    document.getElementById("inpCatalogSearch").oninput = debouncedRender;
+    document.getElementById("inpStockSearch").oninput = debouncedRender;
+
+    document.getElementById("btnWipeHistory").onclick = function() {
+      if (State.history.length === 0 && State.expenses.length === 0 && Object.keys(State.dailyStock).length === 0 && Object.keys(State.dailyNotes).length === 0) return;
+      requireConfirmation(this, "Wipe All?", function() {
+        saveSafetySnapshot("Before Reset");
+        State.history = [];
+        State.expenses = [];
+        State.dailyStock = {};
+        State.dailyNotes = {};
+        clearOrderState();
+        saveStorage();
+        render();
+        notify("Logs Reset");
+      });
+    };
+
+  }
+
+  function bindStockEvents() {
     document.getElementById("stockFilterBar").onclick = function(e) {
       var btn = e.target.closest(".hist-seg-btn");
       if (!btn) return;
@@ -11818,11 +11678,6 @@ body.dark-mode .oled-key {
 
     document.getElementById("btnClearStockSearch").onclick = function() {
       document.getElementById("inpStockSearch").value = "";
-      render();
-    };
-
-    document.getElementById("btnClearCatalogSearch").onclick = function() {
-      document.getElementById("inpCatalogSearch").value = "";
       render();
     };
 
@@ -11935,87 +11790,6 @@ body.dark-mode .oled-key {
         render();
         notify("Day Stock Reset");
       });
-    };
-
-    function debounceRender(delayMs) {
-      var timer = null;
-      return function() {
-        clearTimeout(timer);
-        timer = setTimeout(render, delayMs);
-      };
-    }
-    var debouncedRender = debounceRender(120);
-    document.getElementById("inpFilter").oninput = debouncedRender;
-    document.getElementById("inpHistSearch").oninput = debouncedRender;
-    document.getElementById("inpCatalogSearch").oninput = debouncedRender;
-    document.getElementById("inpStockSearch").oninput = debouncedRender;
-
-    document.getElementById("btnUniM5").onclick = function() { adjustActiveTarget(-5); };
-    document.getElementById("btnUniMinus").onclick = function() { adjustActiveTarget(-1); };
-    document.getElementById("btnUniPlus").onclick = function() { adjustActiveTarget(1); };
-    document.getElementById("btnUniP5").onclick = function() { adjustActiveTarget(5); };
-
-    document.getElementById("inpUniQty").onclick = function() { this.select(); };
-    document.getElementById("inpUniQty").onchange = function() {
-      var target = getActiveTarget();
-      if (!target) return;
-      if (target.mode === "product" && target.prod) {
-        var pk = Math.max(1, target.prod.pack || 1);
-        var pcs = parseCtnPcToPieces(this.value, pk);
-        setCartItemPieces(target.prod, pcs);
-      } else {
-        var val = sanitizePositiveNumber(this.value, 4);
-        if (val <= 0) {
-          if (target.cartItem) State.cart = State.cart.filter(function(c) { return c.key !== target.cartItem.key; });
-        } else if (target.cartItem) {
-          target.cartItem.qty = val;
-          target.cartItem.total = round2(val * target.cartItem.price);
-        }
-        saveDraftStorage();
-        render();
-      }
-    };
-
-    document.getElementById("btnUniUnitCycle").onclick = function() {
-      var target = getActiveTarget();
-      if (!target || target.mode !== "product" || !target.prod) return;
-      var p = target.prod;
-      var cur = p.unit || "ctn";
-      p.unit = (cur === "ctn") ? "pc" : (cur === "pc" ? "doz" : "ctn");
-      State.activeCartKey = getProductCartKey(p);
-      saveStorage();
-      render();
-    };
-
-    document.getElementById("uniUnitSeg").onclick = function(e) {
-      var btn = e.target.closest(".uni-seg-btn");
-      if (!btn) return;
-      var target = getActiveTarget();
-      if (!target || target.mode !== "product" || !target.prod) return;
-      var nextUnit = btn.getAttribute("data-unit");
-      if (nextUnit !== "ctn" && nextUnit !== "pc" && nextUnit !== "doz") return;
-      target.prod.unit = nextUnit;
-      State.activeCartKey = getProductCartKey(target.prod);
-      saveStorage();
-      render();
-    };
-
-    document.getElementById("posLayoutToggle").onclick = function() {
-      State.posLayout = (State.posLayout === "list") ? "grid" : "list";
-      render();
-    };
-
-    document.getElementById("btnUniZero").onclick = function() {
-      var target = getActiveTarget();
-      if (!target) return;
-      if (target.mode === "product" && target.prod) {
-        setCartItemPieces(target.prod, 0);
-      } else if (target.cartItem) {
-        State.cart = State.cart.filter(function(c) { return c.key !== target.cartItem.key; });
-        State.activeCartKey = null;
-        saveDraftStorage();
-        render();
-      }
     };
 
     document.getElementById("btnPullYesterdayRet").onclick = function() {
@@ -12133,6 +11907,188 @@ body.dark-mode .oled-key {
       copyTextUniversal(lines.join("\n"), function() { notify("Copied"); });
     };
 
+  }
+
+  function bindPosEvents() {
+    document.getElementById("categoryChips").onclick = function(e) {
+      var chip = e.target.closest(".cat-chip");
+      if (!chip) return;
+      var nextCat = chip.getAttribute("data-cat") || "all";
+      var prevCat = State.activeCategory || "all";
+      document.querySelectorAll("#categoryChips .cat-chip").forEach(function(c) {
+        c.classList.toggle("active", c === chip);
+      });
+      State.activeCategory = nextCat;
+      if (chip.scrollIntoView) {
+        try { chip.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (err) {}
+      }
+      setOrderExpanded(false);
+      render();
+      if (nextCat.toLowerCase() !== prevCat.toLowerCase() && !isReducedMotion()) {
+        triggerPulseClass(document.getElementById("posGrid"), "pos-filter-in");
+      }
+    };
+
+    document.getElementById("btnOpenSearch").onclick = function() { setOrderExpanded(false); setCmdMode("search"); };
+    document.getElementById("btnCloseSearch").onclick = function() { setCmdMode("default"); };
+    document.getElementById("btnOpenCustom").onclick = function() { setCmdMode("custom"); };
+    document.getElementById("btnCloseCustom").onclick = function() { setCmdMode("default"); };
+    document.getElementById("btnTogglePayDrawer").onclick = function(e) {
+      if (e.target.closest("#btnQuickCashSave")) return;
+      togglePayDrawer();
+    };
+    document.getElementById("payBackdrop").onclick = function() { togglePayDrawer(false); };
+
+    var inpShopEl = document.getElementById("inpShop");
+    inpShopEl.onfocus = function() { renderShopSuggestChips(true); };
+    inpShopEl.oninput = function() {
+      saveDraftStorage();
+      renderShopSuggestChips(true);
+    };
+    inpShopEl.onblur = function() {
+      setTimeout(function() { renderShopSuggestChips(false); }, 120);
+    };
+    document.getElementById("inpBankRef").oninput = saveDraftStorage;
+
+    document.getElementById("btnCancelEditOrder").onclick = function() {
+      requireConfirmation(this, "Cancel?", function() {
+        clearOrderState();
+        render();
+        notify("Cancelled");
+      });
+    };
+
+    document.getElementById("btnQuickCashSave").onclick = function(e) {
+      e.stopPropagation();
+      if (State.cart.length === 0) return notify("Empty Cart");
+      var t = calcOrderTotals();
+      if (t.grand <= 0) return notify("Invalid Total");
+      var editId = document.getElementById("editOrderId").value;
+      var hasSplitPays = State.currentPayments.length > 0;
+      var executeQuickCash = function() {
+        var shop = document.getElementById("inpShop").value.trim() || "Walk-in";
+        var now = new Date();
+        var existingRec = editId ? State.history.find(function(h) { return String(h.id) === String(editId); }) : null;
+        var rec = {
+          id: existingRec ? existingRec.id : generateUid(),
+          shop: shop,
+          date: existingRec ? existingRec.date : formatShortDate(now, true),
+          items: JSON.parse(JSON.stringify(State.cart)),
+          payments: [{ id: generateUid(), type: "Cash", amount: t.grand }],
+          grand: t.grand,
+          cash: t.grand,
+          transfer: 0,
+          credit: 0,
+          bankRef: ""
+        };
+        if (_isSavingOrder) return;
+        _isSavingOrder = true;
+        try {
+          if (existingRec) State.history = State.history.map(function(h) { return h.id === rec.id ? rec : h; });
+          else {
+            State.history.unshift(rec);
+            State.selectedDateKey = "today";
+            State.histFilter = "all";
+            var hs = document.getElementById("inpHistSearch");
+            if (hs) hs.value = "";
+          }
+          clearOrderState();
+          saveStorage();
+          fireSuccessBurst();
+          switchView("history");
+          notify("Saved");
+        } finally {
+          setTimeout(function() { _isSavingOrder = false; }, 300);
+        }
+      };
+      if (editId || hasSplitPays) {
+        requireConfirmation(this, "All Cash?", executeQuickCash);
+      } else {
+        executeQuickCash();
+      }
+    };
+
+    document.getElementById("btnAddCashPay").onclick = function() { haptic(8); addPayment("Cash"); };
+    document.getElementById("btnAddTransPay").onclick = function() { haptic(8); addPayment("Transfer"); };
+
+
+    document.getElementById("bankQuickChips").onclick = function(e) {
+      var chip = e.target.closest("[data-bk]");
+      if (!chip) return;
+      var inp = document.getElementById("inpBankRef");
+      var bk = chip.getAttribute("data-bk");
+      inp.value = inp.value ? inp.value + " / " + bk : bk;
+      saveDraftStorage();
+    };
+
+    document.getElementById("btnUniM5").onclick = function() { adjustActiveTarget(-5); };
+    document.getElementById("btnUniMinus").onclick = function() { adjustActiveTarget(-1); };
+    document.getElementById("btnUniPlus").onclick = function() { adjustActiveTarget(1); };
+    document.getElementById("btnUniP5").onclick = function() { adjustActiveTarget(5); };
+
+    document.getElementById("inpUniQty").onclick = function() { this.select(); };
+    document.getElementById("inpUniQty").onchange = function() {
+      var target = getActiveTarget();
+      if (!target) return;
+      if (target.mode === "product" && target.prod) {
+        var pk = Math.max(1, target.prod.pack || 1);
+        var pcs = parseCtnPcToPieces(this.value, pk);
+        setCartItemPieces(target.prod, pcs);
+      } else {
+        var val = sanitizePositiveNumber(this.value, 4);
+        if (val <= 0) {
+          if (target.cartItem) State.cart = State.cart.filter(function(c) { return c.key !== target.cartItem.key; });
+        } else if (target.cartItem) {
+          target.cartItem.qty = val;
+          target.cartItem.total = round2(val * target.cartItem.price);
+        }
+        saveDraftStorage();
+        render();
+      }
+    };
+
+    document.getElementById("btnUniUnitCycle").onclick = function() {
+      var target = getActiveTarget();
+      if (!target || target.mode !== "product" || !target.prod) return;
+      var p = target.prod;
+      var cur = p.unit || "ctn";
+      p.unit = (cur === "ctn") ? "pc" : (cur === "pc" ? "doz" : "ctn");
+      State.activeCartKey = getProductCartKey(p);
+      saveStorage();
+      render();
+    };
+
+    document.getElementById("uniUnitSeg").onclick = function(e) {
+      var btn = e.target.closest(".uni-seg-btn");
+      if (!btn) return;
+      var target = getActiveTarget();
+      if (!target || target.mode !== "product" || !target.prod) return;
+      var nextUnit = btn.getAttribute("data-unit");
+      if (nextUnit !== "ctn" && nextUnit !== "pc" && nextUnit !== "doz") return;
+      target.prod.unit = nextUnit;
+      State.activeCartKey = getProductCartKey(target.prod);
+      saveStorage();
+      render();
+    };
+
+    document.getElementById("posLayoutToggle").onclick = function() {
+      State.posLayout = (State.posLayout === "list") ? "grid" : "list";
+      render();
+    };
+
+    document.getElementById("btnUniZero").onclick = function() {
+      var target = getActiveTarget();
+      if (!target) return;
+      if (target.mode === "product" && target.prod) {
+        setCartItemPieces(target.prod, 0);
+      } else if (target.cartItem) {
+        State.cart = State.cart.filter(function(c) { return c.key !== target.cartItem.key; });
+        State.activeCartKey = null;
+        saveDraftStorage();
+        render();
+      }
+    };
+
     document.getElementById("btnAddCustom").onclick = function() {
       var n = document.getElementById("cusName").value.trim();
       var p = sanitizePositiveNumber(document.getElementById("cusPrice").value, 4);
@@ -12209,19 +12165,12 @@ body.dark-mode .oled-key {
       }
     };
 
-    document.getElementById("btnWipeHistory").onclick = function() {
-      if (State.history.length === 0 && State.expenses.length === 0 && Object.keys(State.dailyStock).length === 0 && Object.keys(State.dailyNotes).length === 0) return;
-      requireConfirmation(this, "Wipe All?", function() {
-        saveSafetySnapshot("Before Reset");
-        State.history = [];
-        State.expenses = [];
-        State.dailyStock = {};
-        State.dailyNotes = {};
-        clearOrderState();
-        saveStorage();
-        render();
-        notify("Logs Reset");
-      });
+  }
+
+  function bindCatalogBackupEvents() {
+    document.getElementById("btnClearCatalogSearch").onclick = function() {
+      document.getElementById("inpCatalogSearch").value = "";
+      render();
     };
 
     document.getElementById("btnCancelSkuEdit").onclick = resetSkuForm;
@@ -12355,6 +12304,9 @@ body.dark-mode .oled-key {
       });
     };
 
+  }
+
+  function bindCalcAndGlobalEvents() {
     // Calculator bindings
     document.getElementById("btnOledHistory").onclick = function(e) {
       e.stopPropagation();
@@ -12667,6 +12619,15 @@ body.dark-mode .oled-key {
     });
 
 
+  }
+
+  function bindEvents() {
+    bindSettingsAndModalEvents();
+    bindNavDashboardAndHistoryEvents();
+    bindStockEvents();
+    bindPosEvents();
+    bindCatalogBackupEvents();
+    bindCalcAndGlobalEvents();
   }
 
   function runMuhexSelfTests() {
