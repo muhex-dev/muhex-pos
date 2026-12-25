@@ -140,7 +140,7 @@ function main() {
   const patched = scriptBlocks[0]
     .replace(
       "window.runMuhexSelfTests = runMuhexSelfTests;",
-      "window.runMuhexSelfTests = runMuhexSelfTests; window.__api = { State, animateNumericRoll, buildStockExcelXlsx, buildStockCsvFallback, extractPhoneFromShop };"
+      "window.runMuhexSelfTests = runMuhexSelfTests; window.__api = { State, animateNumericRoll, buildStockExcelXlsx, buildStockCsvFallback, extractPhoneFromShop, extractGistId, summarizeBackupJson, buildBackupFileName, buildSnapshotFileName, computeBackupChecksum, buildNextCloudManifest, getCloudConfig, saveCloudConfig, clearCloudConfig, getBackupJson };"
     )
     .replace(/loadStorage\(\);[\s\S]*setTimeout\(syncNavGlowBar, 30\);/, "");
 
@@ -180,6 +180,47 @@ function main() {
   assert.strictEqual(api.extractPhoneFromShop("INV-20261223"), null);
   assert.strictEqual(api.extractPhoneFromShop("ACC: 1000123456789"), null);
   console.log("  [PASS] CSV auto-pull, Check T.Iss, and phone parser guards");
+
+  assert.strictEqual(api.extractGistId("0123456789abcdef0123456789abcdef"), "0123456789abcdef0123456789abcdef");
+  assert.strictEqual(api.extractGistId("https://gist.github.com/muhex-dev/0123456789abcdef0123456789abcdef"), "0123456789abcdef0123456789abcdef");
+  assert.strictEqual(api.extractGistId("not-a-gist-id"), "");
+  api.saveCloudConfig({ token: "ghp_SUPERSECRETTOKEN123", gistId: "0123456789abcdef0123456789abcdef" });
+  assert.strictEqual(api.getCloudConfig().token, "ghp_SUPERSECRETTOKEN123");
+  const exportedJson = api.getBackupJson();
+  assert.ok(!exportedJson.includes("SUPERSECRETTOKEN"), "Backup JSON must NEVER leak GitHub token");
+  const sum = api.summarizeBackupJson(exportedJson);
+  assert.strictEqual(sum.ok, true);
+  assert.strictEqual(sum.skuCount, 1);
+  assert.match(sum.checksum, /^chk_[0-9a-f]{16}$/);
+  assert.notStrictEqual(api.computeBackupChecksum(exportedJson + " "), sum.checksum, "Checksum must detect single-char tampering");
+  assert.strictEqual(api.summarizeBackupJson("{}").ok, false);
+  assert.ok(api.buildBackupFileName().endsWith(".json"));
+  const snapA = api.buildSnapshotFileName("2026-12-25T07:20:00Z", "aaaa");
+  const snapB = api.buildSnapshotFileName("2026-12-25T07:20:00Z", "bbbb");
+  assert.strictEqual(snapA, "backup_2026-12-25_07-20-00_aaaa.json");
+  assert.notStrictEqual(snapA, snapB);
+  const existingManifest = {
+    schema: 1,
+    snapshots: [{ id: "old1", file: snapA, createdAt: "2026-12-24T10:00:00Z", label: "Day 1", skuCount: 5, orderCount: 10, noteCount: 2, sizeKb: 4, checksum: sum.checksum }]
+  };
+  const gistFiles = {
+    "muhex-pos-backup.json": { size: 2048, truncated: false, content: exportedJson },
+    "backup_2026-12-23_08-00-00_orph.json": { size: 1024, truncated: false, content: exportedJson }
+  };
+  const futureIso = new Date(Date.now() + 60000).toISOString();
+  const nextManifest = api.buildNextCloudManifest(existingManifest, gistFiles, {
+    id: "new2", file: snapB, createdAt: futureIso, label: "End of Day", skuCount: 12, orderCount: 40, noteCount: 3, sizeKb: 9, checksum: sum.checksum
+  });
+  assert.strictEqual(nextManifest.snapshots.length, 4, "Must preserve prior snapshot + reconcile legacy & orphan files");
+  assert.strictEqual(nextManifest.snapshots[0].file, snapB, "Newest snapshot must be first");
+  assert.ok(nextManifest.snapshots.some((s) => s.file === snapA), "Old snapshot must NEVER be dropped");
+  assert.ok(nextManifest.snapshots.some((s) => s.file === "muhex-pos-backup.json" && s.legacy), "Legacy backup must remain visible");
+  assert.ok(nextManifest.snapshots.some((s) => s.file === "backup_2026-12-23_08-00-00_orph.json"), "Orphaned snapshot must be recovered");
+  api.clearCloudConfig();
+  assert.strictEqual(api.getCloudConfig().token, "");
+  const cloudSrc = read("src/js/04b-cloud-backup.js");
+  assert.ok(!/fileMap\[[^\]]+\]\s*=\s*null/.test(cloudSrc), "Append-only cloud backup must NEVER delete Gist files with null");
+  console.log("  [PASS] Immutable cloud snapshots, checksum, legacy recovery & zero-delete guards");
 
   console.log("\n6. Generated .xlsx ZIP & XML check");
   const xlsx = api.buildStockExcelXlsx("2099-01-02");

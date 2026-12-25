@@ -34,7 +34,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm test` automatically on eve
 | `scripts/build.js` | Zero-dependency bundler outputting single-file `index.html` |
 | `scripts/test.js` | Standalone verification suite (build sync, syntax, manifest, DOM IDs, self-tests, `.xlsx` check) |
 | `index.html` | Generated single-file PWA deployed to GitHub Pages |
-| `sw.js` | Service worker (`muhex-pos-v11`): network-first HTML, stale-while-revalidate assets |
+| `sw.js` | Service worker (`muhex-pos-v12`): network-first HTML, stale-while-revalidate assets |
 | `manifest.webmanifest` | PWA manifest with `any`, `maskable`, and `monochrome` icons |
 | `icon-*.png` | App icons (`180`, `192`, `512`, `maskable-512`, `monochrome-512`) |
 

@@ -1,0 +1,374 @@
+/* ==========================================================================
+   CLOUD BACKUP (PRIVATE GITHUB GIST) & RESTORE SHEET
+   Calibrated for Light, Warm, Dark & AMOLED themes
+   ========================================================================== */
+.cloud-status-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--r-sub);
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 10px;
+}
+
+.cloud-status-main {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cloud-status-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.cloud-actions-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cloud-label-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.cloud-label-input::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.cloud-act-btn {
+  height: 38px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border);
+  background: var(--card-elevated);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.cloud-act-btn:active {
+  transform: scale(0.97);
+}
+
+.cloud-act-btn.is-primary {
+  background: var(--primary-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--shadow-blue);
+}
+
+.cloud-act-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+.cloud-setup-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cloud-setup-toggle:hover {
+  color: var(--text);
+  border-color: var(--primary-border);
+}
+
+.cloud-setup-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cloud-field-lbl {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.cloud-token-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cloud-setup-panel input[type="text"],
+.cloud-setup-panel input[type="password"] {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cloud-setup-panel input::placeholder {
+  font-family: inherit;
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.cloud-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cloud-guide {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.48;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sub);
+  padding: 7px 10px;
+}
+
+.cloud-guide summary {
+  font-weight: 800;
+  color: var(--primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cloud-guide ol {
+  margin: 6px 0 2px;
+  padding-left: 16px;
+}
+
+.cloud-guide li {
+  margin-bottom: 3px;
+}
+
+.cloud-inline-msg {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: var(--r-sub);
+  display: none;
+  line-height: 1.38;
+  margin-bottom: 8px;
+}
+
+.cloud-inline-msg.is-ok {
+  display: block;
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+
+.cloud-inline-msg.is-warn {
+  display: block;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+
+.cloud-inline-msg.is-err {
+  display: block;
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+
+/* Restore picker & preview bottom sheet */
+.cloud-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 0 8px;
+  cursor: pointer;
+}
+
+.cloud-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cloud-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.cloud-meta-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sub);
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.cloud-meta-val {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cloud-meta-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.cloud-rev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 8px 0 6px;
+  padding-right: 2px;
+}
+
+.cloud-rev-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sub);
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.14s ease;
+}
+
+.cloud-rev-item:hover {
+  border-color: var(--primary-border);
+}
+
+.cloud-rev-item:active {
+  transform: scale(0.985);
+}
+
+.cloud-rev-item.is-latest {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.cloud-rev-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cloud-rev-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.cloud-rev-date {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.cloud-rev-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.cloud-modal-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cloud-save-copy-btn {
+  width: 100%;
+  height: 32px;
+  margin-top: 8px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.cloud-save-copy-btn:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.cloud-btn-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}

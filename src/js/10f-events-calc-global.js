@@ -232,6 +232,8 @@
       if (e.key === "Escape") {
         var cModal = document.getElementById("appConfirmModal");
         if (cModal && cModal.classList.contains("open")) { closeConfirmModal(); return; }
+        var clModal = document.getElementById("cloudRestoreModal");
+        if (clModal && clModal.classList.contains("open")) { clModal.classList.remove("open"); return; }
         if (typeof isDatePickerOpen === "function" && isDatePickerOpen()) { closeDatePicker(); return; }
         if (State.payExpanded) { togglePayDrawer(false); return; }
         var expBox = document.getElementById("expenseFormBox");

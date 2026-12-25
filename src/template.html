@@ -99,6 +99,40 @@
   </div>
 </div>
 
+<div id="cloudRestoreModal" class="dp-overlay" role="dialog" aria-modal="true" aria-labelledby="cloudRestoreTitle">
+  <div class="dp-sheet">
+    <div class="dp-grabber" aria-hidden="true"></div>
+    <div class="dp-head">
+      <div class="dp-title" id="cloudRestoreTitle">Saved Cloud Backups</div>
+      <button type="button" class="dp-close" id="btnCloudModalClose" aria-label="Close cloud backup dialog">&times;</button>
+    </div>
+    <div id="cloudHistoryBody" style="display:none;">
+      <div class="cloud-inline-msg" id="cloudModalWarn" role="status"></div>
+      <div class="cloud-status-sub" id="cloudListSubtitle">Every backup is kept permanently. Tap any backup to inspect and restore it.</div>
+      <div class="cloud-rev-list" id="cloudRevList"></div>
+    </div>
+    <div id="cloudRestoreBody" style="display:none;">
+      <button type="button" class="cloud-back-btn" id="btnCloudBackToList">&larr; All Saved Backups</button>
+      <div class="cloud-preview-head">
+        <div class="cloud-status-sub" id="cloudRestoreSubtitle"></div>
+        <span class="tag t-cash" id="lblCloudIntegrityTag" style="display:none;">Verified</span>
+      </div>
+      <div class="cloud-meta-grid">
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaSkus">0</div><div class="cloud-meta-lbl">SKUs</div></div>
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaOrders">0</div><div class="cloud-meta-lbl">Orders</div></div>
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaExpenses">0</div><div class="cloud-meta-lbl">Expenses</div></div>
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaNotes">0</div><div class="cloud-meta-lbl">Notes</div></div>
+      </div>
+      <div class="cloud-status-sub" id="cloudRestoreFoot">Merge adds missing records without deleting local ones. Replace saves a safety snapshot first.</div>
+      <div class="cloud-modal-btns">
+        <button type="button" class="cloud-act-btn is-primary" id="btnCloudDoMerge">Merge Missing</button>
+        <button type="button" class="cloud-act-btn" id="btnCloudDoReplace" style="color:var(--red); border-color:var(--red-border);">Replace All</button>
+      </div>
+      <button type="button" class="cloud-save-copy-btn" id="btnCloudSaveCopy">Download .json Copy of This Backup</button>
+    </div>
+  </div>
+</div>
+
 <div id="pinLockOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-label="App PIN Lock">
   <div class="pin-card">
     <div class="pin-brand-mark" aria-hidden="true">
@@ -1008,10 +1042,11 @@
     <div class="setting-row">
       <div class="setting-row-lbl">
         <span class="setting-row-title">Quick Backup &amp; Restore</span>
-        <span class="setting-row-sub">Export or load a .json backup file</span>
+        <span class="setting-row-sub">Download, share to Telegram/Drive, or load .json</span>
       </div>
-      <div class="row-auto">
-        <button type="button" class="btn-mini b-pay" id="btnSettingsDownloadBackup" style="height:30px; padding:0 9px;">Download</button>
+      <div class="cloud-btn-wrap">
+        <button type="button" class="btn-mini b-pay" id="btnSettingsShareBackup" style="height:30px; padding:0 9px;">Share</button>
+        <button type="button" class="btn-mini b-edit" id="btnSettingsDownloadBackup" style="height:30px; padding:0 9px;">Download</button>
         <button type="button" class="btn-mini b-edit" id="btnSettingsCopyBackup" style="height:30px; padding:0 9px;">Copy</button>
         <button type="button" class="btn-mini b-edit" id="btnSettingsRestoreBackup" style="height:30px; padding:0 9px;">Restore</button>
       </div>
@@ -1023,6 +1058,63 @@
         <span class="setting-row-sub">Restore default settings (keeps all data)</span>
       </div>
       <button type="button" class="btn-mini b-del" id="btnResetSettings" style="height:30px; padding:0 10px;">Reset</button>
+    </div>
+  </div>
+
+  <div class="box" id="cloudBackupBox">
+    <div class="box-head">
+      <span>Cloud Backup (GitHub Gist)</span>
+      <span class="tag t-debt" id="lblCloudStatusTag">Not Connected</span>
+    </div>
+
+    <div class="cloud-status-box">
+      <div class="cloud-status-main" id="lblCloudStatusMain">Every backup saved permanently</div>
+      <div class="cloud-status-sub" id="lblCloudStatusSub">Connect a GitHub token once. Each backup saves as its own immutable file — old backups are never overwritten or deleted.</div>
+    </div>
+
+    <div class="cloud-inline-msg" id="cloudInlineMsg" role="status" aria-live="polite"></div>
+
+    <input id="inpCloudBackupLabel" class="cloud-label-input" type="text" maxlength="48" placeholder="Optional label (e.g. End of Day, Phone 1)">
+
+    <div class="cloud-actions-row">
+      <button type="button" class="cloud-act-btn is-primary" id="btnCloudBackupNow">Backup Now</button>
+      <button type="button" class="cloud-act-btn" id="btnCloudRestore">Restore</button>
+    </div>
+
+    <button type="button" class="cloud-setup-toggle" id="btnCloudToggleSetup" aria-expanded="false" aria-controls="cloudSetupPanel">
+      <span id="lblCloudSetupToggle">Cloud Setup &amp; Token</span>
+      <span id="lblCloudSetupChev">&#9662;</span>
+    </button>
+
+    <div class="cloud-setup-panel" id="cloudSetupPanel" style="display:none;">
+      <div>
+        <label class="cloud-field-lbl" for="inpCloudToken">GitHub Token (stored on this device only)</label>
+        <div class="cloud-token-row">
+          <input id="inpCloudToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_... or ghp_...">
+          <button type="button" class="btn-mini b-edit" id="btnCloudToggleTokenVis" style="height:36px; padding:0 10px;">Show</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="cloud-field-lbl" for="inpCloudGistId">Private Gist ID or URL (optional)</label>
+        <input id="inpCloudGistId" type="text" autocomplete="off" spellcheck="false" placeholder="Leave blank to auto-create a private Gist">
+      </div>
+
+      <div class="cloud-setup-actions">
+        <button type="button" class="btn-mini b-pay" id="btnCloudSaveCfg" style="height:32px; padding:0 12px;">Save Connection</button>
+        <button type="button" class="btn-mini b-edit" id="btnCloudCopyGistId" style="height:32px; padding:0 10px; display:none;">Copy Gist ID</button>
+        <button type="button" class="btn-mini b-del" id="btnCloudDisconnect" style="height:32px; padding:0 10px; display:none;">Disconnect</button>
+      </div>
+
+      <details class="cloud-guide">
+        <summary>How to get a free private GitHub token</summary>
+        <ol>
+          <li>Open GitHub &rarr; <strong>Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Tokens (classic)</strong> (or Fine-grained tokens).</li>
+          <li>For Classic: check only <strong>gist</strong>. For Fine-grained: set Account permission <strong>Gists &rarr; Read and write</strong>.</li>
+          <li>Paste the token above and tap <strong>Save Connection</strong>, then <strong>Backup</strong>.</li>
+          <li>On a 2nd phone, paste the same token and your <strong>Gist ID</strong> to share one private backup.</li>
+        </ol>
+      </details>
     </div>
   </div>
 

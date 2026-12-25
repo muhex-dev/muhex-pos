@@ -1,6 +1,6 @@
 {
   "name": "muhex-pos",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "Offline-first, zero-dependency mobile retail Point of Sale (POS) and daily van-stock reconciliation PWA.",
   "scripts": {

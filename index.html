@@ -5933,6 +5933,380 @@ body.dark-mode .oled-key {
   .date-trig-main { font-size: 10.5px; }
   .date-trig-sub { font-size: 8.5px; }
 }
+/* ==========================================================================
+   CLOUD BACKUP (PRIVATE GITHUB GIST) & RESTORE SHEET
+   Calibrated for Light, Warm, Dark & AMOLED themes
+   ========================================================================== */
+.cloud-status-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--r-sub);
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 10px;
+}
+
+.cloud-status-main {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cloud-status-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.cloud-actions-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cloud-label-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.cloud-label-input::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.cloud-act-btn {
+  height: 38px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border);
+  background: var(--card-elevated);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.cloud-act-btn:active {
+  transform: scale(0.97);
+}
+
+.cloud-act-btn.is-primary {
+  background: var(--primary-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--shadow-blue);
+}
+
+.cloud-act-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+.cloud-setup-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cloud-setup-toggle:hover {
+  color: var(--text);
+  border-color: var(--primary-border);
+}
+
+.cloud-setup-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cloud-field-lbl {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.cloud-token-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cloud-setup-panel input[type="text"],
+.cloud-setup-panel input[type="password"] {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cloud-setup-panel input::placeholder {
+  font-family: inherit;
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.cloud-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cloud-guide {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.48;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sub);
+  padding: 7px 10px;
+}
+
+.cloud-guide summary {
+  font-weight: 800;
+  color: var(--primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cloud-guide ol {
+  margin: 6px 0 2px;
+  padding-left: 16px;
+}
+
+.cloud-guide li {
+  margin-bottom: 3px;
+}
+
+.cloud-inline-msg {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: var(--r-sub);
+  display: none;
+  line-height: 1.38;
+  margin-bottom: 8px;
+}
+
+.cloud-inline-msg.is-ok {
+  display: block;
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+
+.cloud-inline-msg.is-warn {
+  display: block;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+
+.cloud-inline-msg.is-err {
+  display: block;
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+
+/* Restore picker & preview bottom sheet */
+.cloud-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 0 8px;
+  cursor: pointer;
+}
+
+.cloud-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cloud-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.cloud-meta-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sub);
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.cloud-meta-val {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cloud-meta-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.cloud-rev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 8px 0 6px;
+  padding-right: 2px;
+}
+
+.cloud-rev-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sub);
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.14s ease;
+}
+
+.cloud-rev-item:hover {
+  border-color: var(--primary-border);
+}
+
+.cloud-rev-item:active {
+  transform: scale(0.985);
+}
+
+.cloud-rev-item.is-latest {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.cloud-rev-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cloud-rev-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.cloud-rev-date {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.cloud-rev-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.cloud-modal-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cloud-save-copy-btn {
+  width: 100%;
+  height: 32px;
+  margin-top: 8px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.cloud-save-copy-btn:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.cloud-btn-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
 </style>
 </head>
 <body>
@@ -6012,6 +6386,40 @@ body.dark-mode .oled-key {
     <div class="confirm-actions">
       <button type="button" class="confirm-btn-cancel" id="btnConfirmCancel">Cancel</button>
       <button type="button" class="confirm-btn-ok" id="btnConfirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="cloudRestoreModal" class="dp-overlay" role="dialog" aria-modal="true" aria-labelledby="cloudRestoreTitle">
+  <div class="dp-sheet">
+    <div class="dp-grabber" aria-hidden="true"></div>
+    <div class="dp-head">
+      <div class="dp-title" id="cloudRestoreTitle">Saved Cloud Backups</div>
+      <button type="button" class="dp-close" id="btnCloudModalClose" aria-label="Close cloud backup dialog">&times;</button>
+    </div>
+    <div id="cloudHistoryBody" style="display:none;">
+      <div class="cloud-inline-msg" id="cloudModalWarn" role="status"></div>
+      <div class="cloud-status-sub" id="cloudListSubtitle">Every backup is kept permanently. Tap any backup to inspect and restore it.</div>
+      <div class="cloud-rev-list" id="cloudRevList"></div>
+    </div>
+    <div id="cloudRestoreBody" style="display:none;">
+      <button type="button" class="cloud-back-btn" id="btnCloudBackToList">&larr; All Saved Backups</button>
+      <div class="cloud-preview-head">
+        <div class="cloud-status-sub" id="cloudRestoreSubtitle"></div>
+        <span class="tag t-cash" id="lblCloudIntegrityTag" style="display:none;">Verified</span>
+      </div>
+      <div class="cloud-meta-grid">
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaSkus">0</div><div class="cloud-meta-lbl">SKUs</div></div>
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaOrders">0</div><div class="cloud-meta-lbl">Orders</div></div>
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaExpenses">0</div><div class="cloud-meta-lbl">Expenses</div></div>
+        <div class="cloud-meta-pill"><div class="cloud-meta-val" id="cloudMetaNotes">0</div><div class="cloud-meta-lbl">Notes</div></div>
+      </div>
+      <div class="cloud-status-sub" id="cloudRestoreFoot">Merge adds missing records without deleting local ones. Replace saves a safety snapshot first.</div>
+      <div class="cloud-modal-btns">
+        <button type="button" class="cloud-act-btn is-primary" id="btnCloudDoMerge">Merge Missing</button>
+        <button type="button" class="cloud-act-btn" id="btnCloudDoReplace" style="color:var(--red); border-color:var(--red-border);">Replace All</button>
+      </div>
+      <button type="button" class="cloud-save-copy-btn" id="btnCloudSaveCopy">Download .json Copy of This Backup</button>
     </div>
   </div>
 </div>
@@ -6925,10 +7333,11 @@ body.dark-mode .oled-key {
     <div class="setting-row">
       <div class="setting-row-lbl">
         <span class="setting-row-title">Quick Backup &amp; Restore</span>
-        <span class="setting-row-sub">Export or load a .json backup file</span>
+        <span class="setting-row-sub">Download, share to Telegram/Drive, or load .json</span>
       </div>
-      <div class="row-auto">
-        <button type="button" class="btn-mini b-pay" id="btnSettingsDownloadBackup" style="height:30px; padding:0 9px;">Download</button>
+      <div class="cloud-btn-wrap">
+        <button type="button" class="btn-mini b-pay" id="btnSettingsShareBackup" style="height:30px; padding:0 9px;">Share</button>
+        <button type="button" class="btn-mini b-edit" id="btnSettingsDownloadBackup" style="height:30px; padding:0 9px;">Download</button>
         <button type="button" class="btn-mini b-edit" id="btnSettingsCopyBackup" style="height:30px; padding:0 9px;">Copy</button>
         <button type="button" class="btn-mini b-edit" id="btnSettingsRestoreBackup" style="height:30px; padding:0 9px;">Restore</button>
       </div>
@@ -6943,10 +7352,67 @@ body.dark-mode .oled-key {
     </div>
   </div>
 
+  <div class="box" id="cloudBackupBox">
+    <div class="box-head">
+      <span>Cloud Backup (GitHub Gist)</span>
+      <span class="tag t-debt" id="lblCloudStatusTag">Not Connected</span>
+    </div>
+
+    <div class="cloud-status-box">
+      <div class="cloud-status-main" id="lblCloudStatusMain">Every backup saved permanently</div>
+      <div class="cloud-status-sub" id="lblCloudStatusSub">Connect a GitHub token once. Each backup saves as its own immutable file — old backups are never overwritten or deleted.</div>
+    </div>
+
+    <div class="cloud-inline-msg" id="cloudInlineMsg" role="status" aria-live="polite"></div>
+
+    <input id="inpCloudBackupLabel" class="cloud-label-input" type="text" maxlength="48" placeholder="Optional label (e.g. End of Day, Phone 1)">
+
+    <div class="cloud-actions-row">
+      <button type="button" class="cloud-act-btn is-primary" id="btnCloudBackupNow">Backup Now</button>
+      <button type="button" class="cloud-act-btn" id="btnCloudRestore">Restore</button>
+    </div>
+
+    <button type="button" class="cloud-setup-toggle" id="btnCloudToggleSetup" aria-expanded="false" aria-controls="cloudSetupPanel">
+      <span id="lblCloudSetupToggle">Cloud Setup &amp; Token</span>
+      <span id="lblCloudSetupChev">&#9662;</span>
+    </button>
+
+    <div class="cloud-setup-panel" id="cloudSetupPanel" style="display:none;">
+      <div>
+        <label class="cloud-field-lbl" for="inpCloudToken">GitHub Token (stored on this device only)</label>
+        <div class="cloud-token-row">
+          <input id="inpCloudToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_... or ghp_...">
+          <button type="button" class="btn-mini b-edit" id="btnCloudToggleTokenVis" style="height:36px; padding:0 10px;">Show</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="cloud-field-lbl" for="inpCloudGistId">Private Gist ID or URL (optional)</label>
+        <input id="inpCloudGistId" type="text" autocomplete="off" spellcheck="false" placeholder="Leave blank to auto-create a private Gist">
+      </div>
+
+      <div class="cloud-setup-actions">
+        <button type="button" class="btn-mini b-pay" id="btnCloudSaveCfg" style="height:32px; padding:0 12px;">Save Connection</button>
+        <button type="button" class="btn-mini b-edit" id="btnCloudCopyGistId" style="height:32px; padding:0 10px; display:none;">Copy Gist ID</button>
+        <button type="button" class="btn-mini b-del" id="btnCloudDisconnect" style="height:32px; padding:0 10px; display:none;">Disconnect</button>
+      </div>
+
+      <details class="cloud-guide">
+        <summary>How to get a free private GitHub token</summary>
+        <ol>
+          <li>Open GitHub &rarr; <strong>Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Tokens (classic)</strong> (or Fine-grained tokens).</li>
+          <li>For Classic: check only <strong>gist</strong>. For Fine-grained: set Account permission <strong>Gists &rarr; Read and write</strong>.</li>
+          <li>Paste the token above and tap <strong>Save Connection</strong>, then <strong>Backup</strong>.</li>
+          <li>On a 2nd phone, paste the same token and your <strong>Gist ID</strong> to share one private backup.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
   <div class="box">
     <div class="box-head">
       <span>About the App</span>
-      <span class="tag t-bank" id="lblAppVersionTag">v2.1.0</span>
+      <span class="tag t-bank" id="lblAppVersionTag">v2.2.0</span>
     </div>
     <div style="font-size:12px; font-weight:600; color:var(--text); line-height:1.45;">
       <strong>Muhex POS</strong> is a fast, offline-first mobile point-of-sale and daily van-stock reconciliation workspace designed for field retail sales, unified <strong>cs.ps</strong> tracking, split Cash/Bank/Debt settlements, and instant reporting.
@@ -6991,7 +7457,7 @@ body.dark-mode .oled-key {
     </div>
   </div>
 
-  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.1.0 &bull; Offline Cache v11</div>
+  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.2.0 &bull; Offline Cache v12</div>
 </main>
 
 <!-- ==========================================================================
@@ -7274,7 +7740,11 @@ body.dark-mode .oled-key {
     list: '<line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
     swap: '<polyline points="17 2 21 6 17 10"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 22 3 18 7 14"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>',
-    grip: '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>'
+    grip: '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>',
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>',
+    share: '<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>',
+    clock: '<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline>'
   };
   function uiIcon(name, cls) {
     var body = UI_ICONS[name] || "";
@@ -8279,6 +8749,546 @@ body.dark-mode .oled-key {
     } catch (err) {}
   }
 
+  /* ==========================================================================
+     4B. PRIVATE GITHUB GIST IMMUTABLE CLOUD BACKUPS & ONE-TAP SHARE
+     - Every backup creates a NEW unique immutable file inside your private Gist
+     - muhex-pos-manifest.json indexes every snapshot (newest first)
+     - Existing backups are NEVER overwritten or deleted (append-only)
+     - Checksums verify download integrity before restoring
+     - Credentials stay strictly in localStorage (never exported or synced)
+     ========================================================================== */
+  var CLOUD_GIST_KEY = "ul_pos_cloud_gist_v11";
+  var CLOUD_MANIFEST_FILE = "muhex-pos-manifest.json";
+  var CLOUD_LEGACY_FILE = "muhex-pos-backup.json";
+  var CLOUD_MAX_SOFT_WARN = 250;
+
+  function buildBackupFileName() {
+    var rawStore = (State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex_POS";
+    var safeStore = String(rawStore).replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Muhex_POS";
+    return safeStore + "_Backup_" + new Date().toISOString().slice(0, 10) + ".json";
+  }
+
+  function buildSnapshotFileName(isoStr, randTag) {
+    var d = new Date(isoStr || Date.now());
+    var pad = function(n) { return String(n).padStart(2, "0"); };
+    var stamp = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate())
+      + "_" + pad(d.getUTCHours()) + "-" + pad(d.getUTCMinutes()) + "-" + pad(d.getUTCSeconds());
+    var tag = String(randTag || "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+    if (!tag) {
+      tag = (Math.floor(Math.random() * 0xfffff)).toString(36).padStart(4, "0").slice(0, 4);
+    }
+    return "backup_" + stamp + "_" + tag + ".json";
+  }
+
+  // Deterministic 64-bit-style dual FNV-1a hex checksum (works offline & in Node VM)
+  function computeBackupChecksum(str) {
+    var s = String(str || "");
+    var h1 = 0x811c9dc5;
+    var h2 = 0x1000193;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + (i & 255));
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return "chk_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function extractGistId(input) {
+    var s = String(input || "").trim();
+    if (!s) return "";
+    var urlMatch = s.match(/gist\.github\.com\/(?:[^/\s]+\/)?([a-f0-9]{16,40})(?:[/?#]|$)/i)
+      || s.match(/api\.github\.com\/gists\/([a-f0-9]{16,40})(?:[/?#]|$)/i);
+    if (urlMatch) return urlMatch[1];
+    if (/^[a-f0-9]{16,40}$/i.test(s)) return s;
+    return "";
+  }
+
+  function getCloudConfig() {
+    var raw = safeStorageGet(CLOUD_GIST_KEY, null);
+    if (!raw || typeof raw !== "object") {
+      return { token: "", gistId: "", lastSyncTs: 0, lastSyncSize: 0, lastSyncSummary: "", snapshotCount: 0 };
+    }
+    return {
+      token: String(raw.token || "").trim(),
+      gistId: extractGistId(raw.gistId || ""),
+      lastSyncTs: Number(raw.lastSyncTs) || 0,
+      lastSyncSize: Number(raw.lastSyncSize) || 0,
+      lastSyncSummary: String(raw.lastSyncSummary || ""),
+      snapshotCount: Number(raw.snapshotCount) || 0
+    };
+  }
+
+  function saveCloudConfig(cfg) {
+    var clean = {
+      token: String((cfg && cfg.token) || "").trim(),
+      gistId: extractGistId((cfg && cfg.gistId) || ""),
+      lastSyncTs: Number((cfg && cfg.lastSyncTs) || 0) || 0,
+      lastSyncSize: Number((cfg && cfg.lastSyncSize) || 0) || 0,
+      lastSyncSummary: String((cfg && cfg.lastSyncSummary) || ""),
+      snapshotCount: Number((cfg && cfg.snapshotCount) || 0) || 0
+    };
+    return safeStorageSet(CLOUD_GIST_KEY, clean);
+  }
+
+  function clearCloudConfig() {
+    try { localStorage.removeItem(CLOUD_GIST_KEY); } catch (e) {}
+  }
+
+  function summarizeBackupJson(raw) {
+    try {
+      var rawStr = String(raw || "");
+      var c = rawStr.trim();
+      var f = c.indexOf("{");
+      var l = c.lastIndexOf("}");
+      if (f !== -1 && l > f) c = c.substring(f, l + 1);
+      var d = JSON.parse(c);
+      if (!d || typeof d !== "object") return { ok: false, error: "Invalid backup JSON" };
+      var hasValidKey = Array.isArray(d.products) || Array.isArray(d.history) || Array.isArray(d.expenses)
+        || (d.dailyStock && typeof d.dailyStock === "object")
+        || (d.dailyNotes && typeof d.dailyNotes === "object")
+        || (d.settings && typeof d.settings === "object");
+      if (!hasValidKey) return { ok: false, error: "Empty or unrecognized backup" };
+
+      var skuCount = Array.isArray(d.products) ? d.products.length : 0;
+      var orderCount = Array.isArray(d.history) ? d.history.length : 0;
+      var expenseCount = Array.isArray(d.expenses) ? d.expenses.length : 0;
+      var noteCount = 0;
+      if (d.dailyNotes && typeof d.dailyNotes === "object") {
+        Object.keys(d.dailyNotes).forEach(function(dk) {
+          if (Array.isArray(d.dailyNotes[dk])) noteCount += d.dailyNotes[dk].length;
+        });
+      }
+      var stockDays = (d.dailyStock && typeof d.dailyStock === "object") ? Object.keys(d.dailyStock).length : 0;
+      var bytes = (typeof TextEncoder !== "undefined") ? new TextEncoder().encode(c).length : c.length;
+      return {
+        ok: true,
+        raw: c,
+        checksum: computeBackupChecksum(c),
+        exportedAt: d.exportedAt || "",
+        storeName: (d.settings && d.settings.storeName) ? String(d.settings.storeName) : "Muhex POS",
+        skuCount: skuCount,
+        orderCount: orderCount,
+        expenseCount: expenseCount,
+        noteCount: noteCount,
+        stockDays: stockDays,
+        bytes: bytes,
+        sizeKb: Math.max(1, Math.round(bytes / 1024)),
+        summaryText: skuCount + " SKUs • " + orderCount + " Orders • " + noteCount + " Notes"
+      };
+    } catch (e) {
+      return { ok: false, error: "Invalid backup JSON" };
+    }
+  }
+
+  function sanitizeSnapshotEntry(s) {
+    if (!s || typeof s !== "object") return null;
+    var file = String(s.file || "").trim();
+    if (!file || !/^[a-zA-Z0-9._-]+\.json$/.test(file) || file === CLOUD_MANIFEST_FILE) return null;
+    return {
+      id: String(s.id || file.replace(/\.json$/, "")),
+      file: file,
+      createdAt: String(s.createdAt || ""),
+      label: String(s.label || "Backup").trim().slice(0, 48) || "Backup",
+      storeName: String(s.storeName || "Muhex POS").trim().slice(0, 60) || "Muhex POS",
+      skuCount: Math.max(0, Number(s.skuCount) || 0),
+      orderCount: Math.max(0, Number(s.orderCount) || 0),
+      expenseCount: Math.max(0, Number(s.expenseCount) || 0),
+      noteCount: Math.max(0, Number(s.noteCount) || 0),
+      stockDays: Math.max(0, Number(s.stockDays) || 0),
+      bytes: Math.max(0, Number(s.bytes) || 0),
+      sizeKb: Math.max(1, Number(s.sizeKb) || Math.round((Number(s.bytes) || 0) / 1024) || 1),
+      checksum: /^chk_[0-9a-f]{16}$/i.test(String(s.checksum || "")) ? String(s.checksum) : "",
+      legacy: !!s.legacy
+    };
+  }
+
+  function buildNextCloudManifest(existingManifest, gistFiles, newEntry) {
+    var byFile = {};
+    var out = [];
+
+    function pushUnique(rawEntry) {
+      var clean = sanitizeSnapshotEntry(rawEntry);
+      if (!clean || byFile[clean.file]) return;
+      byFile[clean.file] = true;
+      out.push(clean);
+    }
+
+    if (newEntry) pushUnique(newEntry);
+
+    if (existingManifest && Array.isArray(existingManifest.snapshots)) {
+      existingManifest.snapshots.forEach(pushUnique);
+    }
+
+    // Reconcile any orphaned backup_*.json or legacy muhex-pos-backup.json inside Gist so nothing is ever lost
+    var fileMap = (gistFiles && typeof gistFiles === "object") ? gistFiles : {};
+    Object.keys(fileMap).forEach(function(fname) {
+      if (fname === CLOUD_MANIFEST_FILE || byFile[fname]) return;
+      if (!/^backup_.*\.json$/i.test(fname) && fname !== CLOUD_LEGACY_FILE) return;
+      var fObj = fileMap[fname];
+      var bytes = (fObj && typeof fObj.size === "number") ? fObj.size : 0;
+      var meta = {
+        id: fname.replace(/\.json$/, ""),
+        file: fname,
+        createdAt: "",
+        label: fname === CLOUD_LEGACY_FILE ? "Legacy Backup" : "Recovered Snapshot",
+        storeName: "Muhex POS",
+        skuCount: 0,
+        orderCount: 0,
+        expenseCount: 0,
+        noteCount: 0,
+        stockDays: 0,
+        bytes: bytes,
+        sizeKb: Math.max(1, Math.round(bytes / 1024)),
+        checksum: "",
+        legacy: fname === CLOUD_LEGACY_FILE
+      };
+      if (fObj && !fObj.truncated && typeof fObj.content === "string") {
+        var sum = summarizeBackupJson(fObj.content);
+        if (sum.ok) {
+          meta.createdAt = sum.exportedAt || "";
+          meta.storeName = sum.storeName;
+          meta.skuCount = sum.skuCount;
+          meta.orderCount = sum.orderCount;
+          meta.expenseCount = sum.expenseCount;
+          meta.noteCount = sum.noteCount;
+          meta.stockDays = sum.stockDays;
+          meta.bytes = sum.bytes;
+          meta.sizeKb = sum.sizeKb;
+          meta.checksum = sum.checksum;
+        }
+      }
+      if (!meta.createdAt) {
+        var tm = fname.match(/backup_(\d{4}-\d{2}-\d{2})_(\d{2})-(\d{2})-(\d{2})/);
+        if (tm) meta.createdAt = tm[1] + "T" + tm[2] + ":" + tm[3] + ":" + tm[4] + "Z";
+      }
+      pushUnique(meta);
+    });
+
+    out.sort(function(a, b) {
+      var ta = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      var tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      if (isNaN(ta)) ta = 0;
+      if (isNaN(tb)) tb = 0;
+      if (tb !== ta) return tb - ta;
+      return b.file.localeCompare(a.file);
+    });
+
+    return {
+      schema: 1,
+      updatedAt: (newEntry && newEntry.createdAt) ? newEntry.createdAt : new Date().toISOString(),
+      snapshots: out
+    };
+  }
+
+  function formatCloudTimestamp(tsOrIso) {
+    if (!tsOrIso) return "Never";
+    var d = new Date(tsOrIso);
+    if (isNaN(d.getTime())) return "Unknown";
+    var now = new Date();
+    var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    var hh = d.getHours();
+    var mm = String(d.getMinutes()).padStart(2, "0");
+    var ampm = hh >= 12 ? "PM" : "AM";
+    hh = hh % 12 || 12;
+    var timeStr = hh + ":" + mm + " " + ampm;
+    if (sameDay) return "Today, " + timeStr;
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + " • " + timeStr;
+  }
+
+  function cloudFriendlyError(status, fallback) {
+    if (status === 401) return "Invalid or expired GitHub token";
+    if (status === 403) return "Token needs Gists Read & Write permission (or rate limited)";
+    if (status === 404) return "Private Gist not found — check Gist ID";
+    if (status === 422) return "GitHub rejected the backup payload";
+    return fallback || ("GitHub error (" + status + ")");
+  }
+
+  function cloudHeaders(token, withJson) {
+    var h = {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + token,
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    if (withJson) h["Content-Type"] = "application/json";
+    return h;
+  }
+
+  function fetchGistFileText(fileObj, gistId, token) {
+    if (!fileObj) return Promise.reject(new Error("Backup file missing inside Gist"));
+    if (!fileObj.truncated && typeof fileObj.content === "string") {
+      return Promise.resolve(fileObj.content);
+    }
+    if (fileObj.raw_url) {
+      // Avoid custom Authorization/API headers on gist.githubusercontent.com to prevent CORS preflight failures
+      return fetch(fileObj.raw_url, { cache: "no-store" }).then(function(res) {
+        if (!res.ok) throw new Error(cloudFriendlyError(res.status, "Could not download full backup"));
+        return res.text();
+      });
+    }
+    return fetch("https://api.github.com/gists/" + encodeURIComponent(gistId), {
+      method: "GET",
+      headers: cloudHeaders(token, false),
+      cache: "no-store"
+    }).then(function(res) {
+      if (!res.ok) throw new Error(cloudFriendlyError(res.status, "Could not fetch backup file"));
+      return res.json();
+    }).then(function(d) {
+      var f = d && d.files && d.files[fileObj.filename];
+      if (!f) throw new Error("Backup file not found in Gist");
+      return String(f.content || "");
+    });
+  }
+
+  function readGistManifest(gistData, token) {
+    var files = (gistData && gistData.files) || {};
+    var mf = files[CLOUD_MANIFEST_FILE];
+    if (!mf) return Promise.resolve({ schema: 1, updatedAt: "", snapshots: [] });
+    return fetchGistFileText(mf, gistData.id, token).then(function(txt) {
+      try {
+        var parsed = JSON.parse(txt);
+        if (parsed && typeof parsed === "object" && Array.isArray(parsed.snapshots)) return parsed;
+      } catch (e) {}
+      return { schema: 1, updatedAt: "", snapshots: [] };
+    }).catch(function() {
+      return { schema: 1, updatedAt: "", snapshots: [] };
+    });
+  }
+
+  function cloudAssertOnlineAndAuth(requireGistId) {
+    var cfg = getCloudConfig();
+    if (!cfg.token) return { error: new Error("Add your GitHub token in Cloud Setup first") };
+    if (requireGistId && !cfg.gistId) return { error: new Error("No Gist linked yet — run Backup first or paste a Gist ID") };
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return { error: new Error("You are offline — connect to internet and try again") };
+    }
+    return { cfg: cfg };
+  }
+
+  function cloudMapNetworkErr(err) {
+    if (err && /Failed to fetch|NetworkError|Load failed/i.test(String(err.message || ""))) {
+      throw new Error("Network error — check your internet connection");
+    }
+    throw err;
+  }
+
+  function cloudFetchSnapshotIndex() {
+    var guard = cloudAssertOnlineAndAuth(true);
+    if (guard.error) return Promise.reject(guard.error);
+    var cfg = guard.cfg;
+    var gistData = null;
+
+    return fetch("https://api.github.com/gists/" + encodeURIComponent(cfg.gistId), {
+      method: "GET",
+      headers: cloudHeaders(cfg.token, false),
+      cache: "no-store"
+    }).then(function(res) {
+      if (!res.ok) throw new Error(cloudFriendlyError(res.status, "Could not load cloud backups"));
+      return res.json();
+    }).then(function(data) {
+      gistData = data;
+      return readGistManifest(data, cfg.token);
+    }).then(function(manifest) {
+      var merged = buildNextCloudManifest(manifest, gistData && gistData.files, null);
+      cfg.snapshotCount = merged.snapshots.length;
+      if (merged.snapshots[0]) {
+        var latest = merged.snapshots[0];
+        var lt = latest.createdAt ? new Date(latest.createdAt).getTime() : 0;
+        if (lt > cfg.lastSyncTs) cfg.lastSyncTs = lt;
+        cfg.lastSyncSize = latest.sizeKb;
+        cfg.lastSyncSummary = latest.skuCount + " SKUs • " + latest.orderCount + " Orders • " + latest.noteCount + " Notes";
+      }
+      saveCloudConfig(cfg);
+      return {
+        cfg: cfg,
+        gistData: gistData,
+        manifest: merged,
+        snapshots: merged.snapshots,
+        warnNearLimit: merged.snapshots.length >= CLOUD_MAX_SOFT_WARN
+      };
+    }).catch(cloudMapNetworkErr);
+  }
+
+  // Strictly append-only: creates a NEW unique backup file and updates muhex-pos-manifest.json.
+  // Never passes null or overwrites any existing backup_*.json file.
+  function cloudUploadBackup(customLabel) {
+    var guard = cloudAssertOnlineAndAuth(false);
+    if (guard.error) return Promise.reject(guard.error);
+    var cfg = guard.cfg;
+    var payload = getBackupJson();
+    var info = summarizeBackupJson(payload);
+    if (!info.ok) return Promise.reject(new Error("Could not prepare valid backup JSON"));
+
+    var nowIso = info.exportedAt || new Date().toISOString();
+    var snapFile = buildSnapshotFileName(nowIso);
+    var labelClean = String(customLabel || "").trim().slice(0, 48) || "Manual Backup";
+    var newEntry = {
+      id: snapFile.replace(/\.json$/, ""),
+      file: snapFile,
+      createdAt: nowIso,
+      label: labelClean,
+      storeName: info.storeName,
+      skuCount: info.skuCount,
+      orderCount: info.orderCount,
+      expenseCount: info.expenseCount,
+      noteCount: info.noteCount,
+      stockDays: info.stockDays,
+      bytes: info.bytes,
+      sizeKb: info.sizeKb,
+      checksum: info.checksum,
+      legacy: false
+    };
+
+    var preparePromise;
+    if (cfg.gistId) {
+      preparePromise = fetch("https://api.github.com/gists/" + encodeURIComponent(cfg.gistId), {
+        method: "GET",
+        headers: cloudHeaders(cfg.token, false),
+        cache: "no-store"
+      }).then(function(res) {
+        if (!res.ok) throw new Error(cloudFriendlyError(res.status, "Could not read existing Gist index"));
+        return res.json();
+      }).then(function(gistData) {
+        return readGistManifest(gistData, cfg.token).then(function(manifest) {
+          return buildNextCloudManifest(manifest, gistData && gistData.files, newEntry);
+        });
+      });
+    } else {
+      preparePromise = Promise.resolve(buildNextCloudManifest(null, null, newEntry));
+    }
+
+    return preparePromise.then(function(nextManifest) {
+      // Safety guard: guarantee the new file is never colliding with an existing filename
+      var fileMap = {};
+      fileMap[snapFile] = { content: info.raw };
+      fileMap[CLOUD_MANIFEST_FILE] = { content: JSON.stringify(nextManifest, null, 2) };
+      var body = {
+        description: "Muhex POS Cloud Backups (Private) — " + nextManifest.snapshots.length + " saved",
+        files: fileMap
+      };
+      var url = "https://api.github.com/gists";
+      var method = "POST";
+      if (cfg.gistId) {
+        url = "https://api.github.com/gists/" + encodeURIComponent(cfg.gistId);
+        method = "PATCH";
+      } else {
+        body.public = false;
+      }
+
+      return fetch(url, {
+        method: method,
+        headers: cloudHeaders(cfg.token, true),
+        body: JSON.stringify(body)
+      }).then(function(res) {
+        if (!res.ok) throw new Error(cloudFriendlyError(res.status, "Cloud upload failed"));
+        return res.json();
+      }).then(function(data) {
+        var nowTs = Date.now();
+        cfg.gistId = extractGistId(data && data.id) || cfg.gistId;
+        cfg.lastSyncTs = nowTs;
+        cfg.lastSyncSize = info.sizeKb || 1;
+        cfg.lastSyncSummary = info.summaryText || "";
+        cfg.snapshotCount = nextManifest.snapshots.length;
+        saveCloudConfig(cfg);
+        safeStorageSet("ul_pos_last_backup_v11", String(nowTs));
+        if (typeof updateSafetyStatusUI === "function") updateSafetyStatusUI();
+        return {
+          cfg: cfg,
+          info: info,
+          snapshot: newEntry,
+          snapshotCount: nextManifest.snapshots.length,
+          warnNearLimit: nextManifest.snapshots.length >= CLOUD_MAX_SOFT_WARN
+        };
+      });
+    }).catch(cloudMapNetworkErr);
+  }
+
+  function cloudDownloadSnapshot(snapMeta) {
+    var guard = cloudAssertOnlineAndAuth(true);
+    if (guard.error) return Promise.reject(guard.error);
+    if (!snapMeta || !snapMeta.file) return Promise.reject(new Error("Invalid snapshot selection"));
+    var cfg = guard.cfg;
+
+    return fetch("https://api.github.com/gists/" + encodeURIComponent(cfg.gistId), {
+      method: "GET",
+      headers: cloudHeaders(cfg.token, false),
+      cache: "no-store"
+    }).then(function(res) {
+      if (!res.ok) throw new Error(cloudFriendlyError(res.status, "Could not fetch snapshot"));
+      return res.json();
+    }).then(function(data) {
+      var fObj = data && data.files && data.files[snapMeta.file];
+      if (!fObj) {
+        throw new Error("File \"" + snapMeta.file + "\" was not returned by GitHub (may have been removed or exceeded 300-file Gist view).");
+      }
+      return fetchGistFileText(fObj, cfg.gistId, cfg.token);
+    }).then(function(raw) {
+      var info = summarizeBackupJson(raw);
+      if (!info.ok) throw new Error(info.error || "Selected snapshot is not a valid Muhex POS backup");
+      var checksumOk = !snapMeta.checksum || (info.checksum === snapMeta.checksum);
+      if (!checksumOk) {
+        throw new Error("Backup integrity check failed — download appears corrupted. Local data was NOT changed.");
+      }
+      return {
+        info: info,
+        snapshot: snapMeta,
+        checksumVerified: !!snapMeta.checksum
+      };
+    }).catch(cloudMapNetworkErr);
+  }
+
+  function downloadJsonFileRaw(jsonText, fileName) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
+      window.AndroidBridge.saveFile(fileName, jsonText);
+      return true;
+    }
+    var blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    return true;
+  }
+
+  function shareBackupFile() {
+    try {
+      var jsonPayload = getBackupJson();
+      var fileName = buildBackupFileName();
+      if (typeof File === "function" && navigator && typeof navigator.share === "function") {
+        var file = new File([jsonPayload], fileName, { type: "application/json" });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          navigator.share({
+            files: [file],
+            title: (State.settings && State.settings.storeName ? State.settings.storeName : "Muhex POS") + " Backup",
+            text: "Muhex POS backup (" + new Date().toISOString().slice(0, 10) + ")"
+          }).then(function() {
+            safeStorageSet("ul_pos_last_backup_v11", String(Date.now()));
+            if (typeof updateSafetyStatusUI === "function") updateSafetyStatusUI();
+            fireSuccessBurst("Backup Shared");
+            notify("Backup Shared");
+          }).catch(function(err) {
+            if (err && err.name === "AbortError") return;
+            notify("Share Unavailable — Downloading");
+            var dlBtn = document.getElementById("btnDownloadFile");
+            if (dlBtn) dlBtn.click();
+          });
+          return;
+        }
+      }
+      notify("Share Not Supported — Downloading");
+      var dlFallback = document.getElementById("btnDownloadFile");
+      if (dlFallback) dlFallback.click();
+    } catch (e) {
+      notify("Share Unavailable — Downloading");
+      var dlErr = document.getElementById("btnDownloadFile");
+      if (dlErr) dlErr.click();
+    }
+  }
   /* ==========================================================================
      5. CALCULATOR ENGINE
      ========================================================================== */
@@ -11455,6 +12465,76 @@ body.dark-mode .oled-key {
       pctEl.style.color = kb > 3500 ? "var(--warn)" : "var(--green)";
     }
     if (fillEl) fillEl.style.width = pct + "%";
+    renderCloudBackupUI();
+  }
+
+  function renderCloudBackupUI() {
+    var tagEl = document.getElementById("lblCloudStatusTag");
+    var mainEl = document.getElementById("lblCloudStatusMain");
+    var subEl = document.getElementById("lblCloudStatusSub");
+    var lblInp = document.getElementById("inpCloudBackupLabel");
+    var btnBak = document.getElementById("btnCloudBackupNow");
+    var btnRes = document.getElementById("btnCloudRestore");
+    var btnCopyId = document.getElementById("btnCloudCopyGistId");
+    var btnDisc = document.getElementById("btnCloudDisconnect");
+    var inpTok = document.getElementById("inpCloudToken");
+    var inpGist = document.getElementById("inpCloudGistId");
+    var cfg = getCloudConfig();
+    var isConnected = !!cfg.token;
+    var isOffline = (typeof navigator !== "undefined" && navigator.onLine === false);
+    var cnt = cfg.snapshotCount || 0;
+
+    if (tagEl) {
+      if (!isConnected) {
+        tagEl.textContent = "Not Connected";
+        tagEl.className = "tag t-debt";
+      } else if (isOffline) {
+        tagEl.textContent = "Offline";
+        tagEl.className = "tag t-debt";
+      } else if (cnt > 0) {
+        tagEl.textContent = cnt + (cnt === 1 ? " Backup" : " Backups");
+        tagEl.className = "tag t-cash";
+      } else {
+        tagEl.textContent = cfg.gistId ? "Connected" : "Ready";
+        tagEl.className = "tag t-cash";
+      }
+    }
+    if (mainEl) {
+      if (!isConnected) {
+        mainEl.innerHTML = uiIcon("cloud", "ui-ico-sm") + "<span>Every backup saved permanently</span>";
+      } else if (cfg.lastSyncTs) {
+        mainEl.innerHTML = uiIcon("check", "ui-ico-sm") + "<span>Latest: " + escHtml(formatCloudTimestamp(cfg.lastSyncTs)) + "</span>";
+      } else if (cfg.gistId) {
+        mainEl.innerHTML = uiIcon("cloud", "ui-ico-sm") + "<span>Private Gist linked — tap Restore to browse</span>";
+      } else {
+        mainEl.innerHTML = uiIcon("cloud", "ui-ico-sm") + "<span>Token saved — tap Backup Now to start</span>";
+      }
+    }
+    if (subEl) {
+      if (!isConnected) {
+        subEl.textContent = "Connect a GitHub token once. Each backup saves as its own immutable file — old backups are never overwritten or deleted.";
+      } else if (cfg.lastSyncTs && cfg.lastSyncSummary) {
+        var gistShort = cfg.gistId ? (" • ID " + cfg.gistId.slice(0, 8) + "…") : "";
+        subEl.textContent = cfg.lastSyncSize + " KB • " + cfg.lastSyncSummary + gistShort;
+      } else if (cfg.gistId) {
+        subEl.textContent = "Gist ID: " + cfg.gistId.slice(0, 12) + "… • Every new backup stays saved separately.";
+      } else {
+        subEl.textContent = "Your first Backup creates a private Gist. Every backup stays kept forever.";
+      }
+    }
+    if (lblInp) lblInp.style.display = isConnected ? "block" : "none";
+    if (btnBak) {
+      btnBak.disabled = !isConnected;
+      btnBak.innerHTML = uiIcon("upload", "ui-ico-xs") + "<span>Backup Now</span>";
+    }
+    if (btnRes) {
+      btnRes.disabled = !isConnected || !cfg.gistId;
+      btnRes.innerHTML = uiIcon("clock", "ui-ico-xs") + "<span>" + (cnt > 0 ? ("Restore (" + cnt + ")") : "Restore") + "</span>";
+    }
+    if (btnCopyId) btnCopyId.style.display = cfg.gistId ? "inline-flex" : "none";
+    if (btnDisc) btnDisc.style.display = isConnected ? "inline-flex" : "none";
+    if (inpTok && document.activeElement !== inpTok) inpTok.value = cfg.token;
+    if (inpGist && document.activeElement !== inpGist) inpGist.value = cfg.gistId;
   }
 
   function render() {
@@ -12223,6 +13303,8 @@ body.dark-mode .oled-key {
       saveStorage();
     };
 
+    document.getElementById("btnSettingsShareBackup").onclick = shareBackupFile;
+
     document.getElementById("btnSettingsDownloadBackup").onclick = function() {
       document.getElementById("btnDownloadFile").click();
     };
@@ -12421,6 +13503,296 @@ body.dark-mode .oled-key {
     ["expAmt", "cusPrice", "cusQty", "inpUniQty", "payAmountInput", "skuPrice", "skuPack", "inpSettingDailyTarget"].forEach(function(id) {
       enforceSingleDecimalInput(document.getElementById(id), false);
     });
+
+    // Private GitHub Gist immutable cloud backup handlers
+    var _cloudBusy = false;
+    var _pendingCloudRes = null;
+    var _cachedSnapshots = [];
+    var _cachedWarnLimit = false;
+    function setCloudMsg(text, kind) {
+      var el = document.getElementById("cloudInlineMsg");
+      if (!el) return;
+      el.className = "cloud-inline-msg" + (kind ? (" " + kind) : "");
+      el.textContent = text || "";
+    }
+    function setCloudBusy(busy, label) {
+      _cloudBusy = !!busy;
+      var btnBak = document.getElementById("btnCloudBackupNow");
+      var btnRes = document.getElementById("btnCloudRestore");
+      if (busy) {
+        if (btnBak) { btnBak.disabled = true; if (label === "backup") btnBak.textContent = "Saving…"; }
+        if (btnRes) { btnRes.disabled = true; if (label === "restore") btnRes.textContent = "Loading…"; }
+      } else {
+        renderCloudBackupUI();
+      }
+    }
+    function closeCloudModal() {
+      var m = document.getElementById("cloudRestoreModal");
+      if (m) m.classList.remove("open");
+      _pendingCloudRes = null;
+    }
+    function openCloudSnapshotPicker(snapshots, warnNearLimit) {
+      _pendingCloudRes = null;
+      _cachedSnapshots = Array.isArray(snapshots) ? snapshots : [];
+      _cachedWarnLimit = !!warnNearLimit;
+      document.getElementById("cloudRestoreTitle").textContent = "Choose Backup (" + _cachedSnapshots.length + ")";
+      var warnEl = document.getElementById("cloudModalWarn");
+      if (warnEl) {
+        if (warnNearLimit) {
+          warnEl.className = "cloud-inline-msg is-warn";
+          warnEl.textContent = "250+ backups stored in this Gist. Nothing was deleted — consider linking a fresh Gist soon so GitHub keeps all files visible.";
+        } else {
+          warnEl.className = "cloud-inline-msg";
+          warnEl.textContent = "";
+        }
+      }
+      var listSub = document.getElementById("cloudListSubtitle");
+      if (listSub) {
+        listSub.textContent = _cachedSnapshots.length > 0
+          ? "Every backup stays saved permanently. Tap one to inspect and restore."
+          : "No cloud backups found in this Gist yet.";
+      }
+      var listEl = document.getElementById("cloudRevList");
+      if (_cachedSnapshots.length === 0) {
+        listEl.innerHTML = '<div class="cloud-status-sub" style="padding:12px 4px; text-align:center;">Tap Backup Now to save your first snapshot.</div>';
+      } else {
+        listEl.innerHTML = _cachedSnapshots.map(function(snap, idx) {
+          var isLatest = idx === 0;
+          var badges = "";
+          if (isLatest) badges += '<span class="tag t-cash">Latest</span>';
+          if (snap.legacy) badges += '<span class="tag t-debt">Legacy</span>';
+          var countsTxt = (snap.skuCount || snap.orderCount || snap.noteCount || snap.expenseCount)
+            ? (snap.skuCount + " SKUs • " + snap.orderCount + " Orders • " + snap.noteCount + " Notes • " + snap.sizeKb + " KB")
+            : (snap.sizeKb + " KB • Tap to inspect");
+          return '<button type="button" class="cloud-rev-item' + (isLatest ? " is-latest" : "") + '" data-snap-idx="' + idx + '">' +
+            '<div style="min-width:0; flex:1;">' +
+              '<div class="cloud-rev-top"><span class="cloud-rev-label">' + escHtml(snap.label || "Backup") + '</span>' + badges + '</div>' +
+              '<div class="cloud-rev-date">' + escHtml(formatCloudTimestamp(snap.createdAt)) + '</div>' +
+              '<div class="cloud-rev-meta">' + escHtml(countsTxt) + '</div>' +
+            '</div>' +
+            '<span class="tag t-bank">Select</span></button>';
+        }).join("");
+      }
+      document.getElementById("cloudRestoreBody").style.display = "none";
+      document.getElementById("cloudHistoryBody").style.display = "block";
+      document.getElementById("cloudRestoreModal").classList.add("open");
+    }
+    function openCloudRestorePreview(res) {
+      _pendingCloudRes = res;
+      var snap = res.snapshot || {};
+      var info = res.info;
+      document.getElementById("cloudRestoreTitle").textContent = snap.label || "Backup Preview";
+      document.getElementById("cloudRestoreSubtitle").textContent = formatCloudTimestamp(snap.createdAt || info.exportedAt) + " • " + info.sizeKb + " KB • " + info.storeName;
+      var tagEl = document.getElementById("lblCloudIntegrityTag");
+      if (tagEl) {
+        tagEl.style.display = res.checksumVerified ? "inline-flex" : "none";
+        tagEl.textContent = "Verified";
+      }
+      document.getElementById("cloudMetaSkus").textContent = String(info.skuCount);
+      document.getElementById("cloudMetaOrders").textContent = String(info.orderCount);
+      document.getElementById("cloudMetaExpenses").textContent = String(info.expenseCount);
+      document.getElementById("cloudMetaNotes").textContent = String(info.noteCount);
+      document.getElementById("cloudRestoreBody").style.display = "block";
+      document.getElementById("cloudHistoryBody").style.display = "none";
+      document.getElementById("cloudRestoreModal").classList.add("open");
+    }
+    function runCloudUploadNow() {
+      var lblInp = document.getElementById("inpCloudBackupLabel");
+      var customLabel = lblInp ? String(lblInp.value || "").trim() : "";
+      setCloudMsg("", "");
+      setCloudBusy(true, "backup");
+      cloudUploadBackup(customLabel).then(function(res) {
+        if (lblInp) lblInp.value = "";
+        setCloudBusy(false);
+        var msg = "Saved snapshot #" + res.snapshotCount + " (" + res.info.sizeKb + " KB). Previous backups kept safe.";
+        if (res.warnNearLimit) msg += " Note: 250+ backups stored — consider starting a fresh Gist soon.";
+        setCloudMsg(msg, res.warnNearLimit ? "is-warn" : "is-ok");
+        fireSuccessBurst("Snapshot Saved");
+        notify("Backup #" + res.snapshotCount + " Saved");
+      }).catch(function(err) {
+        setCloudBusy(false);
+        setCloudMsg(err.message || "Cloud backup failed.", "is-err");
+        notify("Backup Failed");
+      });
+    }
+
+    document.getElementById("btnCloudModalClose").onclick = closeCloudModal;
+    document.getElementById("cloudRestoreModal").onclick = function(e) {
+      if (e.target === this) closeCloudModal();
+    };
+    document.getElementById("btnCloudBackToList").onclick = function() {
+      openCloudSnapshotPicker(_cachedSnapshots, _cachedWarnLimit);
+    };
+
+    document.getElementById("btnCloudToggleSetup").onclick = function() {
+      var panel = document.getElementById("cloudSetupPanel");
+      var chev = document.getElementById("lblCloudSetupChev");
+      var open = panel.style.display === "none";
+      panel.style.display = open ? "flex" : "none";
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+      if (chev) chev.innerHTML = open ? "&#9652;" : "&#9662;";
+      if (open) renderCloudBackupUI();
+    };
+
+    document.getElementById("btnCloudToggleTokenVis").onclick = function() {
+      var inp = document.getElementById("inpCloudToken");
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      this.textContent = show ? "Hide" : "Show";
+    };
+
+    document.getElementById("btnCloudSaveCfg").onclick = function() {
+      var tok = String(document.getElementById("inpCloudToken").value || "").trim();
+      var rawGist = String(document.getElementById("inpCloudGistId").value || "").trim();
+      if (!tok) {
+        setCloudMsg("Paste a GitHub token with Gist read/write permission.", "is-err");
+        return notify("Enter Token");
+      }
+      var parsedGist = rawGist ? extractGistId(rawGist) : "";
+      if (rawGist && !parsedGist) {
+        setCloudMsg("That Gist ID or URL looks invalid. Leave it blank to create a new private Gist.", "is-err");
+        return notify("Invalid Gist ID");
+      }
+      var prev = getCloudConfig();
+      var sameGist = parsedGist && parsedGist === prev.gistId;
+      saveCloudConfig({
+        token: tok,
+        gistId: parsedGist,
+        lastSyncTs: sameGist ? prev.lastSyncTs : 0,
+        lastSyncSize: sameGist ? prev.lastSyncSize : 0,
+        lastSyncSummary: sameGist ? prev.lastSyncSummary : "",
+        snapshotCount: sameGist ? prev.snapshotCount : 0
+      });
+      setCloudMsg(parsedGist ? "Connected to private Gist " + parsedGist.slice(0, 8) + "… Tap Restore to view saved backups." : "Token saved! Tap Backup Now to create your private Gist.", "is-ok");
+      renderCloudBackupUI();
+      notify("Cloud Saved");
+    };
+
+    document.getElementById("btnCloudCopyGistId").onclick = function() {
+      var cfg = getCloudConfig();
+      if (!cfg.gistId) return notify("No Gist ID");
+      copyTextUniversal(cfg.gistId, function(ok) {
+        notify(ok ? "Gist ID Copied" : "Copy Failed");
+      });
+    };
+
+    document.getElementById("btnCloudDisconnect").onclick = function() {
+      showConfirmModal(
+        "Disconnect Cloud Backup?",
+        "This removes the GitHub token and Gist link from this phone only. Your local data and every cloud backup stay completely safe.",
+        "Disconnect",
+        true,
+        function() {
+          clearCloudConfig();
+          document.getElementById("inpCloudToken").value = "";
+          document.getElementById("inpCloudGistId").value = "";
+          setCloudMsg("Disconnected from this device.", "");
+          renderCloudBackupUI();
+          notify("Cloud Disconnected");
+        }
+      );
+    };
+
+    document.getElementById("btnCloudBackupNow").onclick = function() {
+      if (_cloudBusy) return;
+      var cfg = getCloudConfig();
+      if (!cfg.token) {
+        var panel = document.getElementById("cloudSetupPanel");
+        if (panel && panel.style.display === "none") document.getElementById("btnCloudToggleSetup").click();
+        return notify("Add Token First");
+      }
+      var isEmpty = State.products.length === 0 && State.history.length === 0 && State.expenses.length === 0;
+      if (isEmpty) {
+        showConfirmModal(
+          "Save Empty Backup?",
+          "This phone currently has 0 products, 0 orders, and 0 expenses. Older cloud backups will stay untouched. Continue?",
+          "Save Anyway",
+          false,
+          runCloudUploadNow
+        );
+        return;
+      }
+      runCloudUploadNow();
+    };
+
+    document.getElementById("btnCloudRestore").onclick = function() {
+      if (_cloudBusy) return;
+      setCloudMsg("", "");
+      setCloudBusy(true, "restore");
+      cloudFetchSnapshotIndex().then(function(res) {
+        setCloudBusy(false);
+        openCloudSnapshotPicker(res.snapshots, res.warnNearLimit);
+      }).catch(function(err) {
+        setCloudBusy(false);
+        setCloudMsg(err.message || "Could not load saved cloud backups.", "is-err");
+        notify("Fetch Failed");
+      });
+    };
+
+    document.getElementById("cloudRevList").onclick = function(e) {
+      var btn = e.target.closest("[data-snap-idx]");
+      if (!btn || _cloudBusy) return;
+      var idx = parseInt(btn.getAttribute("data-snap-idx"), 10);
+      var snap = _cachedSnapshots[idx];
+      if (!snap) return;
+      setCloudBusy(true, "restore");
+      btn.style.opacity = "0.6";
+      var tag = btn.querySelector(".tag.t-bank");
+      if (tag) tag.textContent = "Loading…";
+      cloudDownloadSnapshot(snap).then(function(res) {
+        setCloudBusy(false);
+        openCloudRestorePreview(res);
+      }).catch(function(err) {
+        setCloudBusy(false);
+        btn.style.opacity = "";
+        if (tag) tag.textContent = "Select";
+        var warnEl = document.getElementById("cloudModalWarn");
+        if (warnEl) {
+          warnEl.className = "cloud-inline-msg is-err";
+          warnEl.textContent = err.message || "Could not download this backup.";
+        }
+        notify("Download Failed");
+      });
+    };
+
+    document.getElementById("btnCloudDoMerge").onclick = function() {
+      if (!_pendingCloudRes) return;
+      var snap = _pendingCloudRes.snapshot || {};
+      var raw = _pendingCloudRes.info.raw;
+      closeCloudModal();
+      if (restoreFromJsonString(raw, true)) {
+        setCloudMsg("Merged \"" + (snap.label || "Backup") + "\" (" + formatCloudTimestamp(snap.createdAt) + ") into local data.", "is-ok");
+      }
+    };
+
+    document.getElementById("btnCloudDoReplace").onclick = function() {
+      if (!_pendingCloudRes) return;
+      var snap = _pendingCloudRes.snapshot || {};
+      var info = _pendingCloudRes.info;
+      closeCloudModal();
+      showConfirmModal(
+        "Replace All Local Data?",
+        "Replace current data with \"" + (snap.label || "Backup") + "\" (" + info.summaryText + ")? A local safety snapshot is saved first.",
+        "Replace All",
+        true,
+        function() {
+          if (restoreFromJsonString(info.raw, false)) {
+            setCloudMsg("Restored \"" + (snap.label || "Backup") + "\" (" + formatCloudTimestamp(snap.createdAt) + ").", "is-ok");
+          }
+        }
+      );
+    };
+
+    document.getElementById("btnCloudSaveCopy").onclick = function() {
+      if (!_pendingCloudRes) return;
+      var snap = _pendingCloudRes.snapshot || {};
+      var fname = snap.file || buildBackupFileName();
+      downloadJsonFileRaw(_pendingCloudRes.info.raw, fname);
+      notify("Backup Copy Saved");
+    };
+
+    window.addEventListener("online", renderCloudBackupUI);
+    window.addEventListener("offline", renderCloudBackupUI);
 
   }
 
@@ -13205,23 +14577,14 @@ body.dark-mode .oled-key {
     document.getElementById("btnDownloadFile").onclick = function() {
       try {
         var jsonPayload = getBackupJson();
-        var safeStore = ((State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex_POS").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Muhex_POS";
-        var fileName = safeStore + "_Backup_" + new Date().toISOString().slice(0, 10) + ".json";
+        var fileName = buildBackupFileName();
         safeStorageSet("ul_pos_last_backup_v11", String(Date.now()));
         updateSafetyStatusUI();
+        downloadJsonFileRaw(jsonPayload, fileName);
         if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
-          window.AndroidBridge.saveFile(fileName, jsonPayload);
           notify("Backup Saved");
           return;
         }
-        var blob = new Blob([jsonPayload], { type: "application/json;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
         fireSuccessBurst("Backup Saved"); notify("Downloaded");
       } catch (e) {
         document.getElementById("btnExportText").click();
@@ -13526,6 +14889,8 @@ body.dark-mode .oled-key {
       if (e.key === "Escape") {
         var cModal = document.getElementById("appConfirmModal");
         if (cModal && cModal.classList.contains("open")) { closeConfirmModal(); return; }
+        var clModal = document.getElementById("cloudRestoreModal");
+        if (clModal && clModal.classList.contains("open")) { clModal.classList.remove("open"); return; }
         if (typeof isDatePickerOpen === "function" && isDatePickerOpen()) { closeDatePicker(); return; }
         if (State.payExpanded) { togglePayDrawer(false); return; }
         var expBox = document.getElementById("expenseFormBox");

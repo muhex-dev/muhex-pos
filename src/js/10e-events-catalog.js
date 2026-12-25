@@ -50,23 +50,14 @@
     document.getElementById("btnDownloadFile").onclick = function() {
       try {
         var jsonPayload = getBackupJson();
-        var safeStore = ((State.settings && State.settings.storeName) ? State.settings.storeName : "Muhex_POS").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Muhex_POS";
-        var fileName = safeStore + "_Backup_" + new Date().toISOString().slice(0, 10) + ".json";
+        var fileName = buildBackupFileName();
         safeStorageSet("ul_pos_last_backup_v11", String(Date.now()));
         updateSafetyStatusUI();
+        downloadJsonFileRaw(jsonPayload, fileName);
         if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
-          window.AndroidBridge.saveFile(fileName, jsonPayload);
           notify("Backup Saved");
           return;
         }
-        var blob = new Blob([jsonPayload], { type: "application/json;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
         fireSuccessBurst("Backup Saved"); notify("Downloaded");
       } catch (e) {
         document.getElementById("btnExportText").click();
