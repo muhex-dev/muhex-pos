@@ -180,46 +180,52 @@ body.dark-mode.on-calc-tab header {
   width: 27px;
   height: 27px;
   border-radius: 8px;
-  background: linear-gradient(145deg, #fbf9f6 0%, #f0ebe3 58%, #e4dcd0 100%);
+  background: #6a3de8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 7px rgba(154, 101, 16, 0.18), inset 0 0 0 1.3px rgba(212, 155, 39, 0.82);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(106, 61, 232, 0.28);
 }
 
 body.dark-mode .brand-logo-mark {
-  background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #060a12 100%);
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.42), inset 0 0 0 1.2px rgba(234, 179, 8, 0.72);
+  background: #6a3de8;
+  box-shadow: 0 2px 10px rgba(106, 61, 232, 0.38);
 }
 
+.brand-logo-mark img,
 .brand-logo-mark svg {
-  width: 19px;
-  height: 19px;
+  width: 100%;
+  height: 100%;
   display: block;
+  object-fit: cover;
 }
 
 .pin-brand-mark {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #fbf9f6 0%, #f0ebe3 58%, #e4dcd0 100%);
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: #6a3de8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 12px;
-  box-shadow: 0 8px 18px rgba(154, 101, 16, 0.2), inset 0 0 0 1.6px rgba(212, 155, 39, 0.85);
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(106, 61, 232, 0.32);
 }
 
 body.dark-mode .pin-brand-mark {
-  background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #060a12 100%);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1.5px rgba(234, 179, 8, 0.78);
+  background: #6a3de8;
+  box-shadow: 0 10px 26px rgba(106, 61, 232, 0.42);
 }
 
+.pin-brand-mark img,
 .pin-brand-mark svg {
-  width: 28px;
-  height: 28px;
+  width: 100%;
+  height: 100%;
   display: block;
+  object-fit: cover;
 }
 
 .theme-toggle-btn {
