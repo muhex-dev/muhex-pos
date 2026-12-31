@@ -76,11 +76,13 @@ class MainActivity : AppCompatActivity() {
             databaseEnabled = true
             allowFileAccess = false
             allowContentAccess = true
-            cacheMode = WebSettings.LOAD_DEFAULT
+            cacheMode = WebSettings.LOAD_NO_CACHE
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             setSupportMultipleWindows(false)
             textZoom = 100
         }
+        // Clear HTTP cache only (never touches localStorage or IndexedDB user data)
+        webView.clearCache(false)
 
         webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
 

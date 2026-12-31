@@ -8016,7 +8016,7 @@ body.dark-mode .oled-key {
   <div class="box">
     <div class="box-head">
       <span>About the App</span>
-      <span class="tag t-bank" id="lblAppVersionTag">v2.6.0</span>
+      <span class="tag t-bank" id="lblAppVersionTag">v2.6.1</span>
     </div>
     <div style="font-size:12px; font-weight:600; color:var(--text); line-height:1.45;">
       <strong>Muhex POS</strong> is a fast, offline-first mobile point-of-sale and daily van-stock reconciliation workspace designed for field retail sales, unified <strong>cs.ps</strong> tracking, split Cash/Bank/Debt settlements, and instant reporting.
@@ -8061,7 +8061,7 @@ body.dark-mode .oled-key {
     </div>
   </div>
 
-  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.6.0 &bull; Offline Cache v17</div>
+  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.6.1 &bull; Offline Cache v18</div>
 </main>
 
 <!-- ==========================================================================
@@ -16785,11 +16785,30 @@ body.dark-mode .oled-key {
 })();
 </script>
 <script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function() {});
-  });
-}
+(function() {
+  var isAndroidApk = !!(window.AndroidBridge || location.hostname === 'appassets.androidplatform.net');
+  if (!('serviceWorker' in navigator)) return;
+
+  if (isAndroidApk) {
+    // APK already bundles index.html offline via WebViewAssetLoader; remove any stale SW cache
+    // (never touches localStorage or IndexedDB user data).
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.unregister().catch(function() {}); });
+    }).catch(function() {});
+    if (window.caches && typeof window.caches.keys === 'function') {
+      window.caches.keys().then(function(keys) {
+        keys.forEach(function(k) { window.caches.delete(k).catch(function() {}); });
+      }).catch(function() {});
+    }
+    return;
+  }
+
+  if (location.protocol === 'https:' || location.hostname === 'localhost') {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
+    });
+  }
+})();
 </script>
 
 <div id="stockKeypadSheet" role="region" aria-label="Stock Numpad">
