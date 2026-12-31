@@ -140,7 +140,7 @@ function main() {
   const patched = scriptBlocks[0]
     .replace(
       "window.runMuhexSelfTests = runMuhexSelfTests;",
-      "window.runMuhexSelfTests = runMuhexSelfTests; window.__api = { State, animateNumericRoll, buildStockExcelXlsx, buildStockCsvFallback, extractPhoneFromShop, extractGistId, summarizeBackupJson, buildBackupFileName, buildSnapshotFileName, computeBackupChecksum, buildNextCloudManifest, getCloudConfig, saveCloudConfig, clearCloudConfig, getBackupJson };"
+      "window.runMuhexSelfTests = runMuhexSelfTests; window.__api = { State, animateNumericRoll, buildStockExcelXlsx, buildStockCsvFallback, extractPhoneFromShop, extractGistId, summarizeBackupJson, buildBackupFileName, buildSnapshotFileName, computeBackupChecksum, buildNextCloudManifest, getCloudConfig, saveCloudConfig, clearCloudConfig, getBackupJson, parseBankSmsBatch, sanitizeBankSms, computeBankSmsMetrics };"
     )
     .replace(/loadStorage\(\);[\s\S]*setTimeout\(syncNavGlowBar, 30\);/, "");
 
@@ -221,6 +221,36 @@ function main() {
   const cloudSrc = read("src/js/04b-cloud-backup.js");
   assert.ok(!/fileMap\[[^\]]+\]\s*=\s*null/.test(cloudSrc), "Append-only cloud backup must NEVER delete Gist files with null");
   console.log("  [PASS] Immutable cloud snapshots, checksum, legacy recovery & zero-delete guards");
+
+  api.State.bankSms = [];
+  const sampleSms = [
+    "Dear Customer, your account 1000***456 has been credited with ETB 2,500.00 from Abebe Kebede on 31/12/2026 09:42. Ref No FT26365ABC12. Your current balance is ETB 95,400.00.",
+    "You have received ETB 1,250.50 from Miki Shop (0911000000) on 31/12/2026 10:05. Your transaction number is CI99887766. Your current balance is ETB 14,300.00. Thank you for using telebirr.",
+    "Dear Customer, your account has been debited with ETB 600.00 to Awol Trading on 31/12/2026 10:12. Ref FT26365XYZ99. Your available balance is ETB 94,800.00.",
+    "Dear Customer, your account 1000***456 has been credited with ETB 2,500.00 from Abebe Kebede on 31/12/2026 09:42. Ref No FT26365ABC12. Your current balance is ETB 95,400.00."
+  ].join("\n\n");
+  const parsedSms = api.parseBankSmsBatch(sampleSms, "2026-12-31");
+  assert.strictEqual(parsedSms.length, 4);
+  assert.strictEqual(parsedSms[0].bank, "CBE");
+  assert.strictEqual(parsedSms[0].dir, "credit");
+  assert.strictEqual(parsedSms[0].amount, 2500);
+  assert.strictEqual(parsedSms[0].ref, "FT26365ABC12");
+  assert.strictEqual(parsedSms[0].party, "Abebe Kebede");
+  assert.strictEqual(parsedSms[0].duplicate, false);
+  assert.strictEqual(parsedSms[1].bank, "Telebirr");
+  assert.strictEqual(parsedSms[1].dir, "credit");
+  assert.strictEqual(parsedSms[1].amount, 1250.5);
+  assert.strictEqual(parsedSms[1].ref, "CI99887766");
+  assert.strictEqual(parsedSms[2].dir, "debit");
+  assert.strictEqual(parsedSms[2].amount, 600);
+  assert.strictEqual(parsedSms[3].duplicate, true, "Duplicate SMS ref must be flagged");
+  api.State.bankSms = api.sanitizeBankSms(parsedSms.filter((x) => !x.duplicate).map((x, i) => ({ ...x, id: i + 1 })));
+  const smsMet = api.computeBankSmsMetrics("2026-12-31");
+  assert.strictEqual(smsMet.creditTotal, 3750.5);
+  assert.strictEqual(smsMet.debitTotal, 600);
+  assert.strictEqual(smsMet.creditCount, 2);
+  assert.strictEqual(smsMet.debitCount, 1);
+  console.log("  [PASS] Bank SMS parser (CBE/Telebirr/debit/balance/dedupe/metrics)");
 
   console.log("\n6. Generated .xlsx ZIP & XML check");
   const xlsx = api.buildStockExcelXlsx("2099-01-02");

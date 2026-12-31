@@ -293,12 +293,14 @@
         var e = safeStorageGet("ul_pos_exp_v11", null);
         var s = safeStorageGet("ul_pos_stock_v11", null);
         var n = safeStorageGet("ul_pos_notes_v11", null);
+        var sm = safeStorageGet("ul_pos_sms_v11", null);
         var st = safeStorageGet("ul_pos_settings_v11", null);
         if (Array.isArray(p)) State.products = sanitizeProducts(p);
         if (Array.isArray(h)) State.history = sanitizeHistory(h);
         if (Array.isArray(e)) State.expenses = sanitizeExpenses(e);
         if (s && typeof s === "object") State.dailyStock = sanitizeDailyStock(s);
         if (n && typeof n === "object") State.dailyNotes = sanitizeDailyNotes(n);
+        if (Array.isArray(sm)) State.bankSms = sanitizeBankSms(sm);
         if (st) applySettingsObject(st);
         render();
       }

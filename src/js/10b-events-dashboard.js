@@ -212,18 +212,172 @@
     document.getElementById("inpStockSearch").oninput = debouncedRender;
 
     document.getElementById("btnWipeHistory").onclick = function() {
-      if (State.history.length === 0 && State.expenses.length === 0 && Object.keys(State.dailyStock).length === 0 && Object.keys(State.dailyNotes).length === 0) return;
+      if (State.history.length === 0 && State.expenses.length === 0 && Object.keys(State.dailyStock).length === 0 && Object.keys(State.dailyNotes).length === 0 && (State.bankSms || []).length === 0) return;
       requireConfirmation(this, "Wipe All?", function() {
         saveSafetySnapshot("Before Reset");
         State.history = [];
         State.expenses = [];
         State.dailyStock = {};
         State.dailyNotes = {};
+        State.bankSms = [];
         clearOrderState();
         saveStorage();
         render();
         notify("Logs Reset");
       });
+    };
+
+    // Bank SMS (Deposits & Credits) card handlers
+    var _smsPreviewItems = [];
+    function renderSmsPreview() {
+      var wrap = document.getElementById("smsPreviewWrap");
+      var listEl = document.getElementById("smsPreviewList");
+      var sumEl = document.getElementById("lblSmsPreviewSummary");
+      var saveBtn = document.getElementById("btnSmsSaveParsed");
+      if (!wrap || !listEl) return;
+      if (_smsPreviewItems.length === 0) {
+        wrap.style.display = "none";
+        listEl.innerHTML = "";
+        return;
+      }
+      var fresh = _smsPreviewItems.filter(function(x) { return !x.duplicate; });
+      var dups = _smsPreviewItems.length - fresh.length;
+      wrap.style.display = "block";
+      if (sumEl) sumEl.textContent = fresh.length + " new" + (dups > 0 ? (" • " + dups + " duplicate") : "");
+      if (saveBtn) {
+        saveBtn.textContent = "Save (" + fresh.length + ")";
+        saveBtn.disabled = fresh.length === 0;
+      }
+      listEl.innerHTML = _smsPreviewItems.map(function(item, idx) {
+        var isCred = item.dir === "credit";
+        var title = item.party || (isCred ? "Deposit" : "Transfer Out");
+        var meta = [item.dateKey, item.ref].filter(Boolean).join(" • ");
+        return '<div class="sms-preview-row' + (item.duplicate ? " is-dup" : "") + '">' +
+          '<div style="min-width:0; flex:1;">' +
+            '<div class="sms-row-top">' +
+              '<span class="sms-bank-tag">' + escHtml(item.bank) + '</span>' +
+              '<span class="sms-party">' + escHtml(title) + '</span>' +
+              (item.duplicate ? '<span class="tag t-debt">Duplicate</span>' : '') +
+            '</div>' +
+            '<div class="sms-meta">' + escHtml(meta || item.dateKey) + '</div>' +
+          '</div>' +
+          '<div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">' +
+            '<button type="button" class="sms-dir-toggle ' + (isCred ? "is-credit" : "is-debit") + '" data-sms-flip="' + idx + '" title="Tap to toggle Credit/Debit">' + (isCred ? "+CR" : "−DR") + '</button>' +
+            '<span class="sms-amt ' + (isCred ? "is-credit" : "is-debit") + '">' + fmt(item.amount) + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    document.getElementById("btnToggleSmsDrawer").onclick = function() {
+      var dr = document.getElementById("smsPasteDrawer");
+      var open = dr.style.display === "none";
+      dr.style.display = open ? "block" : "none";
+      this.textContent = open ? "Close" : "+ Paste SMS";
+      if (open) document.getElementById("inpSmsRawText").focus();
+    };
+
+    document.getElementById("btnSmsClearPaste").onclick = function() {
+      document.getElementById("inpSmsRawText").value = "";
+      _smsPreviewItems = [];
+      renderSmsPreview();
+    };
+
+    document.getElementById("btnSmsParsePreview").onclick = function() {
+      var raw = String(document.getElementById("inpSmsRawText").value || "").trim();
+      if (!raw) return notify("Paste SMS First");
+      var activeDate = syncDateSelectors();
+      var fallbackDate = activeDate === "all" ? toDateKey(Date.now()) : activeDate;
+      _smsPreviewItems = parseBankSmsBatch(raw, fallbackDate);
+      if (_smsPreviewItems.length === 0) {
+        renderSmsPreview();
+        return notify("No Amounts Found");
+      }
+      renderSmsPreview();
+    };
+
+    document.getElementById("smsPreviewList").onclick = function(e) {
+      var btn = e.target.closest("[data-sms-flip]");
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute("data-sms-flip"), 10);
+      var item = _smsPreviewItems[idx];
+      if (!item) return;
+      item.dir = item.dir === "credit" ? "debit" : "credit";
+      item.dedupeKey = computeSmsDedupeKey(item);
+      renderSmsPreview();
+    };
+
+    document.getElementById("btnSmsSaveParsed").onclick = function() {
+      var fresh = _smsPreviewItems.filter(function(x) { return !x.duplicate; });
+      if (fresh.length === 0) return notify("No New SMS");
+      var added = 0;
+      var newList = fresh.map(function(x) {
+        added++;
+        return {
+          id: generateUid(),
+          bank: x.bank,
+          dir: x.dir,
+          amount: x.amount,
+          ref: x.ref,
+          party: x.party,
+          dateKey: x.dateKey,
+          time: x.time,
+          raw: x.raw,
+          dedupeKey: x.dedupeKey,
+          ts: Date.now()
+        };
+      });
+      State.bankSms = sanitizeBankSms(newList.concat(State.bankSms || []));
+      _smsPreviewItems = [];
+      document.getElementById("inpSmsRawText").value = "";
+      document.getElementById("smsPasteDrawer").style.display = "none";
+      document.getElementById("btnToggleSmsDrawer").textContent = "+ Paste SMS";
+      renderSmsPreview();
+      saveStorage();
+      render();
+      fireSuccessBurst(added + " SMS Saved");
+      notify(added + (added === 1 ? " SMS Added" : " SMS Added"));
+    };
+
+    document.getElementById("smsFilterTabs").onclick = function(e) {
+      var tab = e.target.closest("[data-sf]");
+      if (!tab) return;
+      State.smsFilter = tab.getAttribute("data-sf") || "all";
+      State.smsShowAll = false;
+      render();
+    };
+
+    document.getElementById("btnToggleAllSms").onclick = function() {
+      State.smsShowAll = !State.smsShowAll;
+      render();
+    };
+
+    document.getElementById("dashSmsList").onclick = function(e) {
+      var btn = e.target.closest("[data-sms-del]");
+      if (!btn) return;
+      var id = Number(btn.getAttribute("data-sms-del"));
+      State.bankSms = (State.bankSms || []).filter(function(item) { return item.id !== id; });
+      saveStorage();
+      render();
+      notify("SMS Removed");
+    };
+
+    // Hook for optional future Android WebView SMS/Notification bridge
+    window.importBankSmsText = function(rawText) {
+      var parsed = parseBankSmsBatch(rawText, toDateKey(Date.now())).filter(function(x) { return !x.duplicate; });
+      if (parsed.length === 0) return 0;
+      var mapped = parsed.map(function(x) {
+        return {
+          id: generateUid(), bank: x.bank, dir: x.dir, amount: x.amount,
+          ref: x.ref, party: x.party, dateKey: x.dateKey, time: x.time,
+          raw: x.raw, dedupeKey: x.dedupeKey, ts: Date.now()
+        };
+      });
+      State.bankSms = sanitizeBankSms(mapped.concat(State.bankSms || []));
+      saveStorage();
+      render();
+      notify(mapped.length + " Bank SMS Added");
+      return mapped.length;
     };
 
   }

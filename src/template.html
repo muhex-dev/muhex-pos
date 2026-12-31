@@ -299,6 +299,65 @@
     </div>
   </div>
 
+  <div class="dash-section-card" id="dashSmsCard">
+    <div class="dash-sec-head">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="dash-sec-title">Bank SMS</span>
+        <span class="dash-sec-badge" id="dashSmsCountBadge">0</span>
+      </div>
+      <button type="button" class="btn-mini b-pay" id="btnToggleSmsDrawer" style="height:23px; padding:0 9px; font-size:10px;">+ Paste SMS</button>
+    </div>
+
+    <div class="sms-drawer" id="smsPasteDrawer" style="display:none;">
+      <textarea id="inpSmsRawText" class="sms-textarea" placeholder="Paste 1 or more Telebirr, CBE, Awash, or BOA SMS messages here…"></textarea>
+      <div class="sms-drawer-actions">
+        <span style="font-size:10px; font-weight:700; color:var(--muted);" id="lblSmsParseHint">Balances &amp; duplicates auto-skipped</span>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn-mini b-edit" id="btnSmsClearPaste" style="height:26px; padding:0 8px; font-size:10.5px;">Clear</button>
+          <button type="button" class="btn-mini b-pay" id="btnSmsParsePreview" style="height:26px; padding:0 10px; font-size:10.5px;">Parse</button>
+        </div>
+      </div>
+      <div id="smsPreviewWrap" style="display:none;">
+        <div class="sms-preview-list" id="smsPreviewList"></div>
+        <div class="sms-drawer-actions" style="margin-top:8px;">
+          <span style="font-size:10.5px; font-weight:700; color:var(--muted);" id="lblSmsPreviewSummary">0 found</span>
+          <button type="button" class="btn-mini b-pay" id="btnSmsSaveParsed" style="height:28px; padding:0 12px; font-size:11px;">Save (0)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sms-summary-strip">
+      <div class="sms-sum-pill is-credit">
+        <div class="sms-sum-lbl">Deposits / Credits</div>
+        <div class="sms-sum-val" id="smsTotalCredits" style="color:var(--green);">+0.00</div>
+        <div class="sms-sum-sub" id="smsCountCredits">0 incoming</div>
+      </div>
+      <div class="sms-sum-pill is-debit">
+        <div class="sms-sum-lbl">Debits / Sent</div>
+        <div class="sms-sum-val" id="smsTotalDebits" style="color:var(--red);">&minus;0.00</div>
+        <div class="sms-sum-sub" id="smsCountDebits">0 outgoing</div>
+      </div>
+    </div>
+
+    <div class="sms-recon-bar" id="smsReconBar" style="display:none;">
+      <span id="smsReconText">POS Bank vs SMS</span>
+      <span id="smsReconDiff">0.00</span>
+    </div>
+
+    <div class="sms-bank-chips" id="smsBankChips" style="display:none;"></div>
+
+    <div class="note-filter-bar" id="smsFilterBar" style="margin-bottom:7px;">
+      <div class="note-filter-pills" id="smsFilterTabs">
+        <button type="button" class="note-filter-tab active" data-sf="all">All</button>
+        <button type="button" class="note-filter-tab" data-sf="credit">Credits</button>
+        <button type="button" class="note-filter-tab" data-sf="debit">Debits</button>
+      </div>
+      <button type="button" class="btn-mini b-edit" id="btnToggleAllSms" style="display:none; height:21px; padding:0 8px; font-size:10px;">Show All</button>
+    </div>
+
+    <div class="sms-list" id="dashSmsList"></div>
+  </div>
+
   <div class="dash-section-card">
     <div class="dash-sec-head">
       <div style="display:flex; align-items:center; gap:6px;">

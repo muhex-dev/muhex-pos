@@ -13,6 +13,7 @@
     expenses: [],
     dailyStock: {},
     dailyNotes: {},
+    bankSms: [],
     settings: {
       storeName: "Muhex POS",
       currency: "ETB",
@@ -35,6 +36,8 @@
     histPageLimit: 40,
     stockFilter: "all",
     noteFilter: "all",
+    smsFilter: "all",
+    smsShowAll: false,
     noteDraft: { tag: "Note", urgent: false, pinned: false },
     dashShowAllProducts: false,
     selectedDateKey: "today",

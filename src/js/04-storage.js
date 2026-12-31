@@ -367,6 +367,7 @@
       expenses: State.expenses,
       dailyStock: State.dailyStock,
       dailyNotes: State.dailyNotes,
+      bankSms: State.bankSms,
       settings: getExportableSettings()
     });
   }
@@ -445,6 +446,7 @@
     var ok3 = safeStorageSet("ul_pos_exp_v11", State.expenses);
     var ok4 = safeStorageSet("ul_pos_stock_v11", State.dailyStock);
     var ok5 = safeStorageSet("ul_pos_notes_v11", State.dailyNotes);
+    var okSms = safeStorageSet("ul_pos_sms_v11", State.bankSms);
     var ok6 = safeStorageSet("ul_pos_settings_v11", State.settings);
     safeStorageSet("ul_pos_calc_v11", { mem: State.calc.mem, tape: State.calc.tape });
     var saveTs = Date.now();
@@ -455,6 +457,7 @@
       expenses: State.expenses,
       dailyStock: State.dailyStock,
       dailyNotes: State.dailyNotes,
+      bankSms: State.bankSms,
       settings: getExportableSettings(),
       calc: { mem: State.calc.mem, tape: State.calc.tape }
     };
@@ -467,7 +470,7 @@
     saveDraftStorage();
     IdVault.write(vaultPayload, function(idbOk) {
       updateSafetyStatusUI();
-      if ((!ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6) && !idbOk) {
+      if ((!ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !okSms || !ok6) && !idbOk) {
         notify("Storage Full! Export Backup Now");
       } else if ((!ok2 || !ok3 || !ok4) && idbOk) {
         notify("Saved to IndexedDB Vault — Export Backup Soon");
@@ -491,6 +494,7 @@
     var e = safeStorageGet("ul_pos_exp_v11", null);
     var s = safeStorageGet("ul_pos_stock_v11", null);
     var n = safeStorageGet("ul_pos_notes_v11", null);
+    var sm = safeStorageGet("ul_pos_sms_v11", null);
     var d = safeStorageGet("ul_pos_draft_v11", null);
     var c = safeStorageGet("ul_pos_calc_v11", null);
     var t = "light";
@@ -504,6 +508,7 @@
     if (Array.isArray(e)) State.expenses = sanitizeExpenses(e);
     if (s && typeof s === "object") State.dailyStock = sanitizeDailyStock(s);
     if (n && typeof n === "object") State.dailyNotes = sanitizeDailyNotes(n);
+    if (Array.isArray(sm)) State.bankSms = sanitizeBankSms(sm);
     var st = safeStorageGet("ul_pos_settings_v11", null);
     applySettingsObject(st);
 
@@ -542,6 +547,7 @@
       if (!Array.isArray(e) && Array.isArray(vault.expenses)) State.expenses = sanitizeExpenses(vault.expenses);
       if (!s && vault.dailyStock) State.dailyStock = sanitizeDailyStock(vault.dailyStock);
       if (!n && vault.dailyNotes) State.dailyNotes = sanitizeDailyNotes(vault.dailyNotes);
+      if (!Array.isArray(sm) && Array.isArray(vault.bankSms)) State.bankSms = sanitizeBankSms(vault.bankSms);
       if (!st && vault.settings && typeof vault.settings === "object") {
         applySettingsObject(vault.settings);
       }
@@ -555,6 +561,7 @@
     document.body.classList.toggle("reduce-motion", !!State.settings.reduceMotion);
     State.history.forEach(function(h) { if (h && Number(h.id) > _lastGeneratedUid) _lastGeneratedUid = Number(h.id); });
     State.expenses.forEach(function(ex) { if (ex && Number(ex.id) > _lastGeneratedUid) _lastGeneratedUid = Number(ex.id); });
+    (State.bankSms || []).forEach(function(sRec) { if (sRec && Number(sRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(sRec.id); });
     _isHydrated = true;
 
     var localLastSaveTs = 0;
@@ -564,8 +571,9 @@
       if (!mirror || typeof mirror !== "object") return;
       var mirrorTs = Number(mirror.ts) || 0;
       var hasMirrorData = (Array.isArray(mirror.history) && mirror.history.length > 0)
-        || (Array.isArray(mirror.expenses) && mirror.expenses.length > 0);
-      var localEmpty = State.history.length === 0 && State.expenses.length === 0;
+        || (Array.isArray(mirror.expenses) && mirror.expenses.length > 0)
+        || (Array.isArray(mirror.bankSms) && mirror.bankSms.length > 0);
+      var localEmpty = State.history.length === 0 && State.expenses.length === 0 && State.bankSms.length === 0;
       var idbIsNewer = mirrorTs > localLastSaveTs + 500 && hasMirrorData;
       if ((localEmpty && hasMirrorData && localLastSaveTs === 0) || idbIsNewer) {
         if (Array.isArray(mirror.products) && mirror.products.length > 0) State.products = sanitizeProducts(mirror.products);
@@ -573,6 +581,7 @@
         if (Array.isArray(mirror.expenses)) State.expenses = sanitizeExpenses(mirror.expenses);
         if (mirror.dailyStock) State.dailyStock = sanitizeDailyStock(mirror.dailyStock);
         if (mirror.dailyNotes) State.dailyNotes = sanitizeDailyNotes(mirror.dailyNotes);
+        if (Array.isArray(mirror.bankSms)) State.bankSms = sanitizeBankSms(mirror.bankSms);
         if (mirror.settings) applySettingsObject(mirror.settings);
         if (mirror.calc && typeof mirror.calc === "object") {
           if (typeof mirror.calc.mem === "number" && isFinite(mirror.calc.mem)) State.calc.mem = mirror.calc.mem;
@@ -580,6 +589,7 @@
         }
         State.history.forEach(function(hRec) { if (hRec && Number(hRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(hRec.id); });
         State.expenses.forEach(function(exRec) { if (exRec && Number(exRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(exRec.id); });
+        (State.bankSms || []).forEach(function(sRec) { if (sRec && Number(sRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(sRec.id); });
         render();
         updateCalcUI();
         updateSafetyStatusUI();

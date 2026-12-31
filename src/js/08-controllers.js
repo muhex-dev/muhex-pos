@@ -159,7 +159,7 @@
     try {
       var d = JSON.parse(c);
       if (!d || typeof d !== "object") throw new Error("Invalid");
-      var hasValidKey = Array.isArray(d.products) || Array.isArray(d.history) || Array.isArray(d.expenses) || (d.dailyStock && typeof d.dailyStock === "object") || (d.dailyNotes && typeof d.dailyNotes === "object") || (d.settings && typeof d.settings === "object");
+      var hasValidKey = Array.isArray(d.products) || Array.isArray(d.history) || Array.isArray(d.expenses) || (d.dailyStock && typeof d.dailyStock === "object") || (d.dailyNotes && typeof d.dailyNotes === "object") || Array.isArray(d.bankSms) || (d.settings && typeof d.settings === "object");
       if (!hasValidKey) throw new Error("Empty schema");
 
       if (!skipSnapshot) saveSafetySnapshot("Before Restore");
@@ -169,6 +169,7 @@
       var inExp = Array.isArray(d.expenses) ? sanitizeExpenses(d.expenses) : [];
       var inStock = (d.dailyStock && typeof d.dailyStock === "object") ? sanitizeDailyStock(d.dailyStock) : {};
       var inNotes = (d.dailyNotes && typeof d.dailyNotes === "object") ? sanitizeDailyNotes(d.dailyNotes) : {};
+      var inSms = Array.isArray(d.bankSms) ? sanitizeBankSms(d.bankSms) : [];
 
       if (mergeMode) {
         var pMap = {};
@@ -201,12 +202,16 @@
             inNotes[dk].forEach(function(x) { if (!existingIds[x.id]) State.dailyNotes[dk].push(x); });
           }
         });
+        if (inSms.length > 0) {
+          State.bankSms = sanitizeBankSms((State.bankSms || []).concat(inSms));
+        }
       } else {
         if (inProds.length > 0 || Array.isArray(d.products)) State.products = inProds;
         if (Array.isArray(d.history)) State.history = inHist;
         if (Array.isArray(d.expenses)) State.expenses = inExp;
         if (d.dailyStock && typeof d.dailyStock === "object") State.dailyStock = inStock;
         if (d.dailyNotes && typeof d.dailyNotes === "object") State.dailyNotes = inNotes;
+        if (Array.isArray(d.bankSms)) State.bankSms = inSms;
       }
       if (d.settings && typeof d.settings === "object") {
         applySettingsObject(d.settings);
@@ -216,6 +221,7 @@
       State.history.forEach(function(hRec) { if (hRec && Number(hRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(hRec.id); });
       State.expenses.forEach(function(exRec) { if (exRec && Number(exRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(exRec.id); });
       State.products.forEach(function(pRec) { if (pRec && Number(pRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(pRec.id); });
+      (State.bankSms || []).forEach(function(smRec) { if (smRec && Number(smRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(smRec.id); });
       Object.keys(State.dailyNotes || {}).forEach(function(dk) {
         (State.dailyNotes[dk] || []).forEach(function(nRec) {
           if (nRec && Number(nRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(nRec.id);

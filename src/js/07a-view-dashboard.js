@@ -365,5 +365,114 @@
         });
       }
     }
+    renderBankSmsCard(m, activeDate);
+  }
+
+  function renderBankSmsCard(m, activeDate) {
+    var sm = computeBankSmsMetrics(activeDate);
+    var badgeEl = document.getElementById("dashSmsCountBadge");
+    var credEl = document.getElementById("smsTotalCredits");
+    var credSub = document.getElementById("smsCountCredits");
+    var debEl = document.getElementById("smsTotalDebits");
+    var debSub = document.getElementById("smsCountDebits");
+    var reconBar = document.getElementById("smsReconBar");
+    var reconTxt = document.getElementById("smsReconText");
+    var reconDiff = document.getElementById("smsReconDiff");
+    var chipsEl = document.getElementById("smsBankChips");
+    var listEl = document.getElementById("dashSmsList");
+    var showAllBtn = document.getElementById("btnToggleAllSms");
+
+    if (badgeEl) badgeEl.textContent = String(sm.list.length);
+    if (credEl) credEl.textContent = "+" + fmt(sm.creditTotal);
+    if (credSub) credSub.textContent = sm.creditCount + (sm.creditCount === 1 ? " deposit" : " deposits");
+    if (debEl) debEl.textContent = "−" + fmt(sm.debitTotal);
+    if (debSub) debSub.textContent = sm.debitCount + (sm.debitCount === 1 ? " outgoing" : " outgoing");
+
+    if (reconBar && reconTxt && reconDiff) {
+      var posBank = (m && typeof m.dayBank === "number") ? round2(m.dayBank) : 0;
+      if (sm.creditCount > 0 || posBank > 0) {
+        var diff = round2(sm.creditTotal - posBank);
+        reconBar.style.display = "flex";
+        reconBar.classList.remove("is-match", "is-diff");
+        if (Math.abs(diff) < 0.01) {
+          reconBar.classList.add("is-match");
+          reconTxt.textContent = "SMS Credits match POS Bank";
+          reconDiff.textContent = "Matched";
+        } else {
+          reconBar.classList.add("is-diff");
+          reconTxt.textContent = "POS Bank " + fmt(posBank) + " vs SMS " + fmt(sm.creditTotal);
+          reconDiff.textContent = (diff > 0 ? "SMS +" : "POS +") + fmt(Math.abs(diff));
+        }
+      } else {
+        reconBar.style.display = "none";
+      }
+    }
+
+    if (chipsEl) {
+      var banks = Object.keys(sm.byBank).sort();
+      if (banks.length > 0) {
+        chipsEl.style.display = "flex";
+        chipsEl.innerHTML = banks.map(function(bk) {
+          var b = sm.byBank[bk];
+          var val = round2(b.creditCents / 100);
+          return '<span class="sms-bank-chip">' + escHtml(bk) + ': ' + fmt(val) + '</span>';
+        }).join("");
+      } else {
+        chipsEl.style.display = "none";
+        chipsEl.innerHTML = "";
+      }
+    }
+
+    var filterBarEl = document.getElementById("smsFilterBar");
+    if (filterBarEl) filterBarEl.classList.toggle("visible", sm.list.length > 0);
+    document.querySelectorAll("#smsFilterTabs .note-filter-tab").forEach(function(tab) {
+      tab.classList.toggle("active", tab.getAttribute("data-sf") === (State.smsFilter || "all"));
+    });
+
+    var filtered = sm.list.filter(function(item) {
+      if (State.smsFilter === "credit") return item.dir === "credit";
+      if (State.smsFilter === "debit") return item.dir === "debit";
+      return true;
+    });
+
+    if (showAllBtn) {
+      if (filtered.length > 5) {
+        showAllBtn.style.display = "inline-flex";
+        showAllBtn.textContent = State.smsShowAll ? "Collapse" : ("Show All (" + filtered.length + ")");
+      } else {
+        showAllBtn.style.display = "none";
+      }
+    }
+
+    if (!listEl) return;
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="sms-empty">' + (sm.list.length === 0 ? "No bank SMS logged for this date. Tap <strong>+ Paste SMS</strong> to list deposits &amp; credits." : "No " + escHtml(State.smsFilter) + " messages.") + '</div>';
+      return;
+    }
+
+    var visible = State.smsShowAll ? filtered : filtered.slice(0, 5);
+    listEl.innerHTML = visible.map(function(item) {
+      var isCred = item.dir === "credit";
+      var sign = isCred ? "+" : "−";
+      var title = item.party || (isCred ? "Incoming Deposit" : "Outgoing Transfer");
+      var metaParts = [];
+      if (item.ref) metaParts.push(item.ref);
+      if (item.time) metaParts.push(item.time);
+      if (activeDate === "all") metaParts.push(formatDateKeyLabel(item.dateKey));
+      if (metaParts.length === 0) metaParts.push(isCred ? "Credit" : "Debit");
+      return '<div class="sms-row">' +
+        '<div class="sms-row-left">' +
+          '<div class="sms-row-top">' +
+            '<span class="sms-bank-tag">' + escHtml(item.bank) + '</span>' +
+            '<span class="sms-party">' + escHtml(title) + '</span>' +
+          '</div>' +
+          '<div class="sms-meta">' + escHtml(metaParts.join(" • ")) + '</div>' +
+        '</div>' +
+        '<div class="sms-row-right">' +
+          '<span class="sms-amt ' + (isCred ? "is-credit" : "is-debit") + '">' + sign + fmt(item.amount) + '</span>' +
+          '<button type="button" class="sms-del-btn" data-sms-del="' + item.id + '" aria-label="Delete SMS record">' + uiIcon("x", "ui-ico-xs") + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
   }
 

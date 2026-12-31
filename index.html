@@ -6313,6 +6313,295 @@ body.dark-mode .oled-key {
   justify-content: flex-end;
   gap: 5px;
 }
+/* ==========================================================================
+   DASHBOARD BANK SMS (DEPOSITS & CREDITS) CARD
+   Theme-aware across Light, Warm, Dark & AMOLED modes
+   ========================================================================== */
+.sms-summary-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.sms-sum-pill {
+  padding: 8px 10px;
+  border-radius: var(--r-sub);
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  min-width: 0;
+}
+
+.sms-sum-pill.is-credit {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+.sms-sum-pill.is-debit {
+  border-color: var(--red-border);
+  background: var(--red-soft);
+}
+
+.sms-sum-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sms-sum-val {
+  font-size: 14.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sms-sum-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.sms-recon-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: var(--r-ctl);
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sms-recon-bar.is-match {
+  color: var(--green);
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+
+.sms-recon-bar.is-diff {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+}
+
+.sms-bank-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.sms-bank-chip {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border: 1px solid var(--cyan-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.sms-drawer {
+  padding: 10px;
+  border-radius: var(--r-sub);
+  background: var(--card-bg);
+  border: 1px solid var(--primary-border);
+  margin-bottom: 9px;
+}
+
+.sms-textarea {
+  width: 100%;
+  min-height: 82px;
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--border);
+  background: var(--card-elevated);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.sms-textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.sms-drawer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.sms-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 9px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.sms-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--r-ctl);
+  background: var(--card-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.sms-preview-row.is-dup {
+  opacity: 0.52;
+}
+
+.sms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sms-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-sub);
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.sms-row-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.sms-row-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.sms-bank-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+.sms-party {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sms-meta {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sms-row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sms-amt {
+  font-size: 12.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sms-amt.is-credit {
+  color: var(--green);
+}
+
+.sms-amt.is-debit {
+  color: var(--red);
+}
+
+.sms-dir-toggle {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+}
+
+.sms-dir-toggle.is-credit {
+  color: var(--green);
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+.sms-dir-toggle.is-debit {
+  color: var(--red);
+  border-color: var(--red-border);
+  background: var(--red-soft);
+}
+
+.sms-del-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sms-del-btn:hover {
+  color: var(--red);
+  background: var(--red-soft);
+  border-color: var(--red-border);
+}
+
+.sms-empty {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 12px 6px;
+}
 </style>
 </head>
 <body>
@@ -6594,6 +6883,65 @@ body.dark-mode .oled-key {
       </div>
       <span class="dash-stat-badge b-del">Exp</span>
     </div>
+  </div>
+
+  <div class="dash-section-card" id="dashSmsCard">
+    <div class="dash-sec-head">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="dash-sec-title">Bank SMS</span>
+        <span class="dash-sec-badge" id="dashSmsCountBadge">0</span>
+      </div>
+      <button type="button" class="btn-mini b-pay" id="btnToggleSmsDrawer" style="height:23px; padding:0 9px; font-size:10px;">+ Paste SMS</button>
+    </div>
+
+    <div class="sms-drawer" id="smsPasteDrawer" style="display:none;">
+      <textarea id="inpSmsRawText" class="sms-textarea" placeholder="Paste 1 or more Telebirr, CBE, Awash, or BOA SMS messages here…"></textarea>
+      <div class="sms-drawer-actions">
+        <span style="font-size:10px; font-weight:700; color:var(--muted);" id="lblSmsParseHint">Balances &amp; duplicates auto-skipped</span>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn-mini b-edit" id="btnSmsClearPaste" style="height:26px; padding:0 8px; font-size:10.5px;">Clear</button>
+          <button type="button" class="btn-mini b-pay" id="btnSmsParsePreview" style="height:26px; padding:0 10px; font-size:10.5px;">Parse</button>
+        </div>
+      </div>
+      <div id="smsPreviewWrap" style="display:none;">
+        <div class="sms-preview-list" id="smsPreviewList"></div>
+        <div class="sms-drawer-actions" style="margin-top:8px;">
+          <span style="font-size:10.5px; font-weight:700; color:var(--muted);" id="lblSmsPreviewSummary">0 found</span>
+          <button type="button" class="btn-mini b-pay" id="btnSmsSaveParsed" style="height:28px; padding:0 12px; font-size:11px;">Save (0)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sms-summary-strip">
+      <div class="sms-sum-pill is-credit">
+        <div class="sms-sum-lbl">Deposits / Credits</div>
+        <div class="sms-sum-val" id="smsTotalCredits" style="color:var(--green);">+0.00</div>
+        <div class="sms-sum-sub" id="smsCountCredits">0 incoming</div>
+      </div>
+      <div class="sms-sum-pill is-debit">
+        <div class="sms-sum-lbl">Debits / Sent</div>
+        <div class="sms-sum-val" id="smsTotalDebits" style="color:var(--red);">&minus;0.00</div>
+        <div class="sms-sum-sub" id="smsCountDebits">0 outgoing</div>
+      </div>
+    </div>
+
+    <div class="sms-recon-bar" id="smsReconBar" style="display:none;">
+      <span id="smsReconText">POS Bank vs SMS</span>
+      <span id="smsReconDiff">0.00</span>
+    </div>
+
+    <div class="sms-bank-chips" id="smsBankChips" style="display:none;"></div>
+
+    <div class="note-filter-bar" id="smsFilterBar" style="margin-bottom:7px;">
+      <div class="note-filter-pills" id="smsFilterTabs">
+        <button type="button" class="note-filter-tab active" data-sf="all">All</button>
+        <button type="button" class="note-filter-tab" data-sf="credit">Credits</button>
+        <button type="button" class="note-filter-tab" data-sf="debit">Debits</button>
+      </div>
+      <button type="button" class="btn-mini b-edit" id="btnToggleAllSms" style="display:none; height:21px; padding:0 8px; font-size:10px;">Show All</button>
+    </div>
+
+    <div class="sms-list" id="dashSmsList"></div>
   </div>
 
   <div class="dash-section-card">
@@ -7404,7 +7752,7 @@ body.dark-mode .oled-key {
   <div class="box">
     <div class="box-head">
       <span>About the App</span>
-      <span class="tag t-bank" id="lblAppVersionTag">v2.2.1</span>
+      <span class="tag t-bank" id="lblAppVersionTag">v2.3.0</span>
     </div>
     <div style="font-size:12px; font-weight:600; color:var(--text); line-height:1.45;">
       <strong>Muhex POS</strong> is a fast, offline-first mobile point-of-sale and daily van-stock reconciliation workspace designed for field retail sales, unified <strong>cs.ps</strong> tracking, split Cash/Bank/Debt settlements, and instant reporting.
@@ -7449,7 +7797,7 @@ body.dark-mode .oled-key {
     </div>
   </div>
 
-  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.2.1 &bull; Offline Cache v13</div>
+  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.3.0 &bull; Offline Cache v14</div>
 </main>
 
 <!-- ==========================================================================
@@ -7565,6 +7913,7 @@ body.dark-mode .oled-key {
     expenses: [],
     dailyStock: {},
     dailyNotes: {},
+    bankSms: [],
     settings: {
       storeName: "Muhex POS",
       currency: "ETB",
@@ -7587,6 +7936,8 @@ body.dark-mode .oled-key {
     histPageLimit: 40,
     stockFilter: "all",
     noteFilter: "all",
+    smsFilter: "all",
+    smsShowAll: false,
     noteDraft: { tag: "Note", urgent: false, pinned: false },
     dashShowAllProducts: false,
     selectedDateKey: "today",
@@ -8515,6 +8866,7 @@ body.dark-mode .oled-key {
       expenses: State.expenses,
       dailyStock: State.dailyStock,
       dailyNotes: State.dailyNotes,
+      bankSms: State.bankSms,
       settings: getExportableSettings()
     });
   }
@@ -8593,6 +8945,7 @@ body.dark-mode .oled-key {
     var ok3 = safeStorageSet("ul_pos_exp_v11", State.expenses);
     var ok4 = safeStorageSet("ul_pos_stock_v11", State.dailyStock);
     var ok5 = safeStorageSet("ul_pos_notes_v11", State.dailyNotes);
+    var okSms = safeStorageSet("ul_pos_sms_v11", State.bankSms);
     var ok6 = safeStorageSet("ul_pos_settings_v11", State.settings);
     safeStorageSet("ul_pos_calc_v11", { mem: State.calc.mem, tape: State.calc.tape });
     var saveTs = Date.now();
@@ -8603,6 +8956,7 @@ body.dark-mode .oled-key {
       expenses: State.expenses,
       dailyStock: State.dailyStock,
       dailyNotes: State.dailyNotes,
+      bankSms: State.bankSms,
       settings: getExportableSettings(),
       calc: { mem: State.calc.mem, tape: State.calc.tape }
     };
@@ -8615,7 +8969,7 @@ body.dark-mode .oled-key {
     saveDraftStorage();
     IdVault.write(vaultPayload, function(idbOk) {
       updateSafetyStatusUI();
-      if ((!ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6) && !idbOk) {
+      if ((!ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !okSms || !ok6) && !idbOk) {
         notify("Storage Full! Export Backup Now");
       } else if ((!ok2 || !ok3 || !ok4) && idbOk) {
         notify("Saved to IndexedDB Vault — Export Backup Soon");
@@ -8639,6 +8993,7 @@ body.dark-mode .oled-key {
     var e = safeStorageGet("ul_pos_exp_v11", null);
     var s = safeStorageGet("ul_pos_stock_v11", null);
     var n = safeStorageGet("ul_pos_notes_v11", null);
+    var sm = safeStorageGet("ul_pos_sms_v11", null);
     var d = safeStorageGet("ul_pos_draft_v11", null);
     var c = safeStorageGet("ul_pos_calc_v11", null);
     var t = "light";
@@ -8652,6 +9007,7 @@ body.dark-mode .oled-key {
     if (Array.isArray(e)) State.expenses = sanitizeExpenses(e);
     if (s && typeof s === "object") State.dailyStock = sanitizeDailyStock(s);
     if (n && typeof n === "object") State.dailyNotes = sanitizeDailyNotes(n);
+    if (Array.isArray(sm)) State.bankSms = sanitizeBankSms(sm);
     var st = safeStorageGet("ul_pos_settings_v11", null);
     applySettingsObject(st);
 
@@ -8690,6 +9046,7 @@ body.dark-mode .oled-key {
       if (!Array.isArray(e) && Array.isArray(vault.expenses)) State.expenses = sanitizeExpenses(vault.expenses);
       if (!s && vault.dailyStock) State.dailyStock = sanitizeDailyStock(vault.dailyStock);
       if (!n && vault.dailyNotes) State.dailyNotes = sanitizeDailyNotes(vault.dailyNotes);
+      if (!Array.isArray(sm) && Array.isArray(vault.bankSms)) State.bankSms = sanitizeBankSms(vault.bankSms);
       if (!st && vault.settings && typeof vault.settings === "object") {
         applySettingsObject(vault.settings);
       }
@@ -8703,6 +9060,7 @@ body.dark-mode .oled-key {
     document.body.classList.toggle("reduce-motion", !!State.settings.reduceMotion);
     State.history.forEach(function(h) { if (h && Number(h.id) > _lastGeneratedUid) _lastGeneratedUid = Number(h.id); });
     State.expenses.forEach(function(ex) { if (ex && Number(ex.id) > _lastGeneratedUid) _lastGeneratedUid = Number(ex.id); });
+    (State.bankSms || []).forEach(function(sRec) { if (sRec && Number(sRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(sRec.id); });
     _isHydrated = true;
 
     var localLastSaveTs = 0;
@@ -8712,8 +9070,9 @@ body.dark-mode .oled-key {
       if (!mirror || typeof mirror !== "object") return;
       var mirrorTs = Number(mirror.ts) || 0;
       var hasMirrorData = (Array.isArray(mirror.history) && mirror.history.length > 0)
-        || (Array.isArray(mirror.expenses) && mirror.expenses.length > 0);
-      var localEmpty = State.history.length === 0 && State.expenses.length === 0;
+        || (Array.isArray(mirror.expenses) && mirror.expenses.length > 0)
+        || (Array.isArray(mirror.bankSms) && mirror.bankSms.length > 0);
+      var localEmpty = State.history.length === 0 && State.expenses.length === 0 && State.bankSms.length === 0;
       var idbIsNewer = mirrorTs > localLastSaveTs + 500 && hasMirrorData;
       if ((localEmpty && hasMirrorData && localLastSaveTs === 0) || idbIsNewer) {
         if (Array.isArray(mirror.products) && mirror.products.length > 0) State.products = sanitizeProducts(mirror.products);
@@ -8721,6 +9080,7 @@ body.dark-mode .oled-key {
         if (Array.isArray(mirror.expenses)) State.expenses = sanitizeExpenses(mirror.expenses);
         if (mirror.dailyStock) State.dailyStock = sanitizeDailyStock(mirror.dailyStock);
         if (mirror.dailyNotes) State.dailyNotes = sanitizeDailyNotes(mirror.dailyNotes);
+        if (Array.isArray(mirror.bankSms)) State.bankSms = sanitizeBankSms(mirror.bankSms);
         if (mirror.settings) applySettingsObject(mirror.settings);
         if (mirror.calc && typeof mirror.calc === "object") {
           if (typeof mirror.calc.mem === "number" && isFinite(mirror.calc.mem)) State.calc.mem = mirror.calc.mem;
@@ -8728,6 +9088,7 @@ body.dark-mode .oled-key {
         }
         State.history.forEach(function(hRec) { if (hRec && Number(hRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(hRec.id); });
         State.expenses.forEach(function(exRec) { if (exRec && Number(exRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(exRec.id); });
+        (State.bankSms || []).forEach(function(sRec) { if (sRec && Number(sRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(sRec.id); });
         render();
         updateCalcUI();
         updateSafetyStatusUI();
@@ -9280,6 +9641,279 @@ body.dark-mode .oled-key {
       var dlErr = document.getElementById("btnDownloadFile");
       if (dlErr) dlErr.click();
     }
+  }
+  /* ==========================================================================
+     4C. BANK SMS PARSER — DEPOSITS / CREDITS & DEBITS
+     Zero-dependency parser tuned for Ethiopian banks & mobile money:
+     Telebirr, CBE, CBE Birr, Awash, BOA, Dashen/Amole, Coop, Wegagen,
+     Hibret, Zemen, NIB, Abay, Enat & M-Pesa.
+     ========================================================================== */
+  var BANK_SMS_PROVIDERS = [
+    { name: "Telebirr", re: /\btelebirr\b/i },
+    { name: "CBE Birr", re: /\bcbe[\s-]*birr\b/i },
+    { name: "CBE", re: /\b(?:commercial bank of ethiopia|\bcbe\b|ft[0-9a-z]{8,})/i },
+    { name: "Awash", re: /\bawash\b/i },
+    { name: "BOA", re: /\b(?:bank of abyssinia|\bboa\b|abyssinia)\b/i },
+    { name: "Dashen", re: /\b(?:dashen|amole)\b/i },
+    { name: "Coop", re: /\b(?:coop(?:erative)?\s*bank|ebirr|coopay)\b/i },
+    { name: "Wegagen", re: /\bwegagen\b/i },
+    { name: "Hibret", re: /\b(?:hibret|united bank)\b/i },
+    { name: "Zemen", re: /\bzemen\b/i },
+    { name: "NIB", re: /\b(?:nib\s*international|\bnib\b)\b/i },
+    { name: "Abay", re: /\babay\b/i },
+    { name: "Enat", re: /\benat\b/i },
+    { name: "M-Pesa", re: /\bm-?pesa\b/i }
+  ];
+
+  function detectSmsBank(text) {
+    var s = String(text || "");
+    for (var i = 0; i < BANK_SMS_PROVIDERS.length; i++) {
+      if (BANK_SMS_PROVIDERS[i].re.test(s)) return BANK_SMS_PROVIDERS[i].name;
+    }
+    return "Bank";
+  }
+
+  function detectSmsDirection(text) {
+    var s = String(text || "").toLowerCase();
+    // Strong explicit debit phrases
+    var isDebit = /\b(has been debited|account.{0,20}debited|debited with|debited by|you have transferred|transferred .{0,25} to |you have sent|sent .{0,25} to |you paid|have paid|paid etb|payment of.{0,25}to|withdrawn|cash withdrawal|recharged|airtime|service charge|debited from)\b/.test(s);
+    // Strong explicit credit/deposit phrases
+    var isCredit = /\b(has been credited|account.{0,20}credited|credited with|credited by|you have received|have received|received etb|deposited|deposit of|incoming transfer|transferred .{0,25} from |paid you|sent you|cash in)\b/.test(s);
+    if (isCredit && !isDebit) return "credit";
+    if (isDebit && !isCredit) return "debit";
+    // Tie-break by whichever verb appears earliest in the sentence (ignoring balance notice)
+    var main = s.split(/\b(?:your\s+)?(?:current|available|new|total)\s+balance\b/)[0] || s;
+    var cIdx = main.search(/\b(credited|received|deposit(?:ed)?)\b/);
+    var dIdx = main.search(/\b(debited|transferred|withdrawn|sent|paid)\b/);
+    if (cIdx !== -1 && (dIdx === -1 || cIdx < dIdx)) return "credit";
+    if (dIdx !== -1) return "debit";
+    return "credit";
+  }
+
+  function parseSmsAmount(text) {
+    var s = String(text || "");
+    // Strip balance tail so we NEVER grab the remaining account balance instead of the transaction amount
+    var core = s.replace(/\b(?:your\s+)?(?:current|available|new|updated|remaining|total|closing)?\s*balance(?:\s+is)?[\s:=]*(?:etb|birr|br\.?)?\s*[\d,]+(?:\.\d{1,2})?/gi, " ");
+    core = core.replace(/\b(?:service\s*charge|commission|vat|fee|charge)\s*(?:of|is|:)?\s*(?:etb|birr|br\.?)?\s*[\d,]+(?:\.\d{1,2})?/gi, " ");
+
+    // Priority 1: currency-tagged amount right after credit/debit/received/transferred/paid verbs
+    var mVerb = core.match(/\b(?:credited(?:\s+with|\s+by)?|debited(?:\s+with|\s+by)?|received|transferred|deposited|deposit\s+of|sent|paid|withdrawn)\s+(?:the\s+sum\s+of\s+)?(?:etb|birr|br\.?)?\s*([\d,]+(?:\.\d{1,2})?)/i);
+    if (mVerb) {
+      var v1 = parseFloat(mVerb[1].replace(/,/g, ""));
+      if (isFinite(v1) && v1 > 0) return round2(v1);
+    }
+
+    // Priority 2: explicit ETB / Birr amount in the remaining core text
+    var mCurr = core.match(/\b(?:etb|birr|br\.?)\s*([\d,]+(?:\.\d{1,2})?)/i)
+      || core.match(/([\d,]+(?:\.\d{1,2})?)\s*(?:etb|birr|br\.?)\b/i);
+    if (mCurr) {
+      var v2 = parseFloat(mCurr[1].replace(/,/g, ""));
+      if (isFinite(v2) && v2 > 0) return round2(v2);
+    }
+
+    return 0;
+  }
+
+  function parseSmsRef(text) {
+    var s = String(text || "");
+    // CBE FT reference
+    var mFt = s.match(/\b(FT[0-9A-Z]{6,16})\b/i);
+    if (mFt) return mFt[1].toUpperCase();
+    // Telebirr / explicit transaction / ref ID
+    var mTx = s.match(/\b(?:transaction\s*(?:number|no\.?|id)|txn\s*(?:id|no\.?)|ref(?:erence)?\s*(?:no\.?|number|id)?|receipt\s*(?:no\.?|id)?)(?:\s+is)?[\s.:#-]*([A-Z0-9]{6,20})\b/i);
+    if (mTx && /\d/.test(mTx[1])) return mTx[1].toUpperCase();
+    return "";
+  }
+
+  function parseSmsDateKey(text, fallbackDateKey) {
+    var s = String(text || "");
+    // ISO: 2026-12-31
+    var mIso = s.match(/\b(\d{4})[-/](\d{1,2})[-/](\d{1,2})\b/);
+    if (mIso) {
+      var yi = parseInt(mIso[1], 10), mi = parseInt(mIso[2], 10), di = parseInt(mIso[3], 10);
+      if (yi >= 2020 && yi <= 2040 && mi >= 1 && mi <= 12 && di >= 1 && di <= 31) {
+        return yi + "-" + String(mi).padStart(2, "0") + "-" + String(di).padStart(2, "0");
+      }
+    }
+    // Day/Month/Year: 31/12/2026 or 31-12-2026
+    var mDmy = s.match(/\b(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})\b/);
+    if (mDmy) {
+      var dd = parseInt(mDmy[1], 10), mm = parseInt(mDmy[2], 10), yy = parseInt(mDmy[3], 10);
+      if (yy >= 2020 && yy <= 2040 && mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+        return yy + "-" + String(mm).padStart(2, "0") + "-" + String(dd).padStart(2, "0");
+      }
+    }
+    // Named month: Dec 31, 2026 or 31 Dec 2026
+    var mMap = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+    var mNamed = s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2}),?\s+(\d{4})\b/i);
+    if (mNamed) {
+      return mNamed[3] + "-" + String(mMap[mNamed[1].toLowerCase().slice(0, 3)]).padStart(2, "0") + "-" + String(parseInt(mNamed[2], 10)).padStart(2, "0");
+    }
+    var mNamed2 = s.match(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*,?\s+(\d{4})\b/i);
+    if (mNamed2) {
+      return mNamed2[3] + "-" + String(mMap[mNamed2[2].toLowerCase().slice(0, 3)]).padStart(2, "0") + "-" + String(parseInt(mNamed2[1], 10)).padStart(2, "0");
+    }
+    if (fallbackDateKey && /^\d{4}-\d{2}-\d{2}$/.test(fallbackDateKey)) return fallbackDateKey;
+    return toDateKey(Date.now());
+  }
+
+  function parseSmsTime(text) {
+    var m = String(text || "").match(/\b(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?\b/i);
+    if (!m) return "";
+    var hh = parseInt(m[1], 10), mm = m[2], ap = m[3] ? m[3].toUpperCase() : "";
+    if (hh > 23 || parseInt(mm, 10) > 59) return "";
+    return String(hh).padStart(2, "0") + ":" + mm + (ap ? (" " + ap) : "");
+  }
+
+  function parseSmsParty(text, dir) {
+    var s = String(text || "").replace(/\s+/g, " ").trim();
+    var m;
+    if (dir === "credit") {
+      m = s.match(/\bfrom\s+([A-Za-z][A-Za-z\s.'-]{2,40}?)(?=\s*(?:\(|on\s+\d|at\s+\d|your\b|via\b|with\b|transaction\b|ref\b|date\b|\.|,|;|$))/i);
+    } else {
+      m = s.match(/\bto\s+([A-Za-z][A-Za-z\s.'-]{2,40}?)(?=\s*(?:\(|on\s+\d|at\s+\d|your\b|via\b|with\b|transaction\b|ref\b|date\b|\.|,|;|$))/i);
+    }
+    if (m) {
+      var name = m[1].trim().replace(/\s+/g, " ");
+      if (!/^(your|the|account|our|etb|birr)$/i.test(name)) return name;
+    }
+    return "";
+  }
+
+  function computeSmsDedupeKey(entry) {
+    var bank = String(entry.bank || "Bank").toLowerCase().replace(/\s+/g, "");
+    var ref = String(entry.ref || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (ref.length >= 6) return "ref:" + bank + ":" + ref;
+    var snippet = String(entry.raw || "").toLowerCase().replace(/\s+/g, " ").trim().slice(0, 64);
+    var amt = Math.round((Number(entry.amount) || 0) * 100);
+    return "sig:" + bank + ":" + (entry.dir === "debit" ? "d" : "c") + ":" + amt + ":" + (entry.dateKey || "") + ":" + snippet;
+  }
+
+  function splitBulkSmsText(rawText) {
+    var normalized = String(rawText || "").replace(/\r\n/g, "\n").trim();
+    if (!normalized) return [];
+    // Primary split: blank lines or separator dashes
+    var blocks = normalized.split(/\n\s*(?:---+|\*\*\*+)\s*\n|\n{2,}/);
+    var out = [];
+    blocks.forEach(function(blk) {
+      var t = blk.trim();
+      if (!t) return;
+      // Secondary split: consecutive lines that each start like a standalone bank SMS
+      var subLines = t.split(/\n(?=(?:Dear\s+\w|You\s+have\s+(?:received|transferred|paid|sent)|Your\s+(?:account|CBE|Awash|BOA)|From:\s|Telebirr|CBE\s|AWASH))/i);
+      subLines.forEach(function(sl) {
+        var clean = sl.trim();
+        if (clean.length >= 10) out.push(clean);
+      });
+    });
+    return out;
+  }
+
+  function parseSingleBankSms(text, fallbackDateKey) {
+    var raw = String(text || "").replace(/\s+/g, " ").trim();
+    if (raw.length < 10) return null;
+    var amount = parseSmsAmount(raw);
+    if (amount <= 0) return null;
+    var bank = detectSmsBank(raw);
+    var dir = detectSmsDirection(raw);
+    var ref = parseSmsRef(raw);
+    var dateKey = parseSmsDateKey(raw, fallbackDateKey);
+    var time = parseSmsTime(raw);
+    var party = parseSmsParty(raw, dir);
+    var entry = {
+      bank: bank,
+      dir: dir,
+      amount: amount,
+      ref: ref,
+      party: party,
+      dateKey: dateKey,
+      time: time,
+      raw: raw.slice(0, 320)
+    };
+    entry.dedupeKey = computeSmsDedupeKey(entry);
+    return entry;
+  }
+
+  function parseBankSmsBatch(rawText, fallbackDateKey) {
+    var chunks = splitBulkSmsText(rawText);
+    var existing = {};
+    (State.bankSms || []).forEach(function(item) {
+      if (item && item.dedupeKey) existing[item.dedupeKey] = true;
+    });
+    var seenInBatch = {};
+    var results = [];
+    chunks.forEach(function(ch) {
+      var parsed = parseSingleBankSms(ch, fallbackDateKey);
+      if (!parsed) return;
+      var isDup = !!(existing[parsed.dedupeKey] || seenInBatch[parsed.dedupeKey]);
+      seenInBatch[parsed.dedupeKey] = true;
+      parsed.duplicate = isDup;
+      results.push(parsed);
+    });
+    return results;
+  }
+
+  function sanitizeBankSms(arr) {
+    if (!Array.isArray(arr)) return [];
+    var seen = {};
+    var out = [];
+    arr.forEach(function(item) {
+      if (!item || typeof item !== "object") return;
+      var amt = sanitizePositiveNumber(item.amount, 2);
+      if (amt <= 0) return;
+      var dateKey = (item.dateKey && /^\d{4}-\d{2}-\d{2}$/.test(String(item.dateKey))) ? String(item.dateKey) : toDateKey(Date.now());
+      var clean = {
+        id: Number(item.id) || generateUid(),
+        bank: String(item.bank || "Bank").trim().slice(0, 24) || "Bank",
+        dir: item.dir === "debit" ? "debit" : "credit",
+        amount: amt,
+        ref: String(item.ref || "").trim().slice(0, 28),
+        party: String(item.party || "").trim().slice(0, 60),
+        dateKey: dateKey,
+        time: String(item.time || "").trim().slice(0, 12),
+        raw: String(item.raw || "").trim().slice(0, 320),
+        ts: Number(item.ts) || Date.now()
+      };
+      clean.dedupeKey = String(item.dedupeKey || computeSmsDedupeKey(clean));
+      if (seen[clean.dedupeKey]) return;
+      seen[clean.dedupeKey] = true;
+      out.push(clean);
+    });
+    out.sort(function(a, b) {
+      if (b.dateKey !== a.dateKey) return b.dateKey.localeCompare(a.dateKey);
+      return (b.ts || 0) - (a.ts || 0);
+    });
+    return out;
+  }
+
+  function computeBankSmsMetrics(activeDate) {
+    var list = (State.bankSms || []).filter(function(item) {
+      return activeDate === "all" || item.dateKey === activeDate;
+    });
+    var creditCents = 0, debitCents = 0, creditCount = 0, debitCount = 0;
+    var byBank = {};
+    list.forEach(function(item) {
+      var cents = Math.round((Number(item.amount) || 0) * 100);
+      var bk = item.bank || "Bank";
+      if (!byBank[bk]) byBank[bk] = { creditCents: 0, debitCents: 0, count: 0 };
+      if (item.dir === "debit") {
+        debitCents += cents;
+        debitCount++;
+        byBank[bk].debitCents += cents;
+      } else {
+        creditCents += cents;
+        creditCount++;
+        byBank[bk].creditCents += cents;
+      }
+      byBank[bk].count++;
+    });
+    return {
+      list: list,
+      creditTotal: round2(creditCents / 100),
+      debitTotal: round2(debitCents / 100),
+      creditCount: creditCount,
+      debitCount: debitCount,
+      byBank: byBank
+    };
   }
   /* ==========================================================================
      5. CALCULATOR ENGINE
@@ -11058,6 +11692,115 @@ body.dark-mode .oled-key {
         });
       }
     }
+    renderBankSmsCard(m, activeDate);
+  }
+
+  function renderBankSmsCard(m, activeDate) {
+    var sm = computeBankSmsMetrics(activeDate);
+    var badgeEl = document.getElementById("dashSmsCountBadge");
+    var credEl = document.getElementById("smsTotalCredits");
+    var credSub = document.getElementById("smsCountCredits");
+    var debEl = document.getElementById("smsTotalDebits");
+    var debSub = document.getElementById("smsCountDebits");
+    var reconBar = document.getElementById("smsReconBar");
+    var reconTxt = document.getElementById("smsReconText");
+    var reconDiff = document.getElementById("smsReconDiff");
+    var chipsEl = document.getElementById("smsBankChips");
+    var listEl = document.getElementById("dashSmsList");
+    var showAllBtn = document.getElementById("btnToggleAllSms");
+
+    if (badgeEl) badgeEl.textContent = String(sm.list.length);
+    if (credEl) credEl.textContent = "+" + fmt(sm.creditTotal);
+    if (credSub) credSub.textContent = sm.creditCount + (sm.creditCount === 1 ? " deposit" : " deposits");
+    if (debEl) debEl.textContent = "−" + fmt(sm.debitTotal);
+    if (debSub) debSub.textContent = sm.debitCount + (sm.debitCount === 1 ? " outgoing" : " outgoing");
+
+    if (reconBar && reconTxt && reconDiff) {
+      var posBank = (m && typeof m.dayBank === "number") ? round2(m.dayBank) : 0;
+      if (sm.creditCount > 0 || posBank > 0) {
+        var diff = round2(sm.creditTotal - posBank);
+        reconBar.style.display = "flex";
+        reconBar.classList.remove("is-match", "is-diff");
+        if (Math.abs(diff) < 0.01) {
+          reconBar.classList.add("is-match");
+          reconTxt.textContent = "SMS Credits match POS Bank";
+          reconDiff.textContent = "Matched";
+        } else {
+          reconBar.classList.add("is-diff");
+          reconTxt.textContent = "POS Bank " + fmt(posBank) + " vs SMS " + fmt(sm.creditTotal);
+          reconDiff.textContent = (diff > 0 ? "SMS +" : "POS +") + fmt(Math.abs(diff));
+        }
+      } else {
+        reconBar.style.display = "none";
+      }
+    }
+
+    if (chipsEl) {
+      var banks = Object.keys(sm.byBank).sort();
+      if (banks.length > 0) {
+        chipsEl.style.display = "flex";
+        chipsEl.innerHTML = banks.map(function(bk) {
+          var b = sm.byBank[bk];
+          var val = round2(b.creditCents / 100);
+          return '<span class="sms-bank-chip">' + escHtml(bk) + ': ' + fmt(val) + '</span>';
+        }).join("");
+      } else {
+        chipsEl.style.display = "none";
+        chipsEl.innerHTML = "";
+      }
+    }
+
+    var filterBarEl = document.getElementById("smsFilterBar");
+    if (filterBarEl) filterBarEl.classList.toggle("visible", sm.list.length > 0);
+    document.querySelectorAll("#smsFilterTabs .note-filter-tab").forEach(function(tab) {
+      tab.classList.toggle("active", tab.getAttribute("data-sf") === (State.smsFilter || "all"));
+    });
+
+    var filtered = sm.list.filter(function(item) {
+      if (State.smsFilter === "credit") return item.dir === "credit";
+      if (State.smsFilter === "debit") return item.dir === "debit";
+      return true;
+    });
+
+    if (showAllBtn) {
+      if (filtered.length > 5) {
+        showAllBtn.style.display = "inline-flex";
+        showAllBtn.textContent = State.smsShowAll ? "Collapse" : ("Show All (" + filtered.length + ")");
+      } else {
+        showAllBtn.style.display = "none";
+      }
+    }
+
+    if (!listEl) return;
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="sms-empty">' + (sm.list.length === 0 ? "No bank SMS logged for this date. Tap <strong>+ Paste SMS</strong> to list deposits &amp; credits." : "No " + escHtml(State.smsFilter) + " messages.") + '</div>';
+      return;
+    }
+
+    var visible = State.smsShowAll ? filtered : filtered.slice(0, 5);
+    listEl.innerHTML = visible.map(function(item) {
+      var isCred = item.dir === "credit";
+      var sign = isCred ? "+" : "−";
+      var title = item.party || (isCred ? "Incoming Deposit" : "Outgoing Transfer");
+      var metaParts = [];
+      if (item.ref) metaParts.push(item.ref);
+      if (item.time) metaParts.push(item.time);
+      if (activeDate === "all") metaParts.push(formatDateKeyLabel(item.dateKey));
+      if (metaParts.length === 0) metaParts.push(isCred ? "Credit" : "Debit");
+      return '<div class="sms-row">' +
+        '<div class="sms-row-left">' +
+          '<div class="sms-row-top">' +
+            '<span class="sms-bank-tag">' + escHtml(item.bank) + '</span>' +
+            '<span class="sms-party">' + escHtml(title) + '</span>' +
+          '</div>' +
+          '<div class="sms-meta">' + escHtml(metaParts.join(" • ")) + '</div>' +
+        '</div>' +
+        '<div class="sms-row-right">' +
+          '<span class="sms-amt ' + (isCred ? "is-credit" : "is-debit") + '">' + sign + fmt(item.amount) + '</span>' +
+          '<button type="button" class="sms-del-btn" data-sms-del="' + item.id + '" aria-label="Delete SMS record">' + uiIcon("x", "ui-ico-xs") + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
   }
 
   function renderHistoryView(m) {
@@ -12734,7 +13477,7 @@ body.dark-mode .oled-key {
     try {
       var d = JSON.parse(c);
       if (!d || typeof d !== "object") throw new Error("Invalid");
-      var hasValidKey = Array.isArray(d.products) || Array.isArray(d.history) || Array.isArray(d.expenses) || (d.dailyStock && typeof d.dailyStock === "object") || (d.dailyNotes && typeof d.dailyNotes === "object") || (d.settings && typeof d.settings === "object");
+      var hasValidKey = Array.isArray(d.products) || Array.isArray(d.history) || Array.isArray(d.expenses) || (d.dailyStock && typeof d.dailyStock === "object") || (d.dailyNotes && typeof d.dailyNotes === "object") || Array.isArray(d.bankSms) || (d.settings && typeof d.settings === "object");
       if (!hasValidKey) throw new Error("Empty schema");
 
       if (!skipSnapshot) saveSafetySnapshot("Before Restore");
@@ -12744,6 +13487,7 @@ body.dark-mode .oled-key {
       var inExp = Array.isArray(d.expenses) ? sanitizeExpenses(d.expenses) : [];
       var inStock = (d.dailyStock && typeof d.dailyStock === "object") ? sanitizeDailyStock(d.dailyStock) : {};
       var inNotes = (d.dailyNotes && typeof d.dailyNotes === "object") ? sanitizeDailyNotes(d.dailyNotes) : {};
+      var inSms = Array.isArray(d.bankSms) ? sanitizeBankSms(d.bankSms) : [];
 
       if (mergeMode) {
         var pMap = {};
@@ -12776,12 +13520,16 @@ body.dark-mode .oled-key {
             inNotes[dk].forEach(function(x) { if (!existingIds[x.id]) State.dailyNotes[dk].push(x); });
           }
         });
+        if (inSms.length > 0) {
+          State.bankSms = sanitizeBankSms((State.bankSms || []).concat(inSms));
+        }
       } else {
         if (inProds.length > 0 || Array.isArray(d.products)) State.products = inProds;
         if (Array.isArray(d.history)) State.history = inHist;
         if (Array.isArray(d.expenses)) State.expenses = inExp;
         if (d.dailyStock && typeof d.dailyStock === "object") State.dailyStock = inStock;
         if (d.dailyNotes && typeof d.dailyNotes === "object") State.dailyNotes = inNotes;
+        if (Array.isArray(d.bankSms)) State.bankSms = inSms;
       }
       if (d.settings && typeof d.settings === "object") {
         applySettingsObject(d.settings);
@@ -12791,6 +13539,7 @@ body.dark-mode .oled-key {
       State.history.forEach(function(hRec) { if (hRec && Number(hRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(hRec.id); });
       State.expenses.forEach(function(exRec) { if (exRec && Number(exRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(exRec.id); });
       State.products.forEach(function(pRec) { if (pRec && Number(pRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(pRec.id); });
+      (State.bankSms || []).forEach(function(smRec) { if (smRec && Number(smRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(smRec.id); });
       Object.keys(State.dailyNotes || {}).forEach(function(dk) {
         (State.dailyNotes[dk] || []).forEach(function(nRec) {
           if (nRec && Number(nRec.id) > _lastGeneratedUid) _lastGeneratedUid = Number(nRec.id);
@@ -14002,18 +14751,172 @@ body.dark-mode .oled-key {
     document.getElementById("inpStockSearch").oninput = debouncedRender;
 
     document.getElementById("btnWipeHistory").onclick = function() {
-      if (State.history.length === 0 && State.expenses.length === 0 && Object.keys(State.dailyStock).length === 0 && Object.keys(State.dailyNotes).length === 0) return;
+      if (State.history.length === 0 && State.expenses.length === 0 && Object.keys(State.dailyStock).length === 0 && Object.keys(State.dailyNotes).length === 0 && (State.bankSms || []).length === 0) return;
       requireConfirmation(this, "Wipe All?", function() {
         saveSafetySnapshot("Before Reset");
         State.history = [];
         State.expenses = [];
         State.dailyStock = {};
         State.dailyNotes = {};
+        State.bankSms = [];
         clearOrderState();
         saveStorage();
         render();
         notify("Logs Reset");
       });
+    };
+
+    // Bank SMS (Deposits & Credits) card handlers
+    var _smsPreviewItems = [];
+    function renderSmsPreview() {
+      var wrap = document.getElementById("smsPreviewWrap");
+      var listEl = document.getElementById("smsPreviewList");
+      var sumEl = document.getElementById("lblSmsPreviewSummary");
+      var saveBtn = document.getElementById("btnSmsSaveParsed");
+      if (!wrap || !listEl) return;
+      if (_smsPreviewItems.length === 0) {
+        wrap.style.display = "none";
+        listEl.innerHTML = "";
+        return;
+      }
+      var fresh = _smsPreviewItems.filter(function(x) { return !x.duplicate; });
+      var dups = _smsPreviewItems.length - fresh.length;
+      wrap.style.display = "block";
+      if (sumEl) sumEl.textContent = fresh.length + " new" + (dups > 0 ? (" • " + dups + " duplicate") : "");
+      if (saveBtn) {
+        saveBtn.textContent = "Save (" + fresh.length + ")";
+        saveBtn.disabled = fresh.length === 0;
+      }
+      listEl.innerHTML = _smsPreviewItems.map(function(item, idx) {
+        var isCred = item.dir === "credit";
+        var title = item.party || (isCred ? "Deposit" : "Transfer Out");
+        var meta = [item.dateKey, item.ref].filter(Boolean).join(" • ");
+        return '<div class="sms-preview-row' + (item.duplicate ? " is-dup" : "") + '">' +
+          '<div style="min-width:0; flex:1;">' +
+            '<div class="sms-row-top">' +
+              '<span class="sms-bank-tag">' + escHtml(item.bank) + '</span>' +
+              '<span class="sms-party">' + escHtml(title) + '</span>' +
+              (item.duplicate ? '<span class="tag t-debt">Duplicate</span>' : '') +
+            '</div>' +
+            '<div class="sms-meta">' + escHtml(meta || item.dateKey) + '</div>' +
+          '</div>' +
+          '<div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">' +
+            '<button type="button" class="sms-dir-toggle ' + (isCred ? "is-credit" : "is-debit") + '" data-sms-flip="' + idx + '" title="Tap to toggle Credit/Debit">' + (isCred ? "+CR" : "−DR") + '</button>' +
+            '<span class="sms-amt ' + (isCred ? "is-credit" : "is-debit") + '">' + fmt(item.amount) + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    document.getElementById("btnToggleSmsDrawer").onclick = function() {
+      var dr = document.getElementById("smsPasteDrawer");
+      var open = dr.style.display === "none";
+      dr.style.display = open ? "block" : "none";
+      this.textContent = open ? "Close" : "+ Paste SMS";
+      if (open) document.getElementById("inpSmsRawText").focus();
+    };
+
+    document.getElementById("btnSmsClearPaste").onclick = function() {
+      document.getElementById("inpSmsRawText").value = "";
+      _smsPreviewItems = [];
+      renderSmsPreview();
+    };
+
+    document.getElementById("btnSmsParsePreview").onclick = function() {
+      var raw = String(document.getElementById("inpSmsRawText").value || "").trim();
+      if (!raw) return notify("Paste SMS First");
+      var activeDate = syncDateSelectors();
+      var fallbackDate = activeDate === "all" ? toDateKey(Date.now()) : activeDate;
+      _smsPreviewItems = parseBankSmsBatch(raw, fallbackDate);
+      if (_smsPreviewItems.length === 0) {
+        renderSmsPreview();
+        return notify("No Amounts Found");
+      }
+      renderSmsPreview();
+    };
+
+    document.getElementById("smsPreviewList").onclick = function(e) {
+      var btn = e.target.closest("[data-sms-flip]");
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute("data-sms-flip"), 10);
+      var item = _smsPreviewItems[idx];
+      if (!item) return;
+      item.dir = item.dir === "credit" ? "debit" : "credit";
+      item.dedupeKey = computeSmsDedupeKey(item);
+      renderSmsPreview();
+    };
+
+    document.getElementById("btnSmsSaveParsed").onclick = function() {
+      var fresh = _smsPreviewItems.filter(function(x) { return !x.duplicate; });
+      if (fresh.length === 0) return notify("No New SMS");
+      var added = 0;
+      var newList = fresh.map(function(x) {
+        added++;
+        return {
+          id: generateUid(),
+          bank: x.bank,
+          dir: x.dir,
+          amount: x.amount,
+          ref: x.ref,
+          party: x.party,
+          dateKey: x.dateKey,
+          time: x.time,
+          raw: x.raw,
+          dedupeKey: x.dedupeKey,
+          ts: Date.now()
+        };
+      });
+      State.bankSms = sanitizeBankSms(newList.concat(State.bankSms || []));
+      _smsPreviewItems = [];
+      document.getElementById("inpSmsRawText").value = "";
+      document.getElementById("smsPasteDrawer").style.display = "none";
+      document.getElementById("btnToggleSmsDrawer").textContent = "+ Paste SMS";
+      renderSmsPreview();
+      saveStorage();
+      render();
+      fireSuccessBurst(added + " SMS Saved");
+      notify(added + (added === 1 ? " SMS Added" : " SMS Added"));
+    };
+
+    document.getElementById("smsFilterTabs").onclick = function(e) {
+      var tab = e.target.closest("[data-sf]");
+      if (!tab) return;
+      State.smsFilter = tab.getAttribute("data-sf") || "all";
+      State.smsShowAll = false;
+      render();
+    };
+
+    document.getElementById("btnToggleAllSms").onclick = function() {
+      State.smsShowAll = !State.smsShowAll;
+      render();
+    };
+
+    document.getElementById("dashSmsList").onclick = function(e) {
+      var btn = e.target.closest("[data-sms-del]");
+      if (!btn) return;
+      var id = Number(btn.getAttribute("data-sms-del"));
+      State.bankSms = (State.bankSms || []).filter(function(item) { return item.id !== id; });
+      saveStorage();
+      render();
+      notify("SMS Removed");
+    };
+
+    // Hook for optional future Android WebView SMS/Notification bridge
+    window.importBankSmsText = function(rawText) {
+      var parsed = parseBankSmsBatch(rawText, toDateKey(Date.now())).filter(function(x) { return !x.duplicate; });
+      if (parsed.length === 0) return 0;
+      var mapped = parsed.map(function(x) {
+        return {
+          id: generateUid(), bank: x.bank, dir: x.dir, amount: x.amount,
+          ref: x.ref, party: x.party, dateKey: x.dateKey, time: x.time,
+          raw: x.raw, dedupeKey: x.dedupeKey, ts: Date.now()
+        };
+      });
+      State.bankSms = sanitizeBankSms(mapped.concat(State.bankSms || []));
+      saveStorage();
+      render();
+      notify(mapped.length + " Bank SMS Added");
+      return mapped.length;
     };
 
   }
@@ -14942,12 +15845,14 @@ body.dark-mode .oled-key {
         var e = safeStorageGet("ul_pos_exp_v11", null);
         var s = safeStorageGet("ul_pos_stock_v11", null);
         var n = safeStorageGet("ul_pos_notes_v11", null);
+        var sm = safeStorageGet("ul_pos_sms_v11", null);
         var st = safeStorageGet("ul_pos_settings_v11", null);
         if (Array.isArray(p)) State.products = sanitizeProducts(p);
         if (Array.isArray(h)) State.history = sanitizeHistory(h);
         if (Array.isArray(e)) State.expenses = sanitizeExpenses(e);
         if (s && typeof s === "object") State.dailyStock = sanitizeDailyStock(s);
         if (n && typeof n === "object") State.dailyNotes = sanitizeDailyNotes(n);
+        if (Array.isArray(sm)) State.bankSms = sanitizeBankSms(sm);
         if (st) applySettingsObject(st);
         render();
       }
