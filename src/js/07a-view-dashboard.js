@@ -444,6 +444,13 @@
       }
     }
 
+    var scanBtn = document.getElementById("btnSmsScanInbox");
+    var permBar = document.getElementById("smsPermBar");
+    var hasNativeSms = !!(window.AndroidBridge && typeof window.AndroidBridge.scanBankInbox === "function");
+    var hasPerm = hasNativeSms && (typeof window.AndroidBridge.hasSmsPermission !== "function" || window.AndroidBridge.hasSmsPermission());
+    if (scanBtn) scanBtn.style.display = (hasNativeSms && hasPerm) ? "inline-flex" : "none";
+    if (permBar) permBar.style.display = (hasNativeSms && !hasPerm) ? "flex" : "none";
+
     if (!listEl) return;
     if (filtered.length === 0) {
       listEl.innerHTML = '<div class="sms-empty">' + (sm.list.length === 0 ? "No bank SMS logged for this date. Tap <strong>+ Paste SMS</strong> to list deposits &amp; credits." : "No " + escHtml(State.smsFilter) + " messages.") + '</div>';

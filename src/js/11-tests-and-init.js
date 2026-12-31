@@ -312,6 +312,14 @@
   updateCalcUI();
   updateSafetyStatusUI();
   armBackSentinel();
+  if (typeof window.drainPendingAndroidSms === "function") {
+    window.drainPendingAndroidSms();
+  }
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "visible" && typeof window.drainPendingAndroidSms === "function") {
+      window.drainPendingAndroidSms();
+    }
+  });
   document.addEventListener("pointerdown", function(e) {
     if (isReducedMotion()) return;
     var target = e.target && e.target.closest ? e.target.closest(

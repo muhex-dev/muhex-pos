@@ -362,7 +362,93 @@
       notify("SMS Removed");
     };
 
-    // Hook for optional future Android WebView SMS/Notification bridge
+    function ingestNativeSmsItems(items) {
+      if (!Array.isArray(items) || items.length === 0) return 0;
+      var existing = {};
+      (State.bankSms || []).forEach(function(it) { if (it && it.dedupeKey) existing[it.dedupeKey] = true; });
+      var seen = {};
+      var addedList = [];
+      items.forEach(function(msg) {
+        var body = (msg && typeof msg === "object") ? String(msg.body || "") : String(msg || "");
+        var msgTs = (msg && typeof msg === "object" && Number(msg.ts) > 0) ? Number(msg.ts) : Date.now();
+        var parsed = parseSingleBankSms(body, toDateKey(msgTs));
+        if (!parsed) return;
+        if (!parsed.time) {
+          var dObj = new Date(msgTs);
+          if (!isNaN(dObj.getTime())) {
+            parsed.time = String(dObj.getHours()).padStart(2, "0") + ":" + String(dObj.getMinutes()).padStart(2, "0");
+          }
+        }
+        if (existing[parsed.dedupeKey] || seen[parsed.dedupeKey]) return;
+        seen[parsed.dedupeKey] = true;
+        addedList.push({
+          id: generateUid(),
+          bank: parsed.bank,
+          dir: parsed.dir,
+          amount: parsed.amount,
+          ref: parsed.ref,
+          party: parsed.party,
+          dateKey: parsed.dateKey,
+          time: parsed.time,
+          raw: parsed.raw,
+          dedupeKey: parsed.dedupeKey,
+          ts: msgTs
+        });
+      });
+      if (addedList.length === 0) return 0;
+      State.bankSms = sanitizeBankSms(addedList.concat(State.bankSms || []));
+      saveStorage();
+      render();
+      fireSuccessBurst(addedList.length + " Bank SMS Auto-Read");
+      notify(addedList.length + " Bank SMS Added");
+      return addedList.length;
+    }
+
+    function drainPendingAndroidSms() {
+      try {
+        if (!window.AndroidBridge || typeof window.AndroidBridge.drainPendingSms !== "function") return 0;
+        var rawJson = window.AndroidBridge.drainPendingSms();
+        if (!rawJson) return 0;
+        var items = JSON.parse(rawJson);
+        var count = ingestNativeSmsItems(items);
+        if (typeof window.AndroidBridge.clearPendingSms === "function") {
+          window.AndroidBridge.clearPendingSms();
+        }
+        return count;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    document.getElementById("btnSmsGrantPerm").onclick = function() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.requestSmsPermission === "function") {
+        window.AndroidBridge.requestSmsPermission();
+      }
+    };
+
+    document.getElementById("btnSmsScanInbox").onclick = function() {
+      if (!window.AndroidBridge || typeof window.AndroidBridge.scanBankInbox !== "function") return;
+      try {
+        var rawJson = window.AndroidBridge.scanBankInbox(14);
+        var items = rawJson ? JSON.parse(rawJson) : [];
+        var count = ingestNativeSmsItems(items);
+        if (count === 0) notify("No New Bank SMS");
+      } catch (e) {
+        notify("Inbox Scan Failed");
+      }
+    };
+
+    window.drainPendingAndroidSms = drainPendingAndroidSms;
+    window.__onNativeSmsReceived = function() {
+      drainPendingAndroidSms();
+      render();
+    };
+    window.__onNativeSmsPermissionChanged = function() {
+      drainPendingAndroidSms();
+      render();
+    };
+
+    // Hook for optional direct text import from Android bridge
     window.importBankSmsText = function(rawText) {
       var parsed = parseBankSmsBatch(rawText, toDateKey(Date.now())).filter(function(x) { return !x.duplicate; });
       if (parsed.length === 0) return 0;

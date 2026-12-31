@@ -305,7 +305,15 @@
         <span class="dash-sec-title">Bank SMS</span>
         <span class="dash-sec-badge" id="dashSmsCountBadge">0</span>
       </div>
-      <button type="button" class="btn-mini b-pay" id="btnToggleSmsDrawer" style="height:23px; padding:0 9px; font-size:10px;">+ Paste SMS</button>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <button type="button" class="btn-mini b-edit" id="btnSmsScanInbox" style="display:none; height:23px; padding:0 8px; font-size:10px;">Scan Inbox</button>
+        <button type="button" class="btn-mini b-pay" id="btnToggleSmsDrawer" style="height:23px; padding:0 9px; font-size:10px;">+ Paste SMS</button>
+      </div>
+    </div>
+
+    <div class="sms-recon-bar is-diff" id="smsPermBar" style="display:none;">
+      <span>Allow SMS access to auto-read bank alerts</span>
+      <button type="button" class="btn-mini b-pay" id="btnSmsGrantPerm" style="height:22px; padding:0 8px; font-size:10px;">Allow</button>
     </div>
 
     <div class="sms-drawer" id="smsPasteDrawer" style="display:none;">

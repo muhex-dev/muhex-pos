@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MuhexPOS" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/muhex_purple</item>
+        <item name="android:statusBarColor">@color/muhex_purple</item>
+        <item name="android:navigationBarColor">@color/muhex_surface</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

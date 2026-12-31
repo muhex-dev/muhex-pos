@@ -6891,7 +6891,15 @@ body.dark-mode .oled-key {
         <span class="dash-sec-title">Bank SMS</span>
         <span class="dash-sec-badge" id="dashSmsCountBadge">0</span>
       </div>
-      <button type="button" class="btn-mini b-pay" id="btnToggleSmsDrawer" style="height:23px; padding:0 9px; font-size:10px;">+ Paste SMS</button>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <button type="button" class="btn-mini b-edit" id="btnSmsScanInbox" style="display:none; height:23px; padding:0 8px; font-size:10px;">Scan Inbox</button>
+        <button type="button" class="btn-mini b-pay" id="btnToggleSmsDrawer" style="height:23px; padding:0 9px; font-size:10px;">+ Paste SMS</button>
+      </div>
+    </div>
+
+    <div class="sms-recon-bar is-diff" id="smsPermBar" style="display:none;">
+      <span>Allow SMS access to auto-read bank alerts</span>
+      <button type="button" class="btn-mini b-pay" id="btnSmsGrantPerm" style="height:22px; padding:0 8px; font-size:10px;">Allow</button>
     </div>
 
     <div class="sms-drawer" id="smsPasteDrawer" style="display:none;">
@@ -7752,7 +7760,7 @@ body.dark-mode .oled-key {
   <div class="box">
     <div class="box-head">
       <span>About the App</span>
-      <span class="tag t-bank" id="lblAppVersionTag">v2.3.0</span>
+      <span class="tag t-bank" id="lblAppVersionTag">v2.4.0</span>
     </div>
     <div style="font-size:12px; font-weight:600; color:var(--text); line-height:1.45;">
       <strong>Muhex POS</strong> is a fast, offline-first mobile point-of-sale and daily van-stock reconciliation workspace designed for field retail sales, unified <strong>cs.ps</strong> tracking, split Cash/Bank/Debt settlements, and instant reporting.
@@ -7797,7 +7805,7 @@ body.dark-mode .oled-key {
     </div>
   </div>
 
-  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.3.0 &bull; Offline Cache v14</div>
+  <div class="settings-version-footer" id="lblSettingsVersionFooter">Muhex POS v2.4.0 &bull; Offline Cache v15</div>
 </main>
 
 <!-- ==========================================================================
@@ -11771,6 +11779,13 @@ body.dark-mode .oled-key {
       }
     }
 
+    var scanBtn = document.getElementById("btnSmsScanInbox");
+    var permBar = document.getElementById("smsPermBar");
+    var hasNativeSms = !!(window.AndroidBridge && typeof window.AndroidBridge.scanBankInbox === "function");
+    var hasPerm = hasNativeSms && (typeof window.AndroidBridge.hasSmsPermission !== "function" || window.AndroidBridge.hasSmsPermission());
+    if (scanBtn) scanBtn.style.display = (hasNativeSms && hasPerm) ? "inline-flex" : "none";
+    if (permBar) permBar.style.display = (hasNativeSms && !hasPerm) ? "flex" : "none";
+
     if (!listEl) return;
     if (filtered.length === 0) {
       listEl.innerHTML = '<div class="sms-empty">' + (sm.list.length === 0 ? "No bank SMS logged for this date. Tap <strong>+ Paste SMS</strong> to list deposits &amp; credits." : "No " + escHtml(State.smsFilter) + " messages.") + '</div>';
@@ -14901,7 +14916,93 @@ body.dark-mode .oled-key {
       notify("SMS Removed");
     };
 
-    // Hook for optional future Android WebView SMS/Notification bridge
+    function ingestNativeSmsItems(items) {
+      if (!Array.isArray(items) || items.length === 0) return 0;
+      var existing = {};
+      (State.bankSms || []).forEach(function(it) { if (it && it.dedupeKey) existing[it.dedupeKey] = true; });
+      var seen = {};
+      var addedList = [];
+      items.forEach(function(msg) {
+        var body = (msg && typeof msg === "object") ? String(msg.body || "") : String(msg || "");
+        var msgTs = (msg && typeof msg === "object" && Number(msg.ts) > 0) ? Number(msg.ts) : Date.now();
+        var parsed = parseSingleBankSms(body, toDateKey(msgTs));
+        if (!parsed) return;
+        if (!parsed.time) {
+          var dObj = new Date(msgTs);
+          if (!isNaN(dObj.getTime())) {
+            parsed.time = String(dObj.getHours()).padStart(2, "0") + ":" + String(dObj.getMinutes()).padStart(2, "0");
+          }
+        }
+        if (existing[parsed.dedupeKey] || seen[parsed.dedupeKey]) return;
+        seen[parsed.dedupeKey] = true;
+        addedList.push({
+          id: generateUid(),
+          bank: parsed.bank,
+          dir: parsed.dir,
+          amount: parsed.amount,
+          ref: parsed.ref,
+          party: parsed.party,
+          dateKey: parsed.dateKey,
+          time: parsed.time,
+          raw: parsed.raw,
+          dedupeKey: parsed.dedupeKey,
+          ts: msgTs
+        });
+      });
+      if (addedList.length === 0) return 0;
+      State.bankSms = sanitizeBankSms(addedList.concat(State.bankSms || []));
+      saveStorage();
+      render();
+      fireSuccessBurst(addedList.length + " Bank SMS Auto-Read");
+      notify(addedList.length + " Bank SMS Added");
+      return addedList.length;
+    }
+
+    function drainPendingAndroidSms() {
+      try {
+        if (!window.AndroidBridge || typeof window.AndroidBridge.drainPendingSms !== "function") return 0;
+        var rawJson = window.AndroidBridge.drainPendingSms();
+        if (!rawJson) return 0;
+        var items = JSON.parse(rawJson);
+        var count = ingestNativeSmsItems(items);
+        if (typeof window.AndroidBridge.clearPendingSms === "function") {
+          window.AndroidBridge.clearPendingSms();
+        }
+        return count;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    document.getElementById("btnSmsGrantPerm").onclick = function() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.requestSmsPermission === "function") {
+        window.AndroidBridge.requestSmsPermission();
+      }
+    };
+
+    document.getElementById("btnSmsScanInbox").onclick = function() {
+      if (!window.AndroidBridge || typeof window.AndroidBridge.scanBankInbox !== "function") return;
+      try {
+        var rawJson = window.AndroidBridge.scanBankInbox(14);
+        var items = rawJson ? JSON.parse(rawJson) : [];
+        var count = ingestNativeSmsItems(items);
+        if (count === 0) notify("No New Bank SMS");
+      } catch (e) {
+        notify("Inbox Scan Failed");
+      }
+    };
+
+    window.drainPendingAndroidSms = drainPendingAndroidSms;
+    window.__onNativeSmsReceived = function() {
+      drainPendingAndroidSms();
+      render();
+    };
+    window.__onNativeSmsPermissionChanged = function() {
+      drainPendingAndroidSms();
+      render();
+    };
+
+    // Hook for optional direct text import from Android bridge
     window.importBankSmsText = function(rawText) {
       var parsed = parseBankSmsBatch(rawText, toDateKey(Date.now())).filter(function(x) { return !x.duplicate; });
       if (parsed.length === 0) return 0;
@@ -16184,6 +16285,14 @@ body.dark-mode .oled-key {
   updateCalcUI();
   updateSafetyStatusUI();
   armBackSentinel();
+  if (typeof window.drainPendingAndroidSms === "function") {
+    window.drainPendingAndroidSms();
+  }
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "visible" && typeof window.drainPendingAndroidSms === "function") {
+      window.drainPendingAndroidSms();
+    }
+  });
   document.addEventListener("pointerdown", function(e) {
     if (isReducedMotion()) return;
     var target = e.target && e.target.closest ? e.target.closest(
