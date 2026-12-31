@@ -334,36 +334,58 @@
       </div>
     </div>
 
-    <div class="sms-summary-strip">
+    <div class="sms-period-row">
+      <div class="sms-period-tabs" id="smsPeriodTabs" role="group" aria-label="Bank SMS period">
+        <button type="button" class="sms-period-btn active" data-sp="day">Day</button>
+        <button type="button" class="sms-period-btn" data-sp="week">Week</button>
+        <button type="button" class="sms-period-btn" data-sp="month">Month</button>
+        <button type="button" class="sms-period-btn" data-sp="all">All</button>
+      </div>
+      <span class="sms-period-lbl" id="smsPeriodLabel">Today</span>
+    </div>
+
+    <div class="sms-summary-strip is-3col">
       <div class="sms-sum-pill is-credit">
-        <div class="sms-sum-lbl">Deposits / Credits</div>
+        <div class="sms-sum-lbl">Credits</div>
         <div class="sms-sum-val" id="smsTotalCredits" style="color:var(--green);">+0.00</div>
-        <div class="sms-sum-sub" id="smsCountCredits">0 incoming</div>
+        <div class="sms-sum-sub" id="smsCountCredits">0 in</div>
       </div>
       <div class="sms-sum-pill is-debit">
-        <div class="sms-sum-lbl">Debits / Sent</div>
+        <div class="sms-sum-lbl">Debits</div>
         <div class="sms-sum-val" id="smsTotalDebits" style="color:var(--red);">&minus;0.00</div>
-        <div class="sms-sum-sub" id="smsCountDebits">0 outgoing</div>
+        <div class="sms-sum-sub" id="smsCountDebits">0 out</div>
+      </div>
+      <div class="sms-sum-pill is-net" id="smsNetPill">
+        <div class="sms-sum-lbl">Net Flow</div>
+        <div class="sms-sum-val" id="smsTotalNet" style="color:var(--primary);">+0.00</div>
+        <div class="sms-sum-sub" id="smsCountNet">0 msgs</div>
       </div>
     </div>
 
-    <div class="sms-recon-bar" id="smsReconBar" style="display:none;">
-      <span id="smsReconText">POS Bank vs SMS</span>
-      <span id="smsReconDiff">0.00</span>
-    </div>
+    <div class="sms-bank-list" id="smsBankBreakdown" style="display:none;"></div>
 
-    <div class="sms-bank-chips" id="smsBankChips" style="display:none;"></div>
-
-    <div class="note-filter-bar" id="smsFilterBar" style="margin-bottom:7px;">
-      <div class="note-filter-pills" id="smsFilterTabs">
-        <button type="button" class="note-filter-tab active" data-sf="all">All</button>
-        <button type="button" class="note-filter-tab" data-sf="credit">Credits</button>
-        <button type="button" class="note-filter-tab" data-sf="debit">Debits</button>
+    <div class="sms-starred-section" id="smsStarredSection" style="display:none;">
+      <div class="sms-starred-head">
+        <span class="sms-starred-title"><svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span>Starred Transactions</span></span>
+        <span class="dash-sec-badge" id="smsStarredCountBadge">0</span>
       </div>
-      <button type="button" class="btn-mini b-edit" id="btnToggleAllSms" style="display:none; height:21px; padding:0 8px; font-size:10px;">Show All</button>
+      <div class="sms-list" id="dashSmsStarredList"></div>
     </div>
 
-    <div class="sms-list" id="dashSmsList"></div>
+    <button type="button" class="sms-expand-btn" id="btnToggleSmsMessages" style="display:none;">Show Messages (0)</button>
+
+    <div id="smsMessagesWrap" style="display:none;">
+      <div class="note-filter-bar" id="smsFilterBar" style="margin:7px 0;">
+        <div class="note-filter-pills" id="smsFilterTabs">
+          <button type="button" class="note-filter-tab active" data-sf="all">All</button>
+          <button type="button" class="note-filter-tab" data-sf="credit">Credits</button>
+          <button type="button" class="note-filter-tab" data-sf="debit">Debits</button>
+          <button type="button" class="note-filter-tab" data-sf="starred">Starred</button>
+        </div>
+        <button type="button" class="btn-mini b-edit" id="btnToggleAllSms" style="display:none; height:21px; padding:0 8px; font-size:10px;">Show All</button>
+      </div>
+      <div class="sms-list" id="dashSmsList"></div>
+    </div>
   </div>
 
   <div class="dash-section-card">

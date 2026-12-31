@@ -2,15 +2,61 @@
    DASHBOARD BANK SMS (DEPOSITS & CREDITS) CARD
    Theme-aware across Light, Warm, Dark & AMOLED modes
    ========================================================================== */
-.sms-summary-strip {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
+.sms-period-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
+.sms-period-tabs {
+  display: inline-flex;
+  background: var(--track-bg);
+  border-radius: var(--r-pill);
+  padding: 2px;
+  gap: 2px;
+}
+
+.sms-period-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.sms-period-btn.active {
+  background: var(--card-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.sms-period-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sms-summary-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sms-summary-strip.is-3col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .sms-sum-pill {
-  padding: 8px 10px;
+  padding: 8px 8px;
   border-radius: var(--r-sub);
   border: 1px solid var(--border-subtle);
   background: var(--card-bg);
@@ -27,8 +73,18 @@
   background: var(--red-soft);
 }
 
+.sms-sum-pill.is-net {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.sms-sum-pill.is-net.is-neg {
+  border-color: var(--red-border);
+  background: var(--red-soft);
+}
+
 .sms-sum-lbl {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 800;
   color: var(--muted);
   text-transform: uppercase;
@@ -36,7 +92,7 @@
 }
 
 .sms-sum-val {
-  font-size: 14.5px;
+  font-size: 12.5px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
@@ -46,7 +102,7 @@
 }
 
 .sms-sum-sub {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   color: var(--muted);
   margin-top: 1px;
@@ -80,22 +136,91 @@
   border-color: var(--warn-border);
 }
 
-.sms-bank-chips {
+.sms-bank-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  flex-direction: column;
+  gap: 6px;
   margin-bottom: 8px;
 }
 
-.sms-bank-chip {
+.sms-bank-card {
+  padding: 8px 10px;
+  border-radius: var(--r-sub);
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.sms-bank-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sms-bank-cnt {
   font-size: 10px;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: var(--r-pill);
-  background: var(--cyan-soft);
-  color: var(--cyan);
-  border: 1px solid var(--cyan-border);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sms-bank-net {
+  font-size: 11.5px;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
+}
+
+.sms-bank-net.is-pos {
+  color: var(--primary);
+}
+
+.sms-bank-net.is-neg {
+  color: var(--red);
+}
+
+.sms-bank-card-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sms-b-cr {
+  color: var(--green);
+}
+
+.sms-b-dr {
+  color: var(--red);
+}
+
+.sms-bank-card-sub small {
+  font-size: 9.5px;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.sms-expand-btn {
+  width: 100%;
+  height: 30px;
+  border-radius: var(--r-ctl);
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.sms-expand-btn:hover {
+  color: var(--text);
+  border-color: var(--primary-border);
 }
 
 .sms-drawer {
@@ -164,20 +289,67 @@
   gap: 6px;
 }
 
-.sms-row {
+.sms-starred-section {
+  padding: 8px;
+  border-radius: var(--r-sub);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  margin-bottom: 8px;
+}
+
+.sms-starred-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sms-starred-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--warn);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sms-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   padding: 8px 10px;
   border-radius: var(--r-sub);
   background: var(--card-bg);
   border: 1px solid var(--border-subtle);
 }
 
+.sms-row.is-starred {
+  border-color: var(--warn-border);
+}
+
+.sms-row-line1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sms-row-line2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .sms-row-left {
   min-width: 0;
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .sms-row-top {
@@ -195,6 +367,7 @@
   background: var(--primary-soft);
   color: var(--primary);
   border: 1px solid var(--primary-border);
+  flex-shrink: 0;
 }
 
 .sms-party {
@@ -211,16 +384,17 @@
   font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  margin-top: 2px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
+  flex: 1;
 }
 
 .sms-row-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
@@ -261,9 +435,9 @@
   background: var(--red-soft);
 }
 
-.sms-del-btn {
-  width: 22px;
-  height: 22px;
+.sms-ico-btn {
+  width: 24px;
+  height: 24px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
@@ -272,12 +446,72 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: color 0.14s ease, background 0.14s ease, transform 0.14s ease;
 }
 
-.sms-del-btn:hover {
+.sms-ico-btn:active {
+  transform: scale(0.92);
+}
+
+.sms-ico-btn.is-star.active {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+}
+
+.sms-ico-btn.is-star.active svg {
+  fill: currentColor;
+}
+
+.sms-ico-btn.is-note.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.sms-ico-btn.is-del:hover {
   color: var(--red);
   background: var(--red-soft);
   border-color: var(--red-border);
+}
+
+.sms-note-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 2.5px solid var(--primary);
+  border-radius: 6px;
+  padding: 4px 8px;
+  line-height: 1.35;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.sms-note-editor {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.sms-note-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--primary-border);
+  background: var(--card-elevated);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.sms-note-input::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
 }
 
 .sms-empty {

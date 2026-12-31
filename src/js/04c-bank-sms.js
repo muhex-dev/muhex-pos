@@ -227,11 +227,19 @@
         dateKey: dateKey,
         time: String(item.time || "").trim().slice(0, 12),
         raw: String(item.raw || "").trim().slice(0, 320),
+        note: String(item.note || "").trim().slice(0, 160),
+        starred: !!item.starred,
         ts: Number(item.ts) || Date.now()
       };
       clean.dedupeKey = String(item.dedupeKey || computeSmsDedupeKey(clean));
-      if (seen[clean.dedupeKey]) return;
-      seen[clean.dedupeKey] = true;
+      if (seen[clean.dedupeKey]) {
+        // Keep note/starred if merging a duplicate record that carries user annotations
+        var prev = seen[clean.dedupeKey];
+        if (!prev.note && clean.note) prev.note = clean.note;
+        if (!prev.starred && clean.starred) prev.starred = true;
+        return;
+      }
+      seen[clean.dedupeKey] = clean;
       out.push(clean);
     });
     out.sort(function(a, b) {
@@ -241,33 +249,87 @@
     return out;
   }
 
-  function computeBankSmsMetrics(activeDate) {
-    var list = (State.bankSms || []).filter(function(item) {
-      return activeDate === "all" || item.dateKey === activeDate;
+  function computeBankSmsMetrics(activeDate, periodMode) {
+    var mode = periodMode || "day";
+    var anchorKey = (activeDate && /^\d{4}-\d{2}-\d{2}$/.test(activeDate)) ? activeDate : toDateKey(Date.now());
+    var anchorParts = anchorKey.split("-").map(function(n) { return parseInt(n, 10); });
+    var anchorMs = new Date(anchorParts[0], anchorParts[1] - 1, anchorParts[2]).getTime();
+    var weekStartKey = toDateKey(anchorMs - 6 * 86400000);
+    var monthPrefix = anchorKey.slice(0, 7);
+
+    var periodLabel = "All Time";
+    if (mode === "day") {
+      periodLabel = (activeDate === "all") ? "Today" : formatDateKeyLabel(anchorKey);
+    } else if (mode === "week") {
+      periodLabel = "Last 7 Days";
+    } else if (mode === "month") {
+      periodLabel = MONTHS_SHORT[Math.max(0, anchorParts[1] - 1)] + " " + anchorParts[0];
+    }
+
+    var allSms = State.bankSms || [];
+    var starredList = allSms.filter(function(item) { return !!(item && item.starred); });
+
+    var list = allSms.filter(function(item) {
+      var dk = item && item.dateKey ? item.dateKey : "";
+      if (mode === "all") return true;
+      if (mode === "day") return dk === anchorKey;
+      if (mode === "week") return dk >= weekStartKey && dk <= anchorKey;
+      if (mode === "month") return dk.slice(0, 7) === monthPrefix;
+      return true;
     });
-    var creditCents = 0, debitCents = 0, creditCount = 0, debitCount = 0;
+
+    var creditCents = 0, debitCents = 0, creditCount = 0, debitCount = 0, starredInPeriod = 0;
     var byBank = {};
     list.forEach(function(item) {
       var cents = Math.round((Number(item.amount) || 0) * 100);
       var bk = item.bank || "Bank";
-      if (!byBank[bk]) byBank[bk] = { creditCents: 0, debitCents: 0, count: 0 };
+      if (!byBank[bk]) {
+        byBank[bk] = { creditCents: 0, debitCents: 0, creditCount: 0, debitCount: 0, count: 0 };
+      }
       if (item.dir === "debit") {
         debitCents += cents;
         debitCount++;
         byBank[bk].debitCents += cents;
+        byBank[bk].debitCount++;
       } else {
         creditCents += cents;
         creditCount++;
         byBank[bk].creditCents += cents;
+        byBank[bk].creditCount++;
       }
+      if (item.starred) starredInPeriod++;
       byBank[bk].count++;
     });
+
+    var bankList = Object.keys(byBank).map(function(bk) {
+      var b = byBank[bk];
+      return {
+        bank: bk,
+        creditTotal: round2(b.creditCents / 100),
+        debitTotal: round2(b.debitCents / 100),
+        netTotal: round2((b.creditCents - b.debitCents) / 100),
+        creditCount: b.creditCount,
+        debitCount: b.debitCount,
+        count: b.count
+      };
+    }).sort(function(a, b) {
+      return (b.creditTotal + b.debitTotal) - (a.creditTotal + a.debitTotal);
+    });
+
     return {
+      mode: mode,
+      periodLabel: periodLabel,
       list: list,
+      totalCount: list.length,
       creditTotal: round2(creditCents / 100),
       debitTotal: round2(debitCents / 100),
+      netTotal: round2((creditCents - debitCents) / 100),
       creditCount: creditCount,
       debitCount: debitCount,
-      byBank: byBank
+      starredList: starredList,
+      starredCount: starredList.length,
+      starredInPeriod: starredInPeriod,
+      byBank: byBank,
+      bankList: bankList
     };
   }

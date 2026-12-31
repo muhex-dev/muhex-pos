@@ -369,69 +369,117 @@
   }
 
   function renderBankSmsCard(m, activeDate) {
-    var sm = computeBankSmsMetrics(activeDate);
+    var period = State.smsPeriod || "day";
+    var sm = computeBankSmsMetrics(activeDate, period);
     var badgeEl = document.getElementById("dashSmsCountBadge");
+    var periodLbl = document.getElementById("smsPeriodLabel");
     var credEl = document.getElementById("smsTotalCredits");
     var credSub = document.getElementById("smsCountCredits");
     var debEl = document.getElementById("smsTotalDebits");
     var debSub = document.getElementById("smsCountDebits");
-    var reconBar = document.getElementById("smsReconBar");
-    var reconTxt = document.getElementById("smsReconText");
-    var reconDiff = document.getElementById("smsReconDiff");
-    var chipsEl = document.getElementById("smsBankChips");
+    var netEl = document.getElementById("smsTotalNet");
+    var netSub = document.getElementById("smsCountNet");
+    var netPill = document.getElementById("smsNetPill");
+    var bankListEl = document.getElementById("smsBankBreakdown");
+    var toggleMsgBtn = document.getElementById("btnToggleSmsMessages");
+    var msgsWrap = document.getElementById("smsMessagesWrap");
     var listEl = document.getElementById("dashSmsList");
     var showAllBtn = document.getElementById("btnToggleAllSms");
 
-    if (badgeEl) badgeEl.textContent = String(sm.list.length);
+    if (badgeEl) badgeEl.textContent = String(sm.totalCount);
+    if (periodLbl) periodLbl.textContent = sm.periodLabel;
+    document.querySelectorAll("#smsPeriodTabs .sms-period-btn").forEach(function(btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-sp") === period);
+    });
+
     if (credEl) credEl.textContent = "+" + fmt(sm.creditTotal);
-    if (credSub) credSub.textContent = sm.creditCount + (sm.creditCount === 1 ? " deposit" : " deposits");
+    if (credSub) credSub.textContent = sm.creditCount + " in";
     if (debEl) debEl.textContent = "−" + fmt(sm.debitTotal);
-    if (debSub) debSub.textContent = sm.debitCount + (sm.debitCount === 1 ? " outgoing" : " outgoing");
-
-    if (reconBar && reconTxt && reconDiff) {
-      var posBank = (m && typeof m.dayBank === "number") ? round2(m.dayBank) : 0;
-      if (sm.creditCount > 0 || posBank > 0) {
-        var diff = round2(sm.creditTotal - posBank);
-        reconBar.style.display = "flex";
-        reconBar.classList.remove("is-match", "is-diff");
-        if (Math.abs(diff) < 0.01) {
-          reconBar.classList.add("is-match");
-          reconTxt.textContent = "SMS Credits match POS Bank";
-          reconDiff.textContent = "Matched";
-        } else {
-          reconBar.classList.add("is-diff");
-          reconTxt.textContent = "POS Bank " + fmt(posBank) + " vs SMS " + fmt(sm.creditTotal);
-          reconDiff.textContent = (diff > 0 ? "SMS +" : "POS +") + fmt(Math.abs(diff));
-        }
-      } else {
-        reconBar.style.display = "none";
-      }
+    if (debSub) debSub.textContent = sm.debitCount + " out";
+    if (netEl) {
+      var netPos = sm.netTotal >= 0;
+      netEl.textContent = (netPos ? "+" : "−") + fmt(Math.abs(sm.netTotal));
+      netEl.style.color = netPos ? "var(--primary)" : "var(--red)";
+      if (netPill) netPill.classList.toggle("is-neg", !netPos);
     }
+    if (netSub) netSub.textContent = sm.totalCount + (sm.totalCount === 1 ? " msg" : " msgs");
 
-    if (chipsEl) {
-      var banks = Object.keys(sm.byBank).sort();
-      if (banks.length > 0) {
-        chipsEl.style.display = "flex";
-        chipsEl.innerHTML = banks.map(function(bk) {
-          var b = sm.byBank[bk];
-          var val = round2(b.creditCents / 100);
-          return '<span class="sms-bank-chip">' + escHtml(bk) + ': ' + fmt(val) + '</span>';
+    if (bankListEl) {
+      if (sm.bankList.length > 0) {
+        bankListEl.style.display = "flex";
+        bankListEl.innerHTML = sm.bankList.map(function(b) {
+          var isPos = b.netTotal >= 0;
+          var netStr = (isPos ? "+" : "−") + fmt(Math.abs(b.netTotal));
+          return '<div class="sms-bank-card">' +
+            '<div class="sms-bank-card-top">' +
+              '<div class="sms-row-top">' +
+                '<span class="sms-bank-tag">' + escHtml(b.bank) + '</span>' +
+                '<span class="sms-bank-cnt">' + b.count + (b.count === 1 ? " msg" : " msgs") + '</span>' +
+              '</div>' +
+              '<span class="sms-bank-net ' + (isPos ? "is-pos" : "is-neg") + '">Net ' + netStr + '</span>' +
+            '</div>' +
+            '<div class="sms-bank-card-sub">' +
+              '<span class="sms-b-cr">+' + fmt(b.creditTotal) + ' <small>(' + b.creditCount + ' CR)</small></span>' +
+              '<span class="sms-b-dr">−' + fmt(b.debitTotal) + ' <small>(' + b.debitCount + ' DR)</small></span>' +
+            '</div>' +
+          '</div>';
         }).join("");
       } else {
-        chipsEl.style.display = "none";
-        chipsEl.innerHTML = "";
+        bankListEl.style.display = "none";
+        bankListEl.innerHTML = "";
       }
     }
 
+    var starredSec = document.getElementById("smsStarredSection");
+    var starredBadge = document.getElementById("smsStarredCountBadge");
+    var starredEl = document.getElementById("dashSmsStarredList");
+    if (starredSec && starredEl) {
+      if (sm.starredCount > 0) {
+        starredSec.style.display = "block";
+        if (starredBadge) starredBadge.textContent = String(sm.starredCount);
+        starredEl.innerHTML = sm.starredList.map(function(item) {
+          return buildSmsRowHtml(item, true);
+        }).join("");
+      } else {
+        starredSec.style.display = "none";
+        starredEl.innerHTML = "";
+      }
+    }
+
+    var scanBtn = document.getElementById("btnSmsScanInbox");
+    var permBar = document.getElementById("smsPermBar");
+    var hasNativeSms = !!(window.AndroidBridge && typeof window.AndroidBridge.scanBankInbox === "function");
+    var hasPerm = hasNativeSms && (typeof window.AndroidBridge.hasSmsPermission !== "function" || window.AndroidBridge.hasSmsPermission());
+    if (scanBtn) scanBtn.style.display = (hasNativeSms && hasPerm) ? "inline-flex" : "none";
+    if (permBar) permBar.style.display = (hasNativeSms && !hasPerm) ? "flex" : "none";
+
+    var expanded = !!State.smsExpanded;
+    if (toggleMsgBtn) {
+      if (sm.totalCount > 0) {
+        toggleMsgBtn.style.display = "flex";
+        toggleMsgBtn.innerHTML = '<span>' + (expanded ? "Hide Messages" : ("Show Messages (" + sm.totalCount + ")")) + '</span>' + uiIcon(expanded ? "chevUp" : "chevDown", "ui-ico-xs");
+      } else {
+        toggleMsgBtn.style.display = "none";
+      }
+    }
+    if (msgsWrap) msgsWrap.style.display = (expanded && sm.totalCount > 0) ? "block" : "none";
+
     var filterBarEl = document.getElementById("smsFilterBar");
-    if (filterBarEl) filterBarEl.classList.toggle("visible", sm.list.length > 0);
+    if (filterBarEl) filterBarEl.classList.toggle("visible", expanded && sm.totalCount > 0);
     document.querySelectorAll("#smsFilterTabs .note-filter-tab").forEach(function(tab) {
       tab.classList.toggle("active", tab.getAttribute("data-sf") === (State.smsFilter || "all"));
     });
 
+    if (!listEl) return;
+    if (sm.totalCount === 0) {
+      listEl.innerHTML = "";
+      return;
+    }
+
     var filtered = sm.list.filter(function(item) {
       if (State.smsFilter === "credit") return item.dir === "credit";
       if (State.smsFilter === "debit") return item.dir === "debit";
+      if (State.smsFilter === "starred") return !!item.starred;
       return true;
     });
 
@@ -444,42 +492,55 @@
       }
     }
 
-    var scanBtn = document.getElementById("btnSmsScanInbox");
-    var permBar = document.getElementById("smsPermBar");
-    var hasNativeSms = !!(window.AndroidBridge && typeof window.AndroidBridge.scanBankInbox === "function");
-    var hasPerm = hasNativeSms && (typeof window.AndroidBridge.hasSmsPermission !== "function" || window.AndroidBridge.hasSmsPermission());
-    if (scanBtn) scanBtn.style.display = (hasNativeSms && hasPerm) ? "inline-flex" : "none";
-    if (permBar) permBar.style.display = (hasNativeSms && !hasPerm) ? "flex" : "none";
-
-    if (!listEl) return;
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="sms-empty">' + (sm.list.length === 0 ? "No bank SMS logged for this date. Tap <strong>+ Paste SMS</strong> to list deposits &amp; credits." : "No " + escHtml(State.smsFilter) + " messages.") + '</div>';
+      listEl.innerHTML = '<div class="sms-empty">No ' + escHtml(State.smsFilter) + ' messages in this period.</div>';
       return;
     }
 
     var visible = State.smsShowAll ? filtered : filtered.slice(0, 5);
     listEl.innerHTML = visible.map(function(item) {
-      var isCred = item.dir === "credit";
-      var sign = isCred ? "+" : "−";
-      var title = item.party || (isCred ? "Incoming Deposit" : "Outgoing Transfer");
-      var metaParts = [];
-      if (item.ref) metaParts.push(item.ref);
-      if (item.time) metaParts.push(item.time);
-      if (activeDate === "all") metaParts.push(formatDateKeyLabel(item.dateKey));
-      if (metaParts.length === 0) metaParts.push(isCred ? "Credit" : "Debit");
-      return '<div class="sms-row">' +
-        '<div class="sms-row-left">' +
-          '<div class="sms-row-top">' +
-            '<span class="sms-bank-tag">' + escHtml(item.bank) + '</span>' +
-            '<span class="sms-party">' + escHtml(title) + '</span>' +
-          '</div>' +
-          '<div class="sms-meta">' + escHtml(metaParts.join(" • ")) + '</div>' +
-        '</div>' +
-        '<div class="sms-row-right">' +
-          '<span class="sms-amt ' + (isCred ? "is-credit" : "is-debit") + '">' + sign + fmt(item.amount) + '</span>' +
-          '<button type="button" class="sms-del-btn" data-sms-del="' + item.id + '" aria-label="Delete SMS record">' + uiIcon("x", "ui-ico-xs") + '</button>' +
-        '</div>' +
-      '</div>';
+      return buildSmsRowHtml(item, period !== "day");
     }).join("");
+  }
+
+  function buildSmsRowHtml(item, showDate) {
+    var isCred = item.dir === "credit";
+    var sign = isCred ? "+" : "−";
+    var title = item.party || (isCred ? "Incoming Deposit" : "Outgoing Transfer");
+    var metaParts = [];
+    if (item.ref) metaParts.push(item.ref);
+    if (showDate) metaParts.push(formatDateKeyLabel(item.dateKey));
+    if (item.time) metaParts.push(item.time);
+    if (metaParts.length === 0) metaParts.push(isCred ? "Credit" : "Debit");
+    var isEditing = State.smsEditingNoteId === item.id;
+    var hasNote = !!(item.note && item.note.length > 0);
+    var noteHtml = "";
+    if (isEditing) {
+      noteHtml = '<div class="sms-note-editor" data-sms-editor="' + item.id + '">' +
+        '<input type="text" class="sms-note-input" data-sms-note-inp="' + item.id + '" maxlength="160" value="' + escHtml(item.note || "") + '" placeholder="Add a note for this transaction…" aria-label="Transaction note">' +
+        '<button type="button" class="btn-mini b-pay" data-sms-note-save="' + item.id + '" style="height:30px; padding:0 9px; font-size:10.5px;">Save</button>' +
+        '<button type="button" class="btn-mini b-edit" data-sms-note-cancel="' + item.id + '" style="height:30px; padding:0 8px; font-size:10.5px;">Cancel</button>' +
+      '</div>';
+    } else if (hasNote) {
+      noteHtml = '<div class="sms-note-pill" data-sms-note="' + item.id + '" title="Tap to edit note">' + escHtml(item.note) + '</div>';
+    }
+    return '<div class="sms-row' + (item.starred ? " is-starred" : "") + '">' +
+      '<div class="sms-row-line1">' +
+        '<div class="sms-row-left">' +
+          '<span class="sms-bank-tag">' + escHtml(item.bank) + '</span>' +
+          '<span class="sms-party">' + escHtml(title) + '</span>' +
+        '</div>' +
+        '<span class="sms-amt ' + (isCred ? "is-credit" : "is-debit") + '">' + sign + fmt(item.amount) + '</span>' +
+      '</div>' +
+      '<div class="sms-row-line2">' +
+        '<div class="sms-meta">' + escHtml(metaParts.join(" • ")) + '</div>' +
+        '<div class="sms-row-right">' +
+          '<button type="button" class="sms-ico-btn is-star' + (item.starred ? " active" : "") + '" data-sms-star="' + item.id + '" aria-label="' + (item.starred ? "Unstar transaction" : "Star transaction") + '" title="' + (item.starred ? "Unstar" : "Star") + '">' + uiIcon("star", "ui-ico-xs") + '</button>' +
+          '<button type="button" class="sms-ico-btn is-note' + (hasNote || isEditing ? " active" : "") + '" data-sms-note="' + item.id + '" aria-label="' + (hasNote ? "Edit note" : "Add note") + '" title="' + (hasNote ? "Edit note" : "Add note") + '">' + uiIcon("note", "ui-ico-xs") + '</button>' +
+          '<button type="button" class="sms-ico-btn is-del" data-sms-del="' + item.id + '" aria-label="Delete SMS record" title="Delete">' + uiIcon("x", "ui-ico-xs") + '</button>' +
+        '</div>' +
+      '</div>' +
+      noteHtml +
+    '</div>';
   }
 

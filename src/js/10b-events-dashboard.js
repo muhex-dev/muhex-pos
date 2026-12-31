@@ -339,6 +339,19 @@
       notify(added + (added === 1 ? " SMS Added" : " SMS Added"));
     };
 
+    document.getElementById("smsPeriodTabs").onclick = function(e) {
+      var btn = e.target.closest("[data-sp]");
+      if (!btn) return;
+      State.smsPeriod = btn.getAttribute("data-sp") || "day";
+      State.smsShowAll = false;
+      render();
+    };
+
+    document.getElementById("btnToggleSmsMessages").onclick = function() {
+      State.smsExpanded = !State.smsExpanded;
+      render();
+    };
+
     document.getElementById("smsFilterTabs").onclick = function(e) {
       var tab = e.target.closest("[data-sf]");
       if (!tab) return;
@@ -352,15 +365,84 @@
       render();
     };
 
-    document.getElementById("dashSmsList").onclick = function(e) {
-      var btn = e.target.closest("[data-sms-del]");
-      if (!btn) return;
-      var id = Number(btn.getAttribute("data-sms-del"));
-      State.bankSms = (State.bankSms || []).filter(function(item) { return item.id !== id; });
+    function saveSmsNote(id, container) {
+      var inp = container ? container.querySelector('[data-sms-note-inp="' + id + '"]') : document.querySelector('[data-sms-note-inp="' + id + '"]');
+      var nextNote = inp ? String(inp.value || "").trim().slice(0, 160) : "";
+      var found = (State.bankSms || []).find(function(item) { return item.id === id; });
+      if (found) found.note = nextNote;
+      State.smsEditingNoteId = null;
       saveStorage();
       render();
-      notify("SMS Removed");
-    };
+      notify(nextNote ? "Note Saved" : "Note Cleared");
+    }
+
+    document.getElementById("dashSmsCard").addEventListener("click", function(e) {
+      var starBtn = e.target.closest("[data-sms-star]");
+      if (starBtn) {
+        var starId = Number(starBtn.getAttribute("data-sms-star"));
+        var sItem = (State.bankSms || []).find(function(item) { return item.id === starId; });
+        if (!sItem) return;
+        sItem.starred = !sItem.starred;
+        haptic(8);
+        saveStorage();
+        render();
+        notify(sItem.starred ? "Starred" : "Unstarred");
+        return;
+      }
+
+      var noteBtn = e.target.closest("[data-sms-note]");
+      if (noteBtn) {
+        var noteId = Number(noteBtn.getAttribute("data-sms-note"));
+        State.smsEditingNoteId = (State.smsEditingNoteId === noteId) ? null : noteId;
+        render();
+        if (State.smsEditingNoteId === noteId) {
+          var rowContainer = noteBtn.closest(".sms-list") || document.getElementById("dashSmsCard");
+          var inpFocus = rowContainer ? rowContainer.querySelector('[data-sms-note-inp="' + noteId + '"]') : null;
+          if (inpFocus) {
+            inpFocus.focus();
+            try { inpFocus.setSelectionRange(inpFocus.value.length, inpFocus.value.length); } catch (err) {}
+          }
+        }
+        return;
+      }
+
+      var saveNoteBtn = e.target.closest("[data-sms-note-save]");
+      if (saveNoteBtn) {
+        var saveId = Number(saveNoteBtn.getAttribute("data-sms-note-save"));
+        saveSmsNote(saveId, saveNoteBtn.closest("[data-sms-editor]"));
+        return;
+      }
+
+      var cancelNoteBtn = e.target.closest("[data-sms-note-cancel]");
+      if (cancelNoteBtn) {
+        State.smsEditingNoteId = null;
+        render();
+        return;
+      }
+
+      var delBtn = e.target.closest("[data-sms-del]");
+      if (delBtn) {
+        var delId = Number(delBtn.getAttribute("data-sms-del"));
+        State.bankSms = (State.bankSms || []).filter(function(item) { return item.id !== delId; });
+        if (State.smsEditingNoteId === delId) State.smsEditingNoteId = null;
+        saveStorage();
+        render();
+        notify("SMS Removed");
+      }
+    });
+
+    document.getElementById("dashSmsCard").addEventListener("keydown", function(e) {
+      var inp = e.target && e.target.closest ? e.target.closest("[data-sms-note-inp]") : null;
+      if (!inp) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        saveSmsNote(Number(inp.getAttribute("data-sms-note-inp")), inp.closest("[data-sms-editor]"));
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        State.smsEditingNoteId = null;
+        render();
+      }
+    });
 
     function ingestNativeSmsItems(items) {
       if (!Array.isArray(items) || items.length === 0) return 0;

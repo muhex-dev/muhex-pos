@@ -245,12 +245,39 @@ function main() {
   assert.strictEqual(parsedSms[2].amount, 600);
   assert.strictEqual(parsedSms[3].duplicate, true, "Duplicate SMS ref must be flagged");
   api.State.bankSms = api.sanitizeBankSms(parsedSms.filter((x) => !x.duplicate).map((x, i) => ({ ...x, id: i + 1 })));
-  const smsMet = api.computeBankSmsMetrics("2026-12-31");
-  assert.strictEqual(smsMet.creditTotal, 3750.5);
-  assert.strictEqual(smsMet.debitTotal, 600);
-  assert.strictEqual(smsMet.creditCount, 2);
-  assert.strictEqual(smsMet.debitCount, 1);
-  console.log("  [PASS] Bank SMS parser (CBE/Telebirr/debit/balance/dedupe/metrics)");
+  // Add an older message from earlier in the month & another month for period tests
+  api.State.bankSms.push({ id: 90, bank: "Awash", dir: "credit", amount: 500, ref: "AW123456", party: "Selam", dateKey: "2026-12-27", time: "12:00", raw: "Awash credited ETB 500", dedupeKey: "ref:awash:AW123456", ts: 1 });
+  api.State.bankSms.push({ id: 91, bank: "BOA", dir: "debit", amount: 200, ref: "BO123456", party: "Rent", dateKey: "2026-12-05", time: "08:00", raw: "BOA debited ETB 200", dedupeKey: "ref:boa:BO123456", ts: 1 });
+  api.State.bankSms.push({ id: 92, bank: "CBE", dir: "credit", amount: 1000, ref: "FTOLD0001", party: "Prev", dateKey: "2026-11-20", time: "08:00", raw: "CBE credited ETB 1000", dedupeKey: "ref:cbe:FTOLD0001", ts: 1 });
+  const smsDay = api.computeBankSmsMetrics("2026-12-31", "day");
+  assert.strictEqual(smsDay.creditTotal, 3750.5);
+  assert.strictEqual(smsDay.debitTotal, 600);
+  assert.strictEqual(smsDay.netTotal, 3150.5);
+  assert.strictEqual(smsDay.creditCount, 2);
+  assert.strictEqual(smsDay.debitCount, 1);
+  const cbeRow = smsDay.bankList.find((b) => b.bank === "CBE");
+  assert.strictEqual(cbeRow.creditTotal, 2500);
+  assert.strictEqual(cbeRow.debitTotal, 600);
+  assert.strictEqual(cbeRow.netTotal, 1900);
+  assert.strictEqual(api.computeBankSmsMetrics("2026-12-31", "week").totalCount, 4);
+  assert.strictEqual(api.computeBankSmsMetrics("2026-12-31", "month").totalCount, 5);
+  assert.strictEqual(api.computeBankSmsMetrics("2026-12-31", "all").totalCount, 6);
+  // Star & note persistence + duplicate merge preservation
+  api.State.bankSms[0].starred = true;
+  api.State.bankSms[0].note = "Omo order payment";
+  const mergedWithDup = api.sanitizeBankSms([
+    { ...api.State.bankSms[0], starred: false, note: "" },
+    api.State.bankSms[0],
+    { ...api.State.bankSms.find((x) => x.id === 92), starred: true, note: "Carry-over" }
+  ]);
+  const kept = mergedWithDup.find((x) => x.ref === api.State.bankSms[0].ref);
+  assert.strictEqual(kept.starred, true, "Duplicate merge must preserve starred flag");
+  assert.strictEqual(kept.note, "Omo order payment", "Duplicate merge must preserve note text");
+  api.State.bankSms = mergedWithDup;
+  const starMet = api.computeBankSmsMetrics("2026-12-31", "day");
+  assert.strictEqual(starMet.starredCount, 2, "Starred section must span all dates");
+  assert.strictEqual(starMet.starredInPeriod, 1, "Period starred count must stay scoped to active period");
+  console.log("  [PASS] Bank SMS parser, period summary, stars & notes");
 
   console.log("\n6. Generated .xlsx ZIP & XML check");
   const xlsx = api.buildStockExcelXlsx("2099-01-02");
